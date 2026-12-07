@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "buildCommand": "pnpm --filter @proofgate/core build && pnpm --filter @proofgate/web build",
+  "outputDirectory": "packages/web/.next"
+}

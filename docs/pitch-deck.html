@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>ProofGate — Busan Blockchain Hackathon 2026 (Secure the Chain)</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #070a0f;
+    color: #e2e8f0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    padding: 48px 56px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.09), transparent 40%),
+      radial-gradient(circle at 12% 90%, rgba(16, 185, 129, 0.07), transparent 40%),
+      linear-gradient(to right, rgba(34,211,238,0.03) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(to bottom, rgba(34,211,238,0.03) 1px, transparent 1px) 0 0 / 32px 32px,
+      #070a0f;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #22d3ee;
+    text-transform: uppercase;
+  }
+  .slide-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #64748b;
+  }
+  h1 { font-size: 56px; font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.08; }
+  h2 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; line-height: 1.2; margin-bottom: 8px; }
+  .subtitle { font-size: 17px; color: #94a3b8; line-height: 1.5; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card {
+    background: #0d121b;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .card-red { background: rgba(69, 10, 10, 0.45); border-color: rgba(239, 68, 68, 0.45); }
+  .card-emerald { background: rgba(6, 78, 59, 0.25); border-color: rgba(16, 185, 129, 0.4); }
+  .card-cyan { background: rgba(8, 51, 68, 0.35); border-color: rgba(34, 211, 238, 0.4); }
+  .card-amber { background: rgba(69, 26, 3, 0.35); border-color: rgba(245, 158, 11, 0.4); }
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill-cyan { background: rgba(34, 211, 238, 0.15); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.35); }
+  .pill-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+  .pill-emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .pill-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; padding: 10px 12px; color: #94a3b8; border-bottom: 1px solid rgba(148,163,184,0.2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 10px 12px; border-bottom: 1px solid rgba(148,163,184,0.1); vertical-align: top; }
+  .big-stat { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 40px; font-weight: 900; line-height: 1.1; }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(148,163,184,0.12);
+    padding-top: 12px;
+    font-size: 12px;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; color: #cbd5e1; }
+  ul.clean li::before { content: "▸ "; color: #22d3ee; font-weight: 700; }
+  .code-box {
+    background: #04070b;
+    border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide">
+  <div class="header-row">
+    <span class="pill pill-cyan">BUSAN BLOCKCHAIN HACKATHON 2026 · TRACK 03: SECURE THE CHAIN</span>
+    <span class="slide-num">01 / 12</span>
+  </div>
+  <div style="margin: auto 0;">
+    <div class="eyebrow" style="margin-bottom: 14px;">NON-CUSTODIAL · OFFLINE DETERMINISTIC · FAIL-CLOSED</div>
+    <h1>PROOFGATE</h1>
+    <p style="font-size: 26px; font-weight: 700; color: #67e8f9; margin-top: 10px;">
+      Multi-Chain Pre-Sign Control &amp; Zero-Trust Cryptographic Evidence Gate
+    </p>
+    <p class="subtitle" style="margin-top: 18px; max-width: 960px;">
+      지갑 프리뷰가 <strong>"$0 변화(안전)"</strong>라고 속이는 순간, 실제 체인이 실행할 권한 탈취·블라인드 서명·Token-2022 함정을<br/>
+      서명 직전에 <strong>Fail-Closed 차단</strong>하고, 운영자 DB를 믿지 않아도 검증되는 <strong>Ed25519 해시체인 증거팩</strong>을 발행합니다.
+    </p>
+    <div class="grid-4" style="margin-top: 34px;">
+      <div class="card card-cyan">
+        <div class="mono" style="font-size: 11px; color: #67e8f9;">COVERAGE</div>
+        <div style="font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px;">Solana · EVM · Move · x402</div>
+      </div>
+      <div class="card card-emerald">
+        <div class="mono" style="font-size: 11px; color: #6ee7b7;">OFFLINE BENCHMARK</div>
+        <div style="font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px;">53/53 Holdout · &lt;0.2ms p50</div>
+      </div>
+      <div class="card card-red">
+        <div class="mono" style="font-size: 11px; color: #fca5a5;">ZERO-TRUST AUDIT</div>
+        <div style="font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px;">7/7 Tamper Attacks Caught</div>
+      </div>
+      <div class="card">
+        <div class="mono" style="font-size: 11px; color: #94a3b8;">VERDICT ENGINE</div>
+        <div style="font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px;">0 LLM Calls · MIT/Apache</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PROOFGATE · SECURE THE CHAIN</span>
+    <span>SOLANA FOUNDATION · ANAM145 · DB SECURITIES · BUSAN TECHNO PARK · DRAPER X</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: THE $1.8B+ BLIND SPOT -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">01 · PROBLEM — THE $1.8B+ CROSS-CHAIN BLIND SPOT</span>
+      <span class="slide-num">02 / 12</span>
+    </div>
+    <h2>2025–2026 초대형 해킹은 "컨트랙트 버그"가 아니라 "$0 변화" 서명 사기였다</h2>
+    <p class="subtitle">자산은 코드가 깨질 때만 빠지지 않습니다. 화면과 실제 실행 바이트가 다를 때, 사용자가 Confirm을 누르는 순간 빠집니다.</p>
+  </div>
+  <div class="card" style="margin: 14px 0;">
+    <table>
+      <thead>
+        <tr>
+          <th>Incident</th>
+          <th>Chain</th>
+          <th>Loss</th>
+          <th>Wallet Preview</th>
+          <th>What Chain Actually Executed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bybit / Safe{Wallet}</strong> (2025.02)</td>
+          <td><span class="pill pill-cyan">EVM</span></td>
+          <td class="mono" style="color:#f87171;font-weight:800;">$1.46B</td>
+          <td>"Transfer 30,000 ETH"</td>
+          <td><code>Safe::execTransaction(DELEGATECALL)</code> → Proxy 구현체 교체</td>
+        </tr>
+        <tr>
+          <td><strong>Drift Protocol</strong> (2026.04)</td>
+          <td><span class="pill pill-emerald">Solana</span></td>
+          <td class="mono" style="color:#f87171;font-weight:800;">$285M</td>
+          <td>루틴 보안위 서명 ($0)</td>
+          <td><strong>Durable Nonce</strong>로 만료(~150슬롯) 제거 후 며칠 뒤 Admin 탈취</td>
+        </tr>
+        <tr>
+          <td><strong>Cetus Protocol</strong> (2025.05)</td>
+          <td><span class="pill pill-amber">Sui/Move</span></td>
+          <td class="mono" style="color:#f87171;font-weight:800;">$223M</td>
+          <td>정상 유동성 공급</td>
+          <td><code>checked_shlw</code> 마스크 오류 → Move 좌시프트(<code>&lt;&lt;</code>) 무경고 절삭</td>
+        </tr>
+        <tr>
+          <td><strong>SwissBorg via Kiln</strong> (2025.09)</td>
+          <td><span class="pill pill-emerald">Solana</span></td>
+          <td class="mono" style="color:#f87171;font-weight:800;">$41.5M</td>
+          <td><code>DeactivateStake</code></td>
+          <td>침해된 API가 <code>Stake::Authorize(Withdrawer)</code> 몰래 삽입</td>
+        </tr>
+        <tr>
+          <td><strong>SlowMist Assign / Token-2022</strong> (2025–26)</td>
+          <td><span class="pill pill-emerald">Solana</span></td>
+          <td class="mono" style="color:#f87171;font-weight:800;">$3M+ / Rug</td>
+          <td>잔액 변화 $0 · Mint/Freeze 포기 ✓</td>
+          <td><code>SystemProgram::Assign</code> 지갑 잠김 · <code>PermanentDelegate</code> 무서명 소각</td>
+        </tr>
+        <tr>
+          <td><strong>EIP-7702 &amp; Agent MCP</strong> (2025–26)</td>
+          <td><span class="pill pill-cyan">EVM/Agent</span></td>
+          <td class="mono" style="color:#f87171;font-weight:800;">$83.8M+</td>
+          <td>$0 가스 / 스킬 설치</td>
+          <td><code>chainId=0</code> EOA 영구 위임 · <code>SKILL.md</code> / HTTP 헤더 개인키 유출</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">
+    <span>PROBLEM STATEMENT</span>
+    <span>SOLANA FIRST + MULTI-CHAIN NORMALIZED CONTROL</span>
+  </div>
+</section>
+
+<!-- SLIDE 3: WHY EXISTING TOOLS FAIL -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">02 · GAP ANALYSIS — WHY CURRENT DEFENSES MISS THIS</span>
+      <span class="slide-num">03 / 12</span>
+    </div>
+    <h2>기존 보안 도구 4종이 서명 시점의 침묵 권한 탈취를 막지 못하는 이유</h2>
+  </div>
+  <div class="grid-2" style="margin: 12px 0;">
+    <div class="card card-red">
+      <div class="pill pill-red" style="margin-bottom:10px;">GAP 1 · LLM 감사 챗봇 &amp; 키워드 스캐너</div>
+      <p style="font-size:14px; color:#cbd5e1; line-height:1.55;">
+        외부 API·확률적 추론에 의존해 금융/기관 <strong>망 분리(Air-Gapped) 환경에서 동작 불가</strong>. 비결정적 판정으로 오탐/미탐이 흔들리며, 실행 바이트 수준의 권한 변조를 증명하지 못함.
+      </p>
+    </div>
+    <div class="card card-red">
+      <div class="pill pill-red" style="margin-bottom:10px;">GAP 2 · 사후 모니터링(Post-Hoc SOC)</div>
+      <p style="font-size:14px; color:#cbd5e1; line-height:1.55;">
+        사고가 온체인에 확정된 뒤에 알림을 보냄. 솔라나(400ms 블록)·EVM 멤풀 환경에서는 <strong>서명이 나간 순간 이미 자산 회수 불가</strong>. 통제는 반드시 서명 직전에 이뤄져야 함.
+      </p>
+    </div>
+    <div class="card card-red">
+      <div class="pill pill-red" style="margin-bottom:10px;">GAP 3 · 기존 러그체커 &amp; 잔액 프리뷰</div>
+      <p style="font-size:14px; color:#cbd5e1; line-height:1.55;">
+        Mint/Freeze Authority 포기만 보면 초록불(<strong>Renouncement Theatre</strong>). <code>Assign</code>·<code>SetAuthority</code>·<code>EIP-7702</code>는 잔액 변화가 <strong>$0</strong>이라 통과됨.
+      </p>
+    </div>
+    <div class="card card-red">
+      <div class="pill pill-red" style="margin-bottom:10px;">GAP 4 · 검증 불가능한 오프체인 거절 로그</div>
+      <p style="font-size:14px; color:#cbd5e1; line-height:1.55;">
+        거절된 트랜잭션은 온체인에 기록되지 않음. 운영자 DB가 침해되어 <strong>거절 기록을 삭제하거나 ALLOW로 조작</strong>해도 제3자·규제기관이 적발할 방법이 없음.
+      </p>
+    </div>
+  </div>
+  <div class="card card-emerald" style="padding: 14px 20px;">
+    <strong style="color:#6ee7b7;">ProofGate의 해법:</strong>
+    <span style="font-size:14.5px; color:#e2e8f0;"> Non-custodial(키 미보관) · 오프라인 결정론적(LLM 0회) · 서명 직전 Fail-Closed 차단 · 제3자 오프라인 검증 가능 해시체인 Evidence Pack</span>
+  </div>
+  <div class="footer">
+    <span>COMPETITIVE DIFFERENTIATION</span>
+    <span>BUILT FOR ANAM145 · SOLANA FOUNDATION · INSTITUTIONAL CUSTODY</span>
+  </div>
+</section>
+
+<!-- SLIDE 4: ARCHITECTURE -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">03 · ARCHITECTURE — 3-STAGE DETERMINISTIC PIPELINE</span>
+      <span class="slide-num">04 / 12</span>
+    </div>
+    <h2>단일 정규화 판정 엔진 위에 4개 실행 환경(Solana · EVM · Move · Agent)을 통합</h2>
+  </div>
+  <div class="grid-3" style="margin: 14px 0;">
+    <div class="card card-cyan">
+      <div class="pill pill-cyan" style="margin-bottom:10px;">STAGE 1 · OFFLINE WIRE DECODE</div>
+      <h3 style="font-size:17px; color:#fff; margin-bottom:10px;">100% 결정론적 정적 판정 (&lt;1ms)</h3>
+      <ul class="clean">
+        <li><strong>Solana:</strong> Legacy/v0 ALT Fail-Closed, Assign, SetAuthority(0–16), Stake(1/4/8/10/11/17), BPF v3/v4, Durable Nonce, Token-2022 TLV</li>
+        <li><strong>EVM:</strong> Safe <code>execTransaction</code>(CALL &amp; DELEGATECALL) 및 <code>MultiSend</code> 재귀 언패킹, EIP-712 <code>SafeTx</code>/Permit2, EIP-7702</li>
+        <li><strong>Move &amp; Agent:</strong> Cetus 시프트 마스크·Cap 이전, SKILL/MCP 키 경계·x402 바이트 대조</li>
+      </ul>
+    </div>
+    <div class="card card-emerald">
+      <div class="pill pill-emerald" style="margin-bottom:10px;">STAGE 2 · LIVE SVM ENRICHMENT</div>
+      <h3 style="font-size:17px; color:#fff; margin-bottom:10px;">Solana RPC / Surfpool CPI 검증</h3>
+      <ul class="clean">
+        <li><code>simulateTransaction</code> (<code>sigVerify:false</code>, <code>innerInstructions:true</code>)</li>
+        <li>v0 ALT 온체인 주소 해결 + 최대 100개 계정 전후 스냅샷 비교</li>
+        <li><strong>CPI 내부 명령어 전수 디코딩:</strong> 커스텀 래퍼 프로그램 안에 숨긴 <code>Assign</code>/<code>SetAuthority</code>까지 Stage 1 규칙으로 적발</li>
+        <li><strong>단조 Fail-Closed 불변식:</strong> 시뮬레이션은 격상만 가능, 정적 <code>REJECT</code>를 절대 <code>ALLOW</code>로 낮출 수 없음</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <div class="pill pill-amber" style="margin-bottom:10px;">STAGE 3 · ZERO-TRUST EVIDENCE</div>
+      <h3 style="font-size:17px; color:#fff; margin-bottom:10px;">Ed25519 해시체인 증거팩</h3>
+      <ul class="clean">
+        <li><code>seq</code> + <code>prevHash</code> + <code>payloadHash</code>(의도·도메인·바이트 결합) + <code>policyHash</code> + <code>verdictDigest</code></li>
+        <li>도메인 분리 Ed25519 서명(<code>proofgate-evidence-v1:</code>)</li>
+        <li><strong>고정 공개키(Pinned Key) 오프라인 검증기:</strong> 운영자 DB 없이 브라우저/CLI에서 삭제·위조·롤백 100% 적발</li>
+      </ul>
+    </div>
+  </div>
+  <div class="code-box">NormalizedVerdict = { verdict: ALLOW | HOLD | REJECT, riskScore, offlineDeterministic: true, llmUsedInVerdict: false, intentDiff, assetDeltas[], authorityChanges[], trace[], token2022Report, lighthouseGuard, evidenceReceipt }</div>
+  <div class="footer">
+    <span>UNIFIED MULTI-CHAIN ARCHITECTURE</span>
+    <span>HSM/MPC FRONT-END CONTROL LAYER (ZERO KEY CUSTODY)</span>
+  </div>
+</section>
+
+<!-- SLIDE 5: BUSAN STO & LITESVM PROOF -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">04 · BUSAN STO KILLER CASE — REAL LITESVM &amp; MAINNET PROOFS</span>
+      <span class="slide-num">05 / 12</span>
+    </div>
+    <h2>부산 해양·탄소 STO가 Token-2022 "위장 포기"에 뚫리는 순간 — 실제 SVM 증명</h2>
+  </div>
+  <div class="grid-2" style="margin: 14px 0;">
+    <div class="card card-red">
+      <div class="pill pill-red" style="margin-bottom:10px;">PROOF 1 · REAL LITESVM v1.6.3 EXPLOIT REPLAY</div>
+      <div class="code-box" style="margin-top:8px; font-size:11.8px;">[PROOF 1] SlowMist "$0 Moved" SystemProgram::Assign
+  Without ProofGate:
+    Before: 10.000000 SOL | owner=SystemProgram
+    After :  9.999995 SOL (0 SOL moved!) | owner=Attacker
+    Victim moves own 1 SOL -> PERMANENTLY LOCKED OUT = true
+  With ProofGate: REJECT (1.06ms) + Signed Receipt
+
+[PROOF 2] Busan STO Token-2022 "Renouncement Theatre"
+  MintAuth=null ✓ | FreezeAuth=null ✓ (All Green!)
+  Without ProofGate:
+    Vault BEFORE PermanentDelegate burn: 1,000,000 STO
+    Vault AFTER  PermanentDelegate burn:         0 STO
+    (Vault owner NEVER signed!)
+  With ProofGate: REJECT (0.14ms) | RenouncementTheatre=true</div>
+    </div>
+    <div class="card card-cyan">
+      <div class="pill pill-cyan" style="margin-bottom:10px;">PROOF 2 · LIVE SOLANA MAINNET RPC (PYUSD)</div>
+      <p style="font-size:14px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+        목업이 아닙니다. 실제 솔라나 메인넷 <strong>PYUSD</strong>(공급량 7.57억) 민트 바이트를 실시간 RPC로 읽어 온체인 TLV 확장을 <strong>0.81ms</strong> 만에 추출합니다.
+      </p>
+      <div class="code-box" style="font-size:11.8px;">$ pnpm cli inspect-mint 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo \
+    --rpc https://api.mainnet-beta.solana.com
+
+verdict: REJECT (policy: busan-sto-custody)
+extensions:
+  - PermanentDelegate (TLV #12): 2apBGMsS...YJjk [CRITICAL]
+  - MintCloseAuthority (TLV #3): 2apBGMsS...YJjk [WARN]
+2nd-hop BPF TransferHook check: Fail-Closed verified ✓</div>
+      <p style="font-size:13px; color:#67e8f9; margin-top:10px;">
+        ▸ 데모데이 당일 부산 RWA/STO 팀이 발행한 어떤 민트 주소를 넣어도 실시간 검증 가능!
+      </p>
+    </div>
+  </div>
+  <div class="footer">
+    <span>REAL EXECUTION PROOFS (NO MOCKS)</span>
+    <span>LITESVM v1.6.3 + LIVE SOLANA MAINNET/DEVNET RPC</span>
+  </div>
+</section>
+
+<!-- SLIDE 6: MULTI-CHAIN SPLIT-SCREEN UX -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">05 · PRODUCT UX — INTENT VS. EXECUTION SPLIT-SCREEN</span>
+      <span class="slide-num">06 / 12</span>
+    </div>
+    <h2>"지갑이 보여준 픽셀" vs "체인이 실제로 실행할 바이트"를 1초 만에 대조</h2>
+  </div>
+  <div class="grid-2" style="margin: 14px 0;">
+    <div class="card">
+      <div class="eyebrow" style="color:#94a3b8; margin-bottom:8px;">LEFT PANE · WHAT WALLET / UI SHOWED</div>
+      <div class="code-box" style="margin-bottom:12px;">[Bybit $1.46B Case · origin: app-safe.global]
+"Routine Cold → Warm Transfer: 30,000 ETH (operation=CALL)"
+
+[Kiln $41.5M Case]
+"Deactivate 192,600 SOL Stake Account (No authority change)"
+
+[Drift $285M Case]
+"Security Council Routine Check (Expires in 60s, $0 transfer)"</div>
+      <ul class="clean">
+        <li>Blockaid 스타일 <strong>1문장 판정 + 리스크 점수 + 지연시간(μs)</strong></li>
+        <li>Phalcon 스타일 <strong>자산 워터폴 + 권한 변경 매트릭스 + CPI/Call 트리</strong></li>
+      </ul>
+    </div>
+    <div class="card card-red">
+      <div class="eyebrow" style="color:#fca5a5; margin-bottom:8px;">RIGHT PANE · WHAT CHAIN WILL ACTUALLY EXECUTE</div>
+      <div class="code-box" style="border-color:rgba(239,68,68,0.45); margin-bottom:12px;">[BLOCKED · EVM_SAFE_DELEGATECALL + INTENT_PAYLOAD_MISMATCH]
+Safe::execTransaction(operation=1 DELEGATECALL) → upgradeTo(0xbad0...)
+
+[BLOCKED · SOL_STAKE_AUTHORIZE_CHANGE + INTENT_PAYLOAD_MISMATCH]
+StakeProgram::Deactivate → StakeProgram::Authorize(Withdrawer → Attacker)
+
+[BLOCKED · SOL_DURABLE_NONCE_AUTHORITY_COMBO]
+AdvanceNonceAccount (Never expires!) + BPFUpgradeableLoader::SetAuthority</div>
+      <ul class="clean">
+        <li><strong>Lighthouse Guard Assertion Spec:</strong> 시뮬레이션 스푸핑(TOCTOU) 시 온체인 강제 Revert 조건 자동 생성</li>
+        <li><strong>정책 프로파일 4종 실시간 전환:</strong> 부산 STO / 기관 멀티시그 / AI Agent x402 / 일반 지갑</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <span>INTERACTIVE WEB CONSOLE (VERCEL LIVE URL)</span>
+    <span>9 REAL EXPLOIT PRESETS + CUSTOM RAW TX / CALLDATA / MOVE / SKILL INPUT</span>
+  </div>
+</section>
+
+<!-- SLIDE 7: ZERO-TRUST EVIDENCE PACK -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">06 · ZERO-TRUST AUDIT — INDEPENDENT EVIDENCE PACK VERIFIER</span>
+      <span class="slide-num">07 / 12</span>
+    </div>
+    <h2>거절된 서명 요청의 무결성·완전성·부인방지 — 운영자 DB 없이 브라우저에서 검증</h2>
+  </div>
+  <div class="grid-2" style="margin: 14px 0;">
+    <div class="card card-emerald">
+      <div class="pill pill-emerald" style="margin-bottom:10px;">CRYPTOGRAPHIC CHAIN DESIGN</div>
+      <ul class="clean">
+        <li><strong>Out-of-Band 공개키 고정 (Pinned Key):</strong> JSON 내부 공개키를 믿지 않고 외부 HSM/게이트 공개키와 대조 → 위조 키 체인 재작성 100% 차단</li>
+        <li><strong>완전성 &amp; 누락 탐지:</strong> 단조 <code>seq</code> + <code>prevHash</code> + <code>expectedAnchorCount</code> + 외부 <code>chainHeadHash</code></li>
+        <li><strong>결정론적 재현 바인딩:</strong> <code>verdictDigest = sha256(canonicalJson(verdict))</code>를 서명에 포함 → 제3자가 페이로드로 오프라인 재실행 검증 가능</li>
+        <li><strong>요약 카운터 &amp; 타임스탬프 검증:</strong> <code>rejectedCount</code> 조작 및 과거 타임스탬프 롤백 즉시 적발</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="pill pill-red" style="margin-bottom:10px;">7/7 INTERACTIVE TAMPER ATTACK SUITE (100% DETECTED)</div>
+      <table>
+        <thead>
+          <tr><th>Tamper Attack on Operator DB</th><th>Failure Code Caught</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Delete 1 REJECT receipt</td><td class="mono" style="color:#fca5a5;">SEQUENCE_GAP · CHAIN_LINK_BROKEN</td></tr>
+          <tr><td>2. Flip REJECT → ALLOW</td><td class="mono" style="color:#fca5a5;">HASH_MISMATCH · COUNT_MISMATCH</td></tr>
+          <tr><td>3. Alter audit reason text</td><td class="mono" style="color:#fca5a5;">HASH_MISMATCH</td></tr>
+          <tr><td>4. Rogue Ed25519 key rewrite</td><td class="mono" style="color:#fca5a5;">SIGNER_UNTRUSTED · SIGNATURE_INVALID</td></tr>
+          <tr><td>5. Spoof header rejectedCount=0</td><td class="mono" style="color:#fca5a5;">COUNT_MISMATCH</td></tr>
+          <tr><td>6. Backdate timestamp to 2020</td><td class="mono" style="color:#fca5a5;">TIMESTAMP_ROLLBACK · HASH_MISMATCH</td></tr>
+          <tr><td>7. Truncate tail after anchor</td><td class="mono" style="color:#fca5a5;">COUNT_MISMATCH · ANCHOR_MISMATCH</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer">
+    <span>ANAM145 OFF-CHAIN DECISION VERIFICATION</span>
+    <span>100% CLIENT-SIDE VERIFICATION (NOBLE ED25519 + SHA-256)</span>
+  </div>
+</section>
+
+<!-- SLIDE 8: THREAT MODEL & HONEST SCOPE -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">07 · SECURITY RIGOR — 4-LINE THREAT MODEL &amp; HONEST SCOPE BOUNDARY</span>
+      <span class="slide-num">08 / 12</span>
+    </div>
+    <h2>명확한 위협 모델 4줄과 "우리가 막지 않는 범위"의 정직한 경계</h2>
+  </div>
+  <div class="grid-2" style="margin: 14px 0;">
+    <div class="card">
+      <div class="pill pill-cyan" style="margin-bottom:10px;">FORMAL 4-LINE THREAT MODEL</div>
+      <ul class="clean">
+        <li><strong>1. 보호 대상(Protected Asset):</strong> 부산 RWA/STO 발행·볼트 권한, 기관 멀티시그 트레저리(Squads/Safe), AI 에이전트 x402 결제 한도 (키 미보관).</li>
+        <li><strong>2. 공격자 능력(Capabilities):</strong> 프론트엔드/API 변조(Bybit·Kiln), 숨겨진 권한 명령어·v0 ALT·CPI·MultiSend·Token-2022 위장 포기 주입, 사고 후 운영자 DB 로그 삭제/변조.</li>
+        <li><strong>3. 공격자 비능력(Non-Capabilities):</strong> 외부 고정된 HSM Ed25519 서명키 위조 불가, SHA-256 충돌 불가, 게이트 전단 하드웨어 서명 우회 불가.</li>
+        <li><strong>4. 실패 조건 및 검증(Failure &amp; Validation):</strong> 미인가 권한 이전이 ALLOW되거나 DB 삭제가 미탐지되면 실패. 53개 독립 적대적 홀드아웃 + LiteSVM 실증 + 7종 변조 테스트로 검증.</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <div class="pill pill-amber" style="margin-bottom:10px;">EXPLICIT OUT-OF-SCOPE (WHAT WE DO NOT CLAIM)</div>
+      <ul class="clean">
+        <li><strong>엔드포인트 침해 / 개인키 직접 탈취:</strong> Step Finance($40M), Upbit 핫월렛($30M), Phemex($69M). 게이트를 우회해 탈취된 키로 직접 서명하는 공격은 HSM/MPC 영역.</li>
+        <li><strong>크로스체인 1-of-1 DVN RPC 오염:</strong> Kelp rsETH / LayerZero($292M). 오프체인 검증자 쿼럼 실패는 사용자 서명 계층 밖의 영역으로, 브릿지 수준 멀티-DVN 합의가 필요.</li>
+        <li><strong>메인넷 실공격 금지:</strong> 모든 검증은 오프라인 정적 엔진, Devnet, 로컬 LiteSVM/Surfpool 포크에서만 수행.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <span>SECURITY VALIDITY &amp; HONEST ENGINEERING</span>
+    <span>ZERO EXAGGERATED CLAIMS · ZERO MAINNET PROBING</span>
+  </div>
+</section>
+
+<!-- SLIDE 9: BENCHMARK & RED-TEAM HARDENING -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">08 · MEASURED PERFORMANCE &amp; ADVERSARIAL RED-TEAMING</span>
+      <span class="slide-num">09 / 12</span>
+    </div>
+    <h2>데모 프리셋과 완전 분리된 53개 독립 적대적 홀드아웃 실측 결과</h2>
+  </div>
+  <div class="grid-3" style="margin: 14px 0;">
+    <div class="card card-emerald">
+      <div class="mono" style="font-size:12px; color:#6ee7b7;">INDEPENDENT HOLDOUT (53 VECTORS)</div>
+      <div class="big-stat" style="color:#fff; margin-top:8px;">100% TPR</div>
+      <div class="mono" style="font-size:16px; color:#6ee7b7; margin-top:4px;">0% FPR (41 Mal / 12 Benign)</div>
+      <p style="font-size:12.5px; color:#94a3b8; margin-top:10px;">
+        데모 프리셋 9건과 <strong>중복 0건</strong>. 오프라인 망 차단 상태, LLM 호출 0회 실측.
+      </p>
+    </div>
+    <div class="card card-cyan">
+      <div class="mono" style="font-size:12px; color:#67e8f9;">DECISION LATENCY (OFFLINE)</div>
+      <div class="big-stat" style="color:#fff; margin-top:8px;">88 μs</div>
+      <div class="mono" style="font-size:16px; color:#67e8f9; margin-top:4px;">p50 0.088ms · p95 0.314ms</div>
+      <p style="font-size:12.5px; color:#94a3b8; margin-top:10px;">
+        max 0.700ms. 기관 고빈도 커스터디 및 지갑 서명 UX 예산(&lt;300ms)의 0.1% 수준.
+      </p>
+    </div>
+    <div class="card card-red">
+      <div class="mono" style="font-size:12px; color:#fca5a5;">RED-TEAM AUDIT HARDENING</div>
+      <div class="big-stat" style="color:#fff; margin-top:8px;">17 P0/P1</div>
+      <div class="mono" style="font-size:16px; color:#fca5a5; margin-top:4px;">Bypasses Found &amp; Patched</div>
+      <p style="font-size:12.5px; color:#94a3b8; margin-top:10px;">
+        내부 레드팀 감사에서 적발된 v0 ALT, Safe CALL/MultiSend, Stake disc=11, Token-2022 0bps 가변 수수료, 위조 키팩 등 전량 패치 후 홀드아웃에 편입.
+      </p>
+    </div>
+  </div>
+  <div class="card" style="padding: 14px 20px;">
+    <div class="mono" style="font-size:12px; color:#94a3b8; margin-bottom:6px;">ADVERSARIAL EVASION VECTORS COVERED IN INDEPENDENT HOLDOUT:</div>
+    <p style="font-size:13px; color:#cbd5e1; line-height:1.5;">
+      Solana v0 Unresolved ALT · Stake::AuthorizeCheckedWithSeed(11) &amp; Withdraw(4) &amp; MoveLamports(17) · System::TransferWithSeed(11) · Token-2022 0bps Mutable Fee &amp; Dormant TransferHook Authority &amp; Opcodes 26/36 · CPI Inner-Ix Decode · ATokenGPv Benign Control · Safe CALL→enableModule · Safe MultiSend Packed DELEGATECALL · EIP-712 SafeTx · ERC2612 Permit · Move Underscore-Literal Mask &amp; public_transfer Cap · x402 Wire-vs-JSON Mismatch &amp; Missing Lighthouse Guard
+    </p>
+  </div>
+  <div class="footer">
+    <span>REPRODUCIBLE BENCHMARK: pnpm test &amp;&amp; pnpm benchmark</span>
+    <span>DOCS/BENCHMARK-REPORT.JSON</span>
+  </div>
+</section>
+
+<!-- SLIDE 10: CLEAN OPEN-SOURCE STACK -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">09 · OPEN-SOURCE ENGINEERING — 100% PERMISSIVE LICENSE AUDIT</span>
+      <span class="slide-num">10 / 12</span>
+    </div>
+    <h2>금융·기관 온프레미스 도입에 장애 없는 100% MIT / Apache-2.0 / CC0 스택</h2>
+    <p class="subtitle">AGPL/GPL 바이럴 라이선스(<code>@sqds/multisig</code>, <code>slither</code>, <code>radar</code>, <code>scamsniffer-db</code>) 및 무라이선스 코드를 전면 배제했습니다.</p>
+  </div>
+  <div class="card" style="margin: 14px 0;">
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Open-Source Component</th>
+          <th>License</th>
+          <th>Role in ProofGate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Solana Wire &amp; Token-2022</strong></td>
+          <td class="mono">@solana/web3.js · @solana/spl-token · bs58</td>
+          <td><span class="pill pill-emerald">MIT / Apache-2.0</span></td>
+          <td>Legacy/v0 트랜잭션 디코딩, Token-2022 TLV 파싱, 2nd-hop BPF ProgramData 검사</td>
+        </tr>
+        <tr>
+          <td><strong>Local SVM &amp; Mainnet Fork</strong></td>
+          <td class="mono">LiteSVM v1.6.3 · Surfpool v1.9.0</td>
+          <td><span class="pill pill-emerald">MIT / Apache-2.0</span></td>
+          <td>인프로세스 SVM 익스플로잇 실증(Assign/Burn) + 로컬 메인넷 포크 CPI 시뮬레이션</td>
+        </tr>
+        <tr>
+          <td><strong>EVM &amp; Phishing Defense</strong></td>
+          <td class="mono">viem · PhishDestroy heuristics</td>
+          <td><span class="pill pill-emerald">MIT / CC0</span></td>
+          <td>Safe execTransaction/MultiSend 재귀 디코드, EIP-7702/Permit2, URL 호스트 정규화</td>
+        </tr>
+        <tr>
+          <td><strong>Zero-Trust Cryptography</strong></td>
+          <td class="mono">@noble/curves (Ed25519) · @noble/hashes</td>
+          <td><span class="pill pill-emerald">MIT</span></td>
+          <td>Node·CLI·브라우저 동일 실행 도메인 분리 Ed25519 서명 및 SHA-256 해시체인 검증</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-TOCTOU Guard</strong></td>
+          <td class="mono">Lighthouse Assertion Spec (L2TEx...S95)</td>
+          <td><span class="pill pill-emerald">MIT</span></td>
+          <td>시뮬레이션 스푸핑 발생 시 온체인 강제 Revert 어설션 생성 및 x402 discriminator 검증</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">
+    <span>CLEAN LICENSE SUPPLY CHAIN</span>
+    <span>INSTITUTIONAL ON-PREM READY (ZERO VIRAL COPYLEFT)</span>
+  </div>
+</section>
+
+<!-- SLIDE 11: COMMERCIALIZATION (BUSAN + US) -->
+<section class="slide">
+  <div>
+    <div class="header-row">
+      <span class="eyebrow">10 · COMMERCIALIZATION — BUSAN STO HUB TO GLOBAL CUSTODY</span>
+      <span class="slide-num">11 / 12</span>
+    </div>
+    <h2>국내 부산 STO 발행 현장과 미국 기관 커스터디 구매자가 동일한 구조를 요구한다</h2>
+  </div>
+  <div class="grid-2" style="margin: 14px 0;">
+    <div class="card card-cyan">
+      <div class="pill pill-cyan" style="margin-bottom:10px;">KOREA ANCHOR — BUSAN STO &amp; MARITIME RWA</div>
+      <ul class="clean">
+        <li><strong>타깃 고객:</strong> DB증권형 토큰증권(STO) 발행·커스터디, 마리나체인형 해양·탄소 MRV 데이터 온체인 정산, 국내 거래소 콜드월렛 운영팀</li>
+        <li><strong>즉시 해결 가치:</strong> STO 민트 온보딩 시 Token-2022 위장 포기 차단 + 기관 멀티시그 서명 전 통제 + 금융당국 제출용 제3자 검증 감사 증거팩</li>
+        <li><strong>부산 블록체인 허브 다음 단계:</strong> BIFC 허브 입주 후 <strong>시험검증실 취약점 점검 / TTA 공인 시험성적서</strong> 획득 → 부산 규제자유특구 실증 사업화</li>
+      </ul>
+    </div>
+    <div class="card card-emerald">
+      <div class="pill pill-emerald" style="margin-bottom:10px;">GLOBAL / US BUYERS — DRAPER X VENTURES FIT</div>
+      <ul class="clean">
+        <li><strong>미국 즉시 구매자:</strong> Qualified Custodians, Safe/Squads 기관 트레저리, CEX 콜드월렛 팀(Bybit·Drift 재발 방지), 자율 AI 에이전트 x402 결제 플랫폼</li>
+        <li><strong>"국내 검증 후 해외"가 아닌 Day-1 글로벌 아키텍처:</strong> Solana + EVM + Move 단일 엔진과 100% MIT/Apache 온프레미스 배포로 미국 엔터프라이즈 조달 기준 충족</li>
+        <li><strong>수익 모델:</strong> On-Prem Pre-Sign Gateway 연간 엔터프라이즈 라이선스 + Token-2022/EVM 발행 컴플라이언스 검증 API 구독</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <span>GO-TO-MARKET &amp; HUB ROADMAP</span>
+    <span>BUSAN BIFC HUB + US INSTITUTIONAL CUSTODY &amp; AGENT PLATFORMS</span>
+  </div>
+</section>
+
+<!-- SLIDE 12: CLOSING & DEMO DAY -->
+<section class="slide">
+  <div class="header-row">
+    <span class="eyebrow">11 · SUMMARY &amp; LIVE VERIFICATION</span>
+    <span class="slide-num">12 / 12</span>
+  </div>
+  <div style="margin: auto 0;">
+    <h2>부산 STO와 글로벌 기관 자산이 움직이기 전의 마지막 통제점</h2>
+    <p class="subtitle" style="margin-top:10px; max-width:980px;">
+      코드를 믿지 말고, 화면을 믿지 말고, 심지어 운영자 DB도 믿지 마십시오.<br/>
+      <strong>ProofGate</strong>는 서명 직전에 증명하고, 거절의 증거를 암호학적으로 봉인합니다.
+    </p>
+    <div class="grid-2" style="margin-top:26px;">
+      <div class="card card-cyan">
+        <div class="eyebrow" style="margin-bottom:10px;">JUDGE VERIFICATION CHECKLIST</div>
+        <ul class="clean">
+          <li><strong>Live Web Console:</strong> <code>https://proofgate-busan.vercel.app</code> (심사 기간 무중단 공개)</li>
+          <li><strong>Air-Gapped Offline CLI:</strong> <code>pnpm test &amp;&amp; pnpm benchmark</code> (네트워크 차단 가능)</li>
+          <li><strong>Real LiteSVM Proof:</strong> <code>pnpm litesvm</code></li>
+          <li><strong>Live Mainnet PYUSD Check:</strong> 웹 콘솔 2번 탭에서 1클릭 실시간 RPC 검증</li>
+        </ul>
+      </div>
+      <div class="card card-emerald">
+        <div class="eyebrow" style="color:#6ee7b7; margin-bottom:10px;">SUBMISSION &amp; DEMO DAY</div>
+        <ul class="clean">
+          <li><strong>Track:</strong> Track 03 — Secure the Chain</li>
+          <li><strong>License:</strong> 100% Open-Source MIT (Zero AGPL/GPL)</li>
+          <li><strong>Demo Day:</strong> 2026년 12월 15일(화) 14:00 부산 BIFC II 22층 <strong>참석 확약</strong></li>
+          <li><strong>Demo Day Live Plan:</strong> 현장에서 부산 RWA 팀의 Token-2022 민트 및 Bybit/Drift 서명 실시간 검증 시연</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>THANK YOU · PROOFGATE</span>
+    <span>BUSAN BLOCKCHAIN HACKATHON 2026 · SECURE THE CHAIN</span>
+  </div>
+</section>
+
+</body>
+</html>

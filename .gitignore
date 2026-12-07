@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+out/
+.vercel/
+.wrangler/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage/
+.turbo/
+.vercel

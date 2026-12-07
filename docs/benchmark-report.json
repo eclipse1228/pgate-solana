@@ -1,0 +1,124 @@
+{
+  "timestampIso": "2026-12-07T04:20:26.951Z",
+  "offlineMode": true,
+  "llmCalls": 0,
+  "incidentReplay": {
+    "totalVectors": 9,
+    "maliciousVectors": 8,
+    "benignVectors": 1,
+    "truePositives": 8,
+    "falseNegatives": 0,
+    "trueNegatives": 1,
+    "falsePositives": 0,
+    "accuracyPct": 100,
+    "tprPct": 100,
+    "fprPct": 0,
+    "latencyMs": {
+      "p50": 0.462,
+      "p95": 2.424,
+      "p99": 2.424,
+      "max": 2.424
+    },
+    "failures": []
+  },
+  "independentHoldout": {
+    "totalVectors": 53,
+    "maliciousVectors": 41,
+    "benignVectors": 12,
+    "truePositives": 41,
+    "falseNegatives": 0,
+    "trueNegatives": 12,
+    "falsePositives": 0,
+    "accuracyPct": 100,
+    "tprPct": 100,
+    "fprPct": 0,
+    "latencyMs": {
+      "p50": 0.125,
+      "p95": 0.351,
+      "p99": 0.855,
+      "max": 0.855
+    },
+    "failures": []
+  },
+  "totalVectors": 53,
+  "maliciousVectors": 41,
+  "benignVectors": 12,
+  "truePositives": 41,
+  "falseNegatives": 0,
+  "trueNegatives": 12,
+  "falsePositives": 0,
+  "accuracyPct": 100,
+  "tprPct": 100,
+  "fprPct": 0,
+  "latencyMs": {
+    "p50": 0.125,
+    "p95": 0.351,
+    "p99": 0.855,
+    "max": 0.855
+  },
+  "evidenceTamperSuite": {
+    "pinnedSignerVerification": true,
+    "attacksTested": 7,
+    "attacksDetected": 7,
+    "detectionRatePct": 100,
+    "details": [
+      {
+        "attack": "delete-rejection",
+        "detected": true,
+        "failureCodes": [
+          "COUNT_MISMATCH",
+          "SEQUENCE_GAP",
+          "CHAIN_LINK_BROKEN"
+        ]
+      },
+      {
+        "attack": "flip-verdict",
+        "detected": true,
+        "failureCodes": [
+          "HASH_MISMATCH",
+          "COUNT_MISMATCH"
+        ]
+      },
+      {
+        "attack": "modify-reason",
+        "detected": true,
+        "failureCodes": [
+          "HASH_MISMATCH"
+        ]
+      },
+      {
+        "attack": "truncate-tail",
+        "detected": true,
+        "failureCodes": [
+          "COUNT_MISMATCH",
+          "ANCHOR_MISMATCH"
+        ]
+      },
+      {
+        "attack": "rogue-key-rewrite",
+        "detected": true,
+        "failureCodes": [
+          "SIGNER_UNTRUSTED",
+          "SIGNATURE_INVALID",
+          "ANCHOR_MISMATCH"
+        ]
+      },
+      {
+        "attack": "spoof-counts",
+        "detected": true,
+        "failureCodes": [
+          "COUNT_MISMATCH"
+        ]
+      },
+      {
+        "attack": "rollback-timestamp",
+        "detected": true,
+        "failureCodes": [
+          "TIMESTAMP_ROLLBACK",
+          "HASH_MISMATCH"
+        ]
+      }
+    ]
+  },
+  "failures": []
+}

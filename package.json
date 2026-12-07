@@ -1,0 +1,21 @@
+{
+  "name": "proofgate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProofGate — Multi-Chain Pre-Sign Control & Zero-Trust Cryptographic Evidence Gate for Solana, EVM, Move & AI Agents",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter @proofgate/web dev",
+    "build": "pnpm --filter @proofgate/core build && pnpm --filter @proofgate/cli build && pnpm --filter @proofgate/web build",
+    "test": "pnpm --filter @proofgate/core test",
+    "benchmark": "pnpm --filter @proofgate/cli exec tsx src/index.ts benchmark",
+    "litesvm": "pnpm --filter @proofgate/cli exec tsx ../../scripts/litesvm-exploit-replay.ts",
+    "cli": "pnpm --filter @proofgate/cli exec tsx src/index.ts",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "next": "^15.2.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
