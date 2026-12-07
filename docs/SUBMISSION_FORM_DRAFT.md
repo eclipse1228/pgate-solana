@@ -51,12 +51,13 @@
 
 ## 5. 제출 링크 (제출 준비 완료 — 수동 제출 전 최종 확인용)
 - **Public GitHub Repo (`eclipse1228/pgate-solana`):** https://github.com/eclipse1228/pgate-solana
+- **GitHub Release `v2.0.0` (Chrome MV3 확장 zip + `SHA256SUMS.txt`):** https://github.com/eclipse1228/pgate-solana/releases/tag/v2.0.0 *(SHA-256: `0c4d1f88d2ac5d29eb5560923fea4e36687f6899c6ac7f5e1424df92e692a830`)*
 - **라이브 데모 URL (KO/EN · UI v6):** https://proofgate-busan.vercel.app
 - **Chrome 확장 피싱 차단 인터랙티브 샌드박스:** https://proofgate-busan.vercel.app/phishing-demo
 - **실제 메인넷 `$285M` Drift Squads v4 PDA (Solscan):** https://solscan.io/account/2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc
 - **실제 Devnet 위장 포기 Token-2022 민트 (Solscan):** https://solscan.io/token/8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ?cluster=devnet
 - **실제 Devnet RFC 6962 SPL Memo 앵커 (Slot `530,472,976`, 고정키 핀 일치):** https://solscan.io/tx/61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU?cluster=devnet
-- **발표 자료 PDF (한글 Style B 스위스, 11페이지):** `docs/ProofGate_Busan_2026_Pitch_Deck.pdf`
-- **3분 실동작 데모 영상 (한국어 뉴럴 TTS):** `docs/videos/ProofGate_Busan_2026_Demo_3min.mp4` *(YouTube Unlisted 업로드 후 URL 기입)*
-- **3분 11장 피칭 영상 (한국어 뉴럴 TTS):** `docs/videos/ProofGate_Busan_2026_Pitch_3min.mp4` *(YouTube Unlisted 업로드 후 URL 기입)*
+- **발표 자료 PDF (한글 Style B 스위스, 11페이지, 3.7MB):** `docs/ProofGate_Busan_2026_Pitch_Deck.pdf`
+- **3분 실동작 데모 영상 (`2분 56초`, `1280×720` H.264 + 한국어 뉴럴 TTS, 9.2MB):** `docs/videos/ProofGate_Busan_2026_Demo_3min.mp4` *(YouTube Unlisted 업로드 후 URL 기입)*
+- **3분 11장 피칭 영상 (`2분 56초`, `1280×720` H.264 + 한국어 뉴럴 TTS, 5.8MB):** `docs/videos/ProofGate_Busan_2026_Pitch_3min.mp4` *(YouTube Unlisted 업로드 후 URL 기입)*
 - **오프라인 데모데이 (2026.12.15 화 14:00 부산 BIFC II 22층):** 참석 확정
