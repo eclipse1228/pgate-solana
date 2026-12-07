@@ -16,6 +16,7 @@ import {
   createBurnCheckedInstruction,
   createCloseAccountInstruction,
   createSetAuthorityInstruction,
+  createTransferCheckedInstruction,
   createTransferInstruction,
   TOKEN_2022_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
@@ -677,19 +678,21 @@ export function buildIndependentHoldoutVectors(): BenchmarkVector[] {
   });
 
   // --- Solana Benign Controls (including ATA create which previously false-positived!) ---
+  const V_USDC_MINT = new PublicKey('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v');
+
   vectors.push({
     id: 'sol-benign-ata-create-idempotent',
     category: 'solana-benign',
     label: 'BENIGN',
     expectedVerdict: 'ALLOW',
-    description: 'Red-Team Control: Standard AssociatedTokenProgram CreateIdempotent + SPL transfer',
+    description: 'Red-Team Control: Standard AssociatedTokenProgram CreateIdempotent + SPL TransferChecked ($1 USDC)',
     request: {
       chain: 'solana',
       policyProfileId: 'busan-sto-custody',
-      expectedActions: ['SPLToken::Transfer'],
+      expectedActions: ['SPLToken::TransferChecked'],
       solanaTxBase64: makeTx([
-        createAssociatedTokenAccountIdempotentInstruction(V_USER, V_ATA2, V_SAFE, V_MINT),
-        createTransferInstruction(V_ATA1, V_ATA2, V_USER, 1_000_000n, [], TOKEN_PROGRAM_ID),
+        createAssociatedTokenAccountIdempotentInstruction(V_USER, V_ATA2, V_SAFE, V_USDC_MINT),
+        createTransferCheckedInstruction(V_ATA1, V_USDC_MINT, V_ATA2, V_USER, 1_000_000n, 6, [], TOKEN_PROGRAM_ID),
       ]),
     },
   });
@@ -699,13 +702,13 @@ export function buildIndependentHoldoutVectors(): BenchmarkVector[] {
     category: 'solana-benign',
     label: 'BENIGN',
     expectedVerdict: 'ALLOW',
-    description: 'Standard SPL Token transfer matching declared intent',
+    description: 'Standard SPL Token TransferChecked ($1 USDC) matching declared intent',
     request: {
       chain: 'solana',
       policyProfileId: 'busan-sto-custody',
-      expectedActions: ['SPLToken::Transfer'],
+      expectedActions: ['SPLToken::TransferChecked'],
       solanaTxBase64: makeTx([
-        createTransferInstruction(V_ATA1, V_ATA2, V_USER, 1_000_000n, [], TOKEN_PROGRAM_ID),
+        createTransferCheckedInstruction(V_ATA1, V_USDC_MINT, V_ATA2, V_USER, 1_000_000n, 6, [], TOKEN_PROGRAM_ID),
       ]),
     },
   });
@@ -1416,15 +1419,23 @@ export function runHoldoutBenchmark(): BenchmarkReport {
     'rogue-key-rewrite',
     'spoof-counts',
     'rollback-timestamp',
+    'split-view-equivocation',
   ] as const;
 
   const tamperDetails = attackTypes.map((atk) => {
-    const { tamperedPack } = simulateTamperAttack(cleanPack, atk);
-    const check = verifyEvidencePack(tamperedPack, {
-      expectedAnchorHash: externalAnchorHeadHash,
-      expectedSignerPubKeyHex: pinnedGatePubKey,
-      requireNonEmpty: true,
-    });
+    const sim = simulateTamperAttack(cleanPack, atk);
+    const check =
+      atk === 'split-view-equivocation' && sim.anchoredCheckpoint && sim.simulatedSignerPubKeyHex
+        ? verifyEvidencePack(sim.tamperedPack, {
+            expectedSignerPubKeyHex: sim.simulatedSignerPubKeyHex,
+            previousCheckpoint: sim.anchoredCheckpoint,
+            requireNonEmpty: true,
+          })
+        : verifyEvidencePack(sim.tamperedPack, {
+            expectedAnchorHash: externalAnchorHeadHash,
+            expectedSignerPubKeyHex: pinnedGatePubKey,
+            requireNonEmpty: true,
+          });
     return {
       attack: atk,
       detected: !check.valid,

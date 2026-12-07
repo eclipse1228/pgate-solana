@@ -16,21 +16,10 @@ import type {
   ThreatFinding,
   TraceNode,
 } from '../schema.js';
+import { KNOWN_PHISHING_DOMAINS, PHISHING_DOMAIN_COUNT } from './phishing-db.js';
 
 const MAX_UINT256_THRESHOLD = (1n << 255n) - 1n;
 const MAX_RECURSION_DEPTH = 4;
-
-// Curated PhishDestroy (CC0) & high-risk lookalike patterns for offline deterministic checks
-const KNOWN_PHISHING_DOMAINS = new Set([
-  'app-safe.global',
-  'safe-global.app',
-  'solanabusan-claim.xyz',
-  'jup-airdrop-claim.io',
-  'phantom-verify.app',
-  'claim-sol-rewards.xyz',
-  'bybit-multisig-portal.com',
-  'drift-security-council.xyz',
-]);
 
 const EVM_ABI = parseAbi([
   'function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures)',
@@ -108,11 +97,14 @@ export function checkOriginPhishing(domain?: string): { suspicious: boolean; rea
     host = raw.toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/\.$/, '');
   }
 
-  for (const listed of KNOWN_PHISHING_DOMAINS) {
-    if (host === listed || host.endsWith(`.${listed}`)) {
+  // O(1) exact + parent-domain lookup across 1,780+ MIT-licensed MetaMask/Solana phishing domains
+  const labels = host.split('.');
+  for (let i = 0; i < labels.length - 1; i++) {
+    const candidate = labels.slice(i).join('.');
+    if (KNOWN_PHISHING_DOMAINS.has(candidate)) {
       return {
         suspicious: true,
-        reason: `Host '${host}' matches PhishDestroy (CC0) high-risk Web3 phishing feed ('${listed}').`,
+        reason: `Host '${host}' matches offline MIT Solana/Web3 phishing DB (${PHISHING_DOMAIN_COUNT.toLocaleString()} entries, matched '${candidate}').`,
       };
     }
   }
@@ -636,7 +628,27 @@ export function inspectEvmRequest(
 
   ctx.programIds.add(evm.to);
 
-  // 2. Blind eth_sign check
+  // 2. ERC-7730 Clear-Signing Context Gate (when explicitly provided on institutional profiles)
+  if (evm.erc7730Context) {
+    const ctx7730 = evm.erc7730Context;
+    const addrMatches = ctx7730.address.toLowerCase() === evm.to.toLowerCase();
+    const chainMatches =
+      evm.chainId === undefined || ctx7730.chainId === evm.chainId;
+    if (!ctx7730.verified || !addrMatches || !chainMatches) {
+      ctx.findings.push({
+        id: 'evm-erc7730-context-mismatch',
+        ruleCode: 'EVM_ERC7730_CONTEXT_MISMATCH',
+        severity: 'HIGH',
+        title: 'ERC-7730 Clear-Signing Context Unverified or Target Mismatch',
+        summary: `ERC-7730 descriptor context (chain=${ctx7730.chainId}, addr=${ctx7730.address.slice(0, 10)}…, verified=${ctx7730.verified}) does not bind to tx target ${evm.to.slice(0, 10)}….`,
+        technicalDetail:
+          'Ledger ERC-7730 v2 rule: wallet must verify descriptor context (chainId + address) before trusting human-readable clear-signing labels.',
+        affectedAddress: evm.to,
+      });
+    }
+  }
+
+  // 2b. Blind eth_sign check
   if (evm.rawMethod === 'eth_sign') {
     ctx.actualActions.push('eth_sign(RAW_HASH)');
     ctx.findings.push({

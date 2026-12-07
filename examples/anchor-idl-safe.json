@@ -1,0 +1,48 @@
+{
+  "address": "BusanSTOVau1t111111111111111111111111111111",
+  "metadata": {
+    "name": "busan_sto_escrow_safe",
+    "version": "0.1.0",
+    "spec": "0.30.0",
+    "description": "Reference safe Anchor 0.30 IDL passing all 9 deterministic ProofGate security rules."
+  },
+  "instructions": [
+    {
+      "name": "deposit_sto_escrow",
+      "accounts": [
+        { "name": "authority", "writable": true, "signer": true },
+        {
+          "name": "escrow_vault",
+          "writable": true,
+          "signer": false,
+          "pda": {
+            "seeds": [
+              { "kind": "const", "value": [101, 115, 99, 114, 111, 119] },
+              { "kind": "account", "path": "authority" }
+            ]
+          },
+          "relations": ["sto_mint"]
+        },
+        {
+          "name": "sto_mint",
+          "writable": false,
+          "signer": false,
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        },
+        {
+          "name": "token_program",
+          "writable": false,
+          "signer": false,
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "writable": false,
+          "signer": false,
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [{ "name": "amount", "type": "u64" }]
+    }
+  ]
+}

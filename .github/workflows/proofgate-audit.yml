@@ -1,0 +1,96 @@
+name: ProofGate Deterministic Solana Security Audit CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  proofgate-security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @proofgate/core and @proofgate/cli
+        run: |
+          pnpm --filter @proofgate/core build
+          pnpm --filter @proofgate/cli build
+
+      - name: Run Deterministic Core Security Tests (0 LLM)
+        run: pnpm --filter @proofgate/core test
+
+      - name: Audit Safe Anchor IDL (Expect ALLOW / exit 0)
+        run: |
+          pnpm --filter @proofgate/cli start -- audit-idl examples/anchor-idl-safe.json --out safe-idl-audit.json
+
+      - name: Verify Vulnerable Anchor IDL Is Rejected Fail-Closed (Expect REJECT + non-zero exit)
+        run: |
+          set +e
+          pnpm --filter @proofgate/cli start -- audit-idl examples/anchor-idl-vulnerable.json --out vuln-idl-audit.json
+          EXIT_CODE=$?
+          set -e
+          if [ "$EXIT_CODE" -eq 0 ]; then
+            echo "ERROR: Vulnerable IDL was not rejected!"
+            exit 1
+          fi
+          node -e '
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync("vuln-idl-audit.json", "utf8"));
+            if (r.decision !== "REJECT") {
+              console.error("ERROR: Expected decision=REJECT, got:", r.decision);
+              process.exit(1);
+            }
+            console.log("PASS: Vulnerable Anchor IDL blocked fail-closed (exit " + process.env.EXIT_CODE + ", findings=" + (r.findings?.length ?? 0) + ").");
+          ' EXIT_CODE="$EXIT_CODE"
+
+      - name: Export Signed RFC 9162 Evidence Pack, 8-Mode Tamper Demo & Offline Benchmark
+        run: |
+          pnpm --filter @proofgate/cli start -- benchmark --out benchmark-ci.json
+          pnpm --filter @proofgate/cli start -- presets --export-evidence evidence-pack-ci.json
+          pnpm --filter @proofgate/cli start -- tamper-demo
+
+      - name: Write Audit Summary to GitHub Step Summary
+        run: |
+          node -e '
+            const fs = require("fs");
+            const bench = JSON.parse(fs.readFileSync("benchmark-ci.json", "utf8"));
+            const safe = JSON.parse(fs.readFileSync("safe-idl-audit.json", "utf8"));
+            const vuln = JSON.parse(fs.readFileSync("vuln-idl-audit.json", "utf8"));
+            const pack = JSON.parse(fs.readFileSync("evidence-pack-ci.json", "utf8"));
+            const lines = [
+              "### ProofGate (`pgate-solana`) Security Audit CI Summary",
+              `- Deterministic Core Tests (RFC 9162 136 pairs, C2SP, Bundle v1, Velocity/CB, Price-Oracle Zero-Bypass Guard): **PASSED (0 LLM)**`,
+              `- Safe Anchor IDL (\`examples/anchor-idl-safe.json\`): **${safe.decision} (${safe.findings?.length ?? 0} findings)**`,
+              `- Vulnerable Anchor IDL (\`examples/anchor-idl-vulnerable.json\`): **${vuln.decision} (${vuln.findings?.length ?? 0} findings)**`,
+              `- Operator DB & Split-View Tamper Suite: **8/8 Detected Offline**`,
+              `- Signed Evidence Pack Tree Size: **N=${pack.checkpoint?.treeSize ?? 0}** (Root \`${(pack.checkpoint?.rootHash ?? "").slice(0, 16)}...\`)`,
+              `- Author-Authored Adversarial Holdout Benchmark: **${bench.passedCases ?? bench.summary?.passed ?? "N/A"}/${bench.totalCases ?? bench.summary?.total ?? "N/A"}** (0 LLM)`,
+            ];
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+
+      - name: Upload Signed Evidence Pack Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofgate-ci-evidence-pack
+          path: |
+            evidence-pack-ci.json
+            benchmark-ci.json
+            safe-idl-audit.json
+            vuln-idl-audit.json

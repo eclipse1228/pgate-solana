@@ -1,0 +1,22 @@
+{
+  "address": "Vu1nSTOVau1t1111111111111111111111111111111",
+  "metadata": {
+    "name": "busan_sto_vault_vulnerable",
+    "version": "0.1.0",
+    "spec": "0.30.0",
+    "description": "Intentionally vulnerable Anchor 0.30 IDL demonstrating Loopscale-class unpinned CPI, missing signer check, unconstrained writable vault, and unpinned TokenInterface."
+  },
+  "instructions": [
+    {
+      "name": "withdraw_collateral",
+      "accounts": [
+        { "name": "admin_authority", "writable": false, "signer": false },
+        { "name": "price_oracle_program", "writable": false, "signer": false },
+        { "name": "token_program", "writable": false, "signer": false },
+        { "name": "user_vault", "writable": true, "signer": false },
+        { "name": "collateral_mint", "writable": false, "signer": false }
+      ],
+      "args": [{ "name": "bump", "type": "u8" }]
+    }
+  ]
+}

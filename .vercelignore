@@ -1,0 +1,10 @@
+.knowledge/
+.build/
+docs/previews/
+docs/*.pdf
+packages/extension/.e2e-artifacts/
+packages/extension/dist/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local

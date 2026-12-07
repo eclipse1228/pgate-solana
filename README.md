@@ -1,111 +1,110 @@
-# ProofGate — Multi-Chain Pre-Sign Control & Zero-Trust Evidence Gate
+# ProofGate (`pgate-solana`) — Verifiable Solana Pre-Execution Policy Firewall & RFC 9162 Flight Recorder
 
-> **Busan Blockchain Hackathon 2026 — Track 03: Secure the Chain**  
-> **Live Demo Console:** https://proofgate-busan.vercel.app  
-> **Non-custodial, offline-deterministic, fail-closed pre-sign security gate + Ed25519 hash-chained Evidence Pack verifier for Solana, Token-2022, EVM, Sui/Move, and AI Agents.**
+> **Busan Blockchain Hackathon 2026 — Track 03: Secure the Chain**
+> Non-Custodial · Deterministic (`0 LLM` in verdict path) · Fail-Closed · `100% MIT / Apache-2.0 / ISC` (Zero AGPL/GPL)
+>
+> **Core Thesis:** Existing 2026 Solana security tools (`Blowfish/Phantom`, `SignLens`, `Squads multisig-verifier`, `Sudont`, `x402-spendguard`) warn, decode, or block — then vanish into an unverifiable local process or vendor database. **ProofGate (`pgate-solana`)** combines a **non-custodial `Fordefi / Fireblocks`-style pre-execution policy firewall** (rolling-window velocity budgets, automatic circuit breakers, `LiteSVM v1.6.3` fork diffs, declarative Policy-as-Code) with a **Linux Foundation `Sigstore / C2SP`-grade tamper-evident Flight Recorder** (dual-key `Policy Admin` + `Gate Signer`, RFC 9162 $O(\log N)$ Merkle Consistency Proofs, C2SP `tlog-checkpoint` Signed Notes, VisualSign-style verifiable WYSIWYS hashes, and Solana Devnet SPL Memo anchoring) — so any third party can prove offline *which signed policy blocked what and why* without trusting the operator's server.
 
----
-
-## 1. The $1.8B+ Blind Spot: "$0 Moved" Silent Control Transfers
-
-The most devastating Web3 exploits of 2025–2026 did **not** rely on classic smart-contract overflow bugs. They exploited the gap between **what the wallet/UI displayed (`$0 balance delta` or all-green badges)** and **what the chain actually executed**:
-
-| Incident | Chain | Loss | Mechanism Caught by ProofGate |
-| --- | --- | --- | --- |
-| **Bybit / Safe{Wallet}** (Feb 2025) | EVM | **$1.46B** | Compromised Safe UI showed routine transfer while hashed payload ran `Safe::execTransaction(operation=1 DELEGATECALL)` proxy swap |
-| **Drift Protocol** (Apr 2026) | Solana | **$285M** | Pre-signed **Durable Nonce** transactions bypassed ~150-slot expiry and transferred protocol admin authority days later |
-| **Cetus Protocol** (May 2025) | Sui / Move | **$223M** | Oversized mask in `checked_shlw` bypassed Move arithmetic overflow checks via silent left bit-shift truncation |
-| **SwissBorg via Kiln** (Sep 2025) | Solana | **$41.5M** | Compromised API injected hidden `Stake::Authorize(Withdrawer)` alongside routine `DeactivateStake` |
-| **EIP-7702 & Permit2 Phishing** (2025–2026) | EVM | **$83.8M+** | Type-4 authorization (`chainId=0` replayable) & Permit2 signatures show `$0` initial move while delegating full EOA control |
-| **SlowMist `Assign` Phishing** (Dec 2025) | Solana | **$3M+** | `SystemProgram::Assign` & `SPL::SetAuthority` show `$0` balance change while irreversibly transferring account ownership |
-| **Token-2022 "Renouncement Theatre"** (2026) | Solana | **RWA Vault Drain** | Mint & Freeze revoked (all green in legacy checkers) while `PermanentDelegate`, upgradeable `TransferHook`, or mutable `TransferFee` remain active |
-| **OpenClaw / `gadgethumans-mcp`** (2026) | AI Agent | **Key Boundary** | Malicious `SKILL.md` / MCP servers read `~/.config/solana/id.json` or leak raw private keys into outbound HTTP headers |
+- **Public Repository:** https://github.com/eclipse1228/pgate-solana
+- **Live Web Portal (KO / EN · UI v6):** https://proofgate-busan.vercel.app
+- **Interactive Chrome Extension Phishing Sandbox:** https://proofgate-busan.vercel.app/phishing-demo
+- **Live Mainnet `$285M` Drift Squads v4 PDA (MIT Pure Borsh):** [`2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc`](https://solscan.io/account/2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc)
+- **Live Devnet Token-2022 Renouncement-Theatre Mint:** [`8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ`](https://solscan.io/token/8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ?cluster=devnet) (`MintAuth=null ✓`, `FreezeAuth=null ✓`, `PermanentDelegate=ACTIVE → DO_NOT_LIST`)
+- **Live Devnet RFC 6962 SPL Memo Anchor (Slot `530,472,976`, Compile-Time Pinned Key `7f69799a3486efa2`):** [`61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU`](https://solscan.io/tx/61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU?cluster=devnet)
+- **Judge-Simulation Full-Stack E2E Log (`35 / 35 PASSED`):** [`docs/JUDGE_E2E_VERIFICATION_LOG.md`](./docs/JUDGE_E2E_VERIFICATION_LOG.md)
+- **Korean Pitch Deck PDF (Style B Swiss IKB, 11 Slides):** [`docs/ProofGate_Busan_2026_Pitch_Deck.pdf`](./docs/ProofGate_Busan_2026_Pitch_Deck.pdf)
 
 ---
 
-## 2. Formal 4-Line Threat Model
+## Honest 2026 Ecosystem Positioning (Where ProofGate Fits)
 
-1. **Protected Asset:** Busan RWA/STO issuance & vault authorities (Solana Token-2022), institutional multisig treasuries (Squads v4 / Safe), and AI Agent x402 payment budgets — strictly **non-custodial** (ProofGate never holds private keys).
-2. **Attacker Capabilities:** Compromises frontend UIs or staking APIs (Bybit/Kiln), injects hidden authority transfers (`Assign`, `SetAuthority`, `Stake::Authorize*`, `Safe::DELEGATECALL`, `Safe::multiSend`, `EIP-7702`), ships Renouncement-Theatre Token-2022 mints, wraps attacks in v0 ALTs or CPIs, or compromises the operator's server DB post-incident to delete/alter rejection logs.
-3. **Attacker Non-Capabilities:** Cannot forge the gate's out-of-band pinned HSM/KMS Ed25519 signing key, cannot break SHA-256 preimage resistance, and cannot bypass hardware/MPC signers when ProofGate enforces pre-sign gating.
-4. **Failure Condition & Validation Method:** Failure occurs if any unauthorized control transfer is marked `ALLOW`, or if an operator deletes/modifies any `REJECT` record undetected. Validated via **offline deterministic unit/adversarial holdout benchmarks (0 LLM calls)**, **real in-process Solana VM (`LiteSVM v1.6.3`) exploit & defense proofs**, **live Solana Mainnet-Beta Token-2022 RPC inspection**, and a **7-attack pinned-key tamper detection suite**.
+We credit live 2025–2026 Solana security projects openly rather than claiming "first":
 
----
-
-## 3. Reproducible Offline Benchmark Results (Air-Gapped · 0 LLM Calls)
-
-Run offline with `pnpm benchmark` (full JSON output in [docs/benchmark-report.json](file:///Users/qts/solana-busna/docs/benchmark-report.json)):
-
-| Suite | Vectors | TPR | FPR | p50 Latency | p95 Latency | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Historical Incident Replay** | 9 (8 mal / 1 benign) | **100%** | **0%** | **0.444 ms** | 2.488 ms | Busan STO, Drift, Kiln, SlowMist, Bybit, EIP-7702, Cetus, Agent/MCP, Clean Control |
-| **Independent Adversarial Holdout** | **53** (41 mal / 12 benign) | **100%** | **0%** | **< 0.2 ms** | **< 0.5 ms** | **Zero overlap with demo presets.** Includes v0 ALT, Safe CALL→enableModule, MultiSend packed DELEGATECALL, EIP-712 SafeTx, ERC2612 permit, Stake disc=11 & Withdraw, Token-2022 0bps mutable fee / dormant hook / opcodes 26 & 36, Move underscore-mask evasion, x402 wire-vs-JSON mismatch & smuggled Assign, `ATokenGPv` benign control |
-| **Pinned-Key Evidence Tamper Suite** | **7 attacks** | **100%** (7/7) | — | — | — | `delete-rejection`, `flip-verdict`, `modify-reason`, `truncate-tail`, `rogue-key-rewrite`, `spoof-counts`, `rollback-timestamp` |
+| Existing 2025–2026 Tool | Strength | Gap Filled by `pgate-solana` |
+|---|---|---|
+| **Phantom (Blowfish) · Solflare · Lighthouse** | Retail balance preview, phishing warnings, on-chain assertions | `$0`-delta admin takeovers (`Drift::update_admin`), no hard-deny lock for institutional signing rooms, closed server logs |
+| **SignLens** (`signlens.dev`) | Open-source Chrome pre-sign warnings | Depends on `api.signlens.dev`; does not persist or prove rejection logs |
+| **Squads `multisig-verifier` / `cli` / `monitor`** | Zero-backend Borsh decode for System/SPL/T22/ATA + Helius alerts | Custom protocol calls (`Drift::update_admin`) render as raw hex; no posture-vs-payload separation or signed compliance proof |
+| **Sudont** (`sudont.xyz`) · **x402-spendguard** | Local `LiteSVM` AI agent RPC firewall & x402 per-tx caps | No rolling-window velocity guard, automatic circuit breaker (`-32003`), dual-key Policy Admin binding, or RFC 9162 Flight Recorder |
+| **Fordefi · Fireblocks TAP · Hypernative** | Enterprise policy engines, velocity caps, circuit breakers | Closed commercial SaaS; MPC custody lock-in or vendor-trusted audit DBs |
+| **Anchorage VisualSign · Sigstore / Rekor v2** | Clear-signing specs (`SignablePayload`) & RFC 6962/C2SP transparency logs | Separate domains; not unified into a Solana pre-execution blocking firewall + verifiable WYSIWYS rejection black box |
 
 ---
 
-## 4. Real In-Process Solana VM (`LiteSVM`) & Live Mainnet Proofs
+## Architecture — One Deterministic Core (`@proofgate/core`), Four Surfaces
 
-### A. Real `LiteSVM v1.6.3` Exploit & Defense Replay
-```bash
-pnpm litesvm
-```
-1. **SlowMist `SystemProgram::Assign` Proof:** Executes real `Assign` on LiteSVM → victim balance stays `9.999995 SOL` (`0 SOL` transferred), then victim tries to transfer `1 SOL` → **`PERMANENTLY LOCKED OUT = true`**. ProofGate rejects the exact same wire bytes pre-sign in **~1ms**.
-2. **Busan STO Token-2022 "Renouncement Theatre" Proof:** Creates a real Token-2022 mint with `PermanentDelegate`, mints `1,000,000 STO` to a vault, **revokes BOTH MintAuthority & FreezeAuthority**, then proves `PermanentDelegate` burns `1,000,000 STO → 0 STO` **without the vault owner ever signing**. ProofGate rejects onboarding pre-sign in **<1ms** (`renouncementTheatreDetected: true`).
-
-### B. Live Solana Mainnet-Beta Token-2022 Inspection (PYUSD)
-```bash
-pnpm cli inspect-mint 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo --rpc https://api.mainnet-beta.solana.com
-```
-Decodes real on-chain PYUSD TLV extensions (`PermanentDelegate TLV #12` + `MintCloseAuthority TLV #3`) live in **<1ms** parsing time.
-
----
-
-## 5. Honest Out-of-Scope Boundary
-
-ProofGate explicitly does **NOT** claim to stop:
-- **Stolen endpoint private keys** bypassing the pre-sign gate entirely (e.g., Step Finance ~$40M, Phemex ~$69M, Upbit hot wallet ~$30M) — requires HSM/MPC key custody.
-- **Off-chain cross-chain bridge 1-of-1 DVN RPC poisoning** (e.g., Kelp rsETH / LayerZero ~$292M) — outside user signing surface.
-- **Live mainnet offensive probing** — ProofGate strictly uses offline deterministic analysis, Devnet, or local LiteSVM/Surfpool forks.
+1. **Verifiable Cryptographic Flight Recorder (`packages/core/src/evidence.ts` + `c2sp.ts`):**
+   - **Dual-Key Separation:** Compile-time pinned Gate Ed25519 key (`7f69799a3486efa2…`) + separate Policy Admin Ed25519 key so operators cannot quietly loosen policy limits or rewrite receipts.
+   - **Real RFC 6962/9162 $O(\log N)$ Merkle Consistency Proofs (`SUBPROOF`):** Verified across all 136 `(m, n)` pairs (`1 ≤ m ≤ n ≤ 16`). Catches **8/8 operator DB attacks**, including **Split-View Equivocation** where a dishonest operator uses the real signing key to forge a valid forked branch.
+   - **Standard C2SP `tlog-checkpoint` Signed Note & `vkey`:** Interoperable with Go `sumdb/note` & Sigstore Rekor v2 conventions.
+   - **Self-Contained Single-Receipt Bundle (`.proofgate.bundle.json`, `application/vnd.proofgate.bundle.v1+json`):** Offline `cosign verify`-style CLI verification (`npx proofgate verify-evidence <bundle|pack> --vkey ... --policy-admin ... --prev-checkpoint ...`).
+   - **Verifiable WYSIWYS & Blockaid 3-Axis Exposure (`clear-sign.ts` + `policy.ts`):** Every verdict emits a deterministic VisualSign-style `ClearSignManifest` (`Condensed / Expanded`, mandatory `fallbackText`) whose SHA-256 `manifestHash` is cryptographically bound into the Ed25519 receipt, plus orthogonal `balanceChanges / authorityMutations / approvalExposures` with `zeroDeltaAuthorityTrap`.
+2. **In-Process `LiteSVM v1.6.3` Mainnet-Fork RPC Firewall (`packages/cli` — `proofgate rpc-guard`):**
+   - Zero-SDK-change integration (`SOLANA_RPC_URL=http://127.0.0.1:8999`).
+   - **Rolling-Window Velocity Budget** (`TIMEFRAME` USD/SOL/TX caps with dry-run non-consumption on `simulateTransaction` and `--state-file` restart persistence) stops salami-slicing drains (`$180 × 6` under `$250`/tx cap → `-32002`).
+   - **Automatic Circuit Breaker** trips to `OPEN` on 3 consecutive `REJECT`s, blocking all outbound `sendTransaction` calls pre-simulation with JSON-RPC **`-32003`** and sealing `SOL_CIRCUIT_BREAKER_TRIPPED` in the Merkle ledger.
+   - **Declarative Policy-as-Code (`--policy custom.json` & `proofgate policy-diff`):** Strict fail-closed validation, `allowedPrograms` / `deniedPrograms` enforcement, `TIGHTENED`/`RELAXED` governance diffs, and **SIEM NDJSON** (`GET /evidence?format=ndjson`).
+3. **Chrome Extension (MV3) Local Hard-Deny Pre-Sign Blocker (`packages/extension`):**
+   - Intercepts `window.solana` (Phantom/Solflare/Backpack) + **Wallet Standard** (`signTransaction`, `signAllTransactions`, `signAndSendTransaction`, `signMessage`, `signIn` SIWS) BEFORE wallet popups open — **100% local zero-server-trust** (optional local `127.0.0.1:8999` LiteSVM only; zero remote fallback).
+   - **`hardDenyCritical` Lock:** Mandatory ON for `institutional-multisig` & `ai-agent-x402` (toggleable for `retail-strict`) — removes the override button on `CRITICAL REJECT` and hard-blocks forged approval messages in the service worker (`65/65 PASS` in real Google Chrome 158).
+4. **Squads v4 Watchdog, Wallet Delegate Revoke & Token-2022 Checklist (`packages/web` + `packages/cli`):**
+   - Clean-room MIT Squads v4 Borsh decoder separating **Governance Posture** (`time_lock=0s`) from **Payload Attacks** (`Drift::update_admin`), with webhook testing, Vercel Private Blob snapshot subscriptions, and ~1s WebSocket CLI daemon (`npx proofgate watch-squads`).
+   - Full SPL + Token-2022 Wallet Delegate Inventory with live USD exposure + non-custodial one-click `opcode 5` Revoke TX builder (fail-closed `SOL_WALLET_SCAN_RPC_INCOMPLETE` on RPC failure).
+   - Token-2022 Permission & Extension Checklist distinguishing regulated issuers (Mainnet Paxos `PYUSD` → `HOLD`) from Renouncement-Theatre traps (Devnet `8V5X…NuiJ` → `DO_NOT_LIST`) + 9-rule Anchor IDL auditor.
 
 ---
 
-## 6. Quickstart (Works 100% Offline for Core & CLI)
+## Quick Start & Reproducible Verification
 
 ```bash
-# Install dependencies (Node 22+, pnpm 10+)
 pnpm install
+pnpm -r typecheck
+pnpm --filter @proofgate/core build && pnpm --filter @proofgate/core test   # 20 / 20 PASS
+pnpm --filter @proofgate/cli build
 
-# Build all workspace packages
-pnpm build
+# 1. Decode LIVE Mainnet $285M Drift Squads v4 PDA (MIT-clean Borsh, ZERO AGPL @sqds/multisig)
+pnpm --filter @proofgate/cli start -- inspect-squads 2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc --cluster mainnet
 
-# Run hardened Vitest suite (0 network / 0 LLM calls)
-pnpm test
+# 2. Live Squads v4 Watchdog (one-shot or ~1s WebSocket CLI daemon)
+pnpm --filter @proofgate/cli start -- watch-squads 2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc --once
 
-# Run separated Incident Replay + 53-vector Independent Holdout + 7-attack Tamper Benchmark
-pnpm benchmark
+# 3. Audit LIVE Devnet Renouncement-Theatre Mint vs Mainnet Paxos PYUSD
+pnpm --filter @proofgate/cli start -- inspect-mint 8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ --cluster devnet
+pnpm --filter @proofgate/cli start -- inspect-mint 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo --cluster mainnet
 
-# Run real in-process LiteSVM exploit & pre-sign defense proofs
-pnpm litesvm
+# 4. Drop-In LiteSVM v1.6.3 Local RPC Firewall (with Velocity, Circuit Breaker, Policy-as-Code & SIEM NDJSON)
+pnpm --filter @proofgate/cli start -- rpc-guard --port 8999 --profile ai-agent-x402 --state-file ./velocity.jsonl
+# SOLANA_RPC_URL=http://127.0.0.1:8999 <your-solana-agent-or-cli>
 
-# Start interactive Web Security Console locally
-pnpm dev
+# 5. Offline cosign-style Evidence / Single-Receipt Bundle Verification & 8-Mode Tamper Demo
+pnpm --filter @proofgate/cli start -- verify-evidence proofgate-receipt-0.proofgate.bundle.json --vkey "<C2SP_VKEY>" --policy-admin "<ADMIN_PUBKEY>"
+pnpm --filter @proofgate/cli start -- tamper-demo
+
+# 6. Full Verification Suites
+pnpm benchmark                                # 53 / 53 Adversarial Holdout (100% TPR, 0% FPR, 0 LLM)
+npx tsx scripts/test-litesvm-guard.ts         # 53 / 53 LiteSVM + Velocity + Circuit Breaker + Bundle + Policy
+pnpm --filter @proofgate/extension verify     # 65 / 65 Real Google Chrome 158 MV3 + Hard-Deny E2E
+npx tsx scripts/judge-e2e-verification.ts     # 35 / 35 Live Production Full-Stack E2E
 ```
 
 ---
 
-## 7. Open-Source License Audit (100% Permissive)
+## Verified Metrics & Honest Scope Boundary
 
-ProofGate contains **zero AGPL, GPL, LGPL, or unlicensed source code**:
-- `@solana/web3.js` (MIT), `@solana/spl-token` (Apache-2.0), `litesvm` (MIT), `surfpool` CLI (Apache-2.0)
-- `viem` (MIT), `@noble/curves` (MIT), `@noble/hashes` (MIT), `bs58` (MIT)
-- `next` / `react` / `tailwindcss` (MIT), `lucide-react` (ISC)
-- Phishing heuristics informed by `phishdestroy/destroylist` (MIT / CC0); Squads v4 read-only detection implemented natively without importing AGPL `@sqds/multisig`.
+| Suite | Verified Result | Command |
+|---|---|---|
+| Full-Stack Live Production E2E (`proofgate-busan.vercel.app`) | **35 / 35 PASSED (100%)** | `npx tsx scripts/judge-e2e-verification.ts` |
+| Real Google Chrome 158 MV3 Extension + Hard-Deny E2E | **65 / 65 PASSED (100%)** | `pnpm --filter @proofgate/extension verify` |
+| LiteSVM v1.6.3 Fork + Velocity + Circuit Breaker + Policy E2E | **53 / 53 PASSED (100%)** | `npx tsx scripts/test-litesvm-guard.ts` |
+| `@proofgate/core` Unit & Cryptographic Suite (incl. 136 RFC 9162 pairs) | **20 / 20 PASSED (100%)** | `pnpm --filter @proofgate/core test` |
+| Author Adversarial Holdout (Zero Demo Preset Overlap) | **53 / 53 (100% TPR · 0% FPR · 0 LLM)** | `pnpm benchmark` |
+| Operator DB & Split-View Tamper Suite | **8 / 8 Detected Offline (100%)** | `pnpm --filter @proofgate/cli start -- tamper-demo` |
+| Production Client JS Bundle Secret Scan | **0 Private Keys / Seeds Exposed** | `P4-C` in `judge-e2e-verification.ts` |
+| License Purity | **100% MIT / Apache-2.0 / ISC** | Zero AGPL/GPL (`@sqds/multisig`, `elkjs` excluded) |
 
----
-
-## 8. AI Tool & Red-Team Verification Disclosure
-
-Per hackathon transparency best practices:
-- **Runtime Verdict Path:** **0% AI / 0 LLM calls.** Every `ALLOW` / `HOLD` / `REJECT` decision and every Ed25519 Evidence Pack verification is 100% deterministic, offline TypeScript code.
-- **Development Workflow:** AI coding & research agents (Antigravity + Grok Build `grok-4.7`) were used for multi-chain threat research, scaffolding, UI generation, and adversarial red-team code audits (which uncovered and helped patch 17 concrete P0/P1 Solana/EVM/Move/Evidence bypasses before release).
+### What ProofGate Explicitly Cannot Stop (Honest Disclosure)
+1. **Compromised Endpoints / Colluding Signers:** ProofGate is 100% non-custodial and operates at the pre-execution boundary. It cannot replace HSM/MPC key custody if a signer's machine or private key is stolen, nor stop colluding multisig signers from approving a transaction directly outside ProofGate.
+2. **Non-Revocable Mint Extensions:** Token-2022 `PermanentDelegate` is a mint-level issuer privilege that holders cannot revoke via `opcode 5` (ProofGate flags it for avoidance/exit; account-level SPL/Token-2022 `Delegate` approvals are revocable in one click).
+3. **Static vs VM Depth & Watchdog Cadence:** Legacy SPL `Transfer (opcode 3)` omits mint/decimals on the wire and fails closed to `HOLD` statically; full USD valuation on opaque CPIs requires `rpc-guard --vm litesvm`. Hosted Vercel Cron provides daily snapshots + on-demand webhook tests; ~1s real-time Squads monitoring runs via the open-source CLI WebSocket daemon (`watch-squads`).
+4. **Statutory Electronic Securities Ledger Boundary:** Public Solana is **not** a statutory electronic securities registry ledger under Korea's Electronic Securities Act (Act No. 21318, effective Feb 2027). ProofGate's Token-2022 module is strictly a **permission/extension security checklist and tamper-evident off-chain audit reference**.
+5. **Hosted Demo Sandbox vs Production Enforcement:** The public web demo's `/api/rpc-guard` isolates Velocity & Circuit Breaker state per `X-ProofGate-Session` (with interactive Reset/Pause buttons) so concurrent reviewers never lock each other out. Production AI agents enforce a single-process local `npx proofgate rpc-guard --state-file` firewall bound to localhost (`127.0.0.1:8999`). Similarly, the Chrome Extension defaults to `retail-strict` (`hardDenyCritical` toggleable) while `institutional-multisig` and `ai-agent-x402` enforce non-overridable Hard-Deny on `CRITICAL REJECT`. Note that the `53/53` holdout suite is an author-authored adversarial corpus (zero overlap with the 9 UI presets).

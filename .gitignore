@@ -12,3 +12,29 @@ out/
 coverage/
 .turbo/
 .vercel
+
+# External security knowledge bases (cloned for reference, never committed)
+.knowledge/
+.build/
+.proofgate-store/
+*.tsbuildinfo
+
+# Internal planning / working drafts & heavy video artifacts (excluded from public repo)
+docs/COMMERCIAL_UPGRADE_PLAN.md
+docs/FINAL_EXECUTION_PLAN.md
+docs/OPTION_A_EXECUTION_BLUEPRINT.md
+docs/KNOWLEDGE_GAP_AUDIT.md
+docs/PRODUCT_IO_AND_BENCHMARK_6.md
+docs/videos/
+docs/previews/bench-*.png
+docs/previews/pdf-page-*.png
+docs/previews/ppt-styleb-*.png
+docs/previews/soc-v2-*.png
+docs/previews/ui-obsidian-*.png
+docs/previews/ui-v3-*.png
+docs/previews/ui-v4-*.png
+docs/previews/ui-v5-*.png
+docs/previews/v2-slide-*.png
+packages/extension/.e2e-artifacts/
+packages/extension/dist/
+

@@ -1,40 +1,62 @@
-# 부산 블록체인 해커톤 2026 — 제출 폼 복붙용 초안
+# 부산 블록체인 해커톤 2026 — 구글 폼 제출 초안 (`pgate-solana` / ProofGate)
 
-- **마감:** 2026년 12월 9일(수) 18:00
-- **트랙:** `Secure the Chain`
-- **참가 형태:** `개인`
-- **데모데이 참석 확인:** `참석` (2026년 12월 15일 화요일 14:00~17:00, 부산 BIFC II 22층)
+## 1. 프로젝트명 (Project Name)
+**ProofGate (`pgate-solana`)**
 
----
+## 2. 참가 트랙 (Track)
+**Track 03: 블록체인을 더 안전하게 (Secure the Chain)**
+*(스마트컨트랙트 취약점 분석 / 지갑과 플랫폼 보안 / 화이트해킹 기반 솔루션 / 감사 도구)*
 
-## 1. 프로젝트 명
-`ProofGate`
+## 3. 한 줄 소개 (One-Line Tagline)
+**솔라나 거래(Squads 멀티시그 · 자율 결제 AI 에이전트 · Token-2022)를 실행 직전에 로컬에서 강제 차단하고, 어떤 서명 정책으로 무엇을 왜 막았는지 운영자조차 변조·삭제할 수 없는 C2SP · RFC 9162 블랙박스로 봉인하는 100% MIT 비수탁 보안 방화벽.**
 
-## 2. 프로젝트 소개 (구글 폼 입력용)
-> **ProofGate — 멀티체인 서명 직전 Fail-Closed 통제 & 제3자 독립 검증 증거팩 게이트**
->
-> 2025~2026년 18억 달러 이상의 초대형 블록체인 사고(Bybit Safe UI 변조 $1.46B, Drift Durable Nonce $285M, Cetus Move 비트시프트 $223M, SwissBorg/Kiln API 권한 변조 $41.5M, SlowMist Assign $3M+, Token-2022 PermanentDelegate 위장 포기)는 스마트컨트랙트 버그가 아니라 **"지갑 프리뷰가 '$0 변화(안전)' 또는 'Mint/Freeze 포기(초록불)'라고 속인 상태에서 서명 직후 제어권을 탈취한 사고"**였습니다.
->
-> **ProofGate**는 HSM/MPC·지갑 앞단에 붙는 **Non-Custodial(키 미보관) · 오프라인 결정론적(LLM 호출 0회) · Fail-Closed 사전 통제 게이트**입니다.
->
-> 1. **Solana First + Multi-Chain 단일 정규화 엔진:** Solana(Legacy/v0 ALT Fail-Closed, System::Assign, SPL/Token-2022 SetAuthority 0–16, Stake Authorize 4종, BPF v3/v4, Durable Nonce, Token-2022 TLV + 2nd-hop BPF Hook 검사), EVM(Safe execTransaction CALL/DELEGATECALL 및 MultiSend 재귀 언패킹, EIP-712 SafeTx/Permit2, EIP-7702), Sui/Move(Cetus형 시프트 마스크, Cap 이전), AI Agent(SKILL/MCP 키 경계, x402 바이트 대조)를 단일 스키마로 통제합니다.
-> 2. **실제 SVM 실증 & 메인넷 라이브 RPC 검증:** 인프로세스 Solana VM(`LiteSVM v1.6.3`)에서 `SystemProgram::Assign` 영구 잠김과 부산 STO Token-2022 `PermanentDelegate` 무서명 소각(1,000,000 STO → 0 STO)을 재현·차단하며, 라이브 웹 콘솔에서 실제 솔라나 메인넷 PYUSD·USDC 민트 TLV를 실시간 검증합니다.
-> 3. **제3자 독립 검증 Zero-Trust Evidence Pack:** 거절(REJECT)·보류(HOLD)·승인(ALLOW) 전 건을 `seq + prevHash + payloadHash + policyHash + verdictDigest`로 묶어 도메인 분리 Ed25519 서명합니다. 운영자 DB가 해킹되어 거절 기록 삭제·판정 반전·위조 키 재서명·카운터 조작·타임스탬프 롤백이 발생해도 브라우저/CLI 오프라인 검증기가 7종 변조 공격을 100% 적발합니다.
-> 4. **검증된 성능 & 라이선스 클린 오픈소스:** 데모 프리셋과 완전 분리된 **53개 독립 적대적 홀드아웃 벤치마크에서 TPR 100%, FPR 0%, p50 0.125ms(LLM 0회)**를 기록했으며, AGPL/GPL을 배제한 100% MIT/Apache-2.0/CC0 스택으로 부산 STO 발행(BIFC 시험검증실/TTA 연계)과 글로벌 기관 커스터디 온프레미스 도입에 즉시 적합합니다.
+## 4. 프로젝트 소개 (Project Introduction)
 
-## 3. 라이브 데모 URL
-`https://proofgate-busan.vercel.app`
+### 명확한 문제와 2026년 솔라나 생태계 인사이트
+이미 시중에는 우수한 솔라나 보안 도구들이 존재합니다(`Phantom/Blowfish`, `SignLens`, `Squads multisig-verifier/cli/monitor`, `Sudont`, `x402-spendguard`, `Anchorage VisualSign`, `Fordefi/Fireblocks`, `Hypernative`). 그러나 실제 트레저리·AI 에이전트 운영 현장에서 **2가지 결정적 공백**이 그대로 남아 있습니다:
+1. **비수탁 환경의 실행 전 정책·상태 방어 공백:** `Fordefi/Fireblocks`는 키를 벤더 MPC로 이전해야 하고, 기존 오픈소스 도구는 단건 경고/차단만 수행해 **프롬프트 인젝션 봇의 소액 분할 탈취(Salami-Slicing)** 나 연쇄 공격에 대한 시간창 누적 한도(Velocity)·자동 비상 잠금(Circuit Breaker)이 없으며, `Squads multisig-verifier`는 `Drift::update_admin` 같은 커스텀 프로토콜 명령을 raw hex로 표시합니다.
+2. **사고 다음 날의 무증명 블랙홀:** 기존 도구는 화면에 경고하거나 로컬에서 차단한 뒤 끝납니다. 정작 사고 다음 날, 보안팀이나 AI 운영자가 **"어젯밤 정책 한도를 몰래 풀지 않았고, 차단 기록을 지우거나 이중 장부(Split-View)를 만들지 않았다"** 는 사실을 운영자 서버 DB를 믿지 않고 제3자에게 증명할 방법이 없습니다.
 
-## 4. 프로젝트 소개서 (발표 장표 PDF)
-- 파일 경로: `/Users/qts/solana-busna/docs/ProofGate_Busan_2026_Pitch_Deck.pdf` (12장, 16:9 와이드스크린, 1.8MB)
+### ProofGate (`pgate-solana`) 핵심 해결책 — 비수탁 `Fordefi/Fireblocks` 정책 방화벽 × `Sigstore/C2SP` 블랙박스
+단 하나의 100% MIT/Apache-2.0 결정론 엔진(`@proofgate/core`, **LLM 0회**, 비수탁, Fail-Closed) 위에서 실제 동작하는 제품 흐름을 통합 구현했습니다:
 
-## 5. 공개 GitHub Repo 생성 & 푸시 명령 (사용자 직접 실행)
-```bash
-cd /Users/qts/solana-busna
-gh repo create proofgate-busan --public --source=. --remote=origin --push
-```
-*(푸시 후 출력되는 `https://github.com/eclipse1228/proofgate-busan` URL을 구글 폼에 입력)*
+1. **서버 무신뢰 C2SP · RFC 9162 감사 블랙박스 (`packages/core` + `packages/cli` + `packages/web`):**
+   - **이중 키 분리:** 컴파일 타임 고정 Gate 키(`7f69799a3486efa2…`)와 별도 Policy Admin 키를 분리해 운영자의 정책 완화·기록 변조를 원천 차단.
+   - **실제 RFC 9162 $O(\log N)$ Merkle Consistency Proof (`SUBPROOF`) & 8/8 변조 적발:** 운영자가 **진짜 Gate 키로 과거 `REJECT`를 `ALLOW`로 재서명한 이중 장부(`Split-View Equivocation`)** 까지 단독 서명 통과 → 일관성 증명 `CONSISTENCY_BROKEN`으로 즉시 적발.
+   - **표준 C2SP `tlog-checkpoint` Signed Note & `vkey` + 단일 영수증 `.proofgate.bundle.json`:** `cosign verify` 스타일의 오프라인 CLI 1줄 검증(`npx proofgate verify-evidence ... --vkey --policy-admin --prev-checkpoint`)과 실제 Solana Devnet Slot `530,472,976` SPL Memo 앵커 고정키 검증.
+   - **Anchorage VisualSign 영감 Verifiable WYSIWYS & Blockaid 3축 노출:** 결정론 `ClearSignManifest`(`Condensed/Expanded` + `manifestHash`)를 영수증 서명에 직접 바인딩하고, 모든 거래를 **잔액 변동 / 권한 변경 / 위임 노출** 3축으로 분리해 `"$0 잔액 변화 · 권한 탈취 함정"`을 즉시 노출.
+2. **코드 0줄 `LiteSVM v1.6.3` 메인넷 포크 AI 에이전트 로컬 RPC 방화벽 (`proofgate rpc-guard`, `53/53 PASS`):**
+   - `SOLANA_RPC_URL=http://127.0.0.1:8999` 1줄 교체로 장착.
+   - **Fordefi/Fireblocks형 롤링 시간창 Velocity 예산**(`$250` 단건 한도 아래 `$180 × 6회` 분할 탈취 시 `-32002` 차단, `simulateTransaction` dry-run 비차감, `--state-file` 재시작 유지) + **Hypernative형 자동 Circuit Breaker**(3연속 `REJECT` 시 `-32003` 비상 잠금 + 머클 기록) + **선언형 Policy-as-Code**(`--policy custom.json`, `allowedPrograms/deniedPrograms`, `proofgate policy-diff`) + **SIEM NDJSON**(`GET /evidence?format=ndjson`).
+3. **Chrome Extension (MV3) 로컬 Hard-Deny 서명 차단기 (`packages/extension`, 실제 Chrome 158 `65/65 PASS`):**
+   - 원격 서버 전송 0(로컬 오프라인 + 선택적 로컬 `127.0.0.1:8999` LiteSVM 전용). `window.solana` + **Wallet Standard**의 `signTransaction`/`signAllTransactions`/`signMessage`/`signIn`(SIWS)을 팝업 직전에 가로채며, 기관·AI 프로필(`hardDenyCritical`)에서는 `CRITICAL REJECT` 시 강제 진행 버튼 자체를 제거하고 백그라운드에서 강제 차단합니다.
+4. **Squads v4 워치독 · 지갑 위임(Delegate) 원클릭 Revoke · Token-2022 권한 체크리스트 (`packages/web` + `packages/cli`):**
+   - AGPL 없는 MIT 순수 Borsh 디코더로 메인넷 `$285M` Drift PDA(`2QmMUB…DDAwc`)를 해독하고 **거버넌스 자세(`time_lock=0s`) vs 페이로드 공격(`Drift::update_admin`)** 을 분리. 웹훅 테스트·Vercel Private Blob 일일 스냅샷 및 1초 실시간 WebSocket CLI 데몬 제공.
+   - SPL + Token-2022 지갑 위임 전수 조회(RPC 실패 시 `SOL_WALLET_SCAN_RPC_INCOMPLETE` Fail-Closed `HOLD`) 및 공식 `opcode 5` 비수탁 원클릭 Revoke TX 빌더.
+   - Token-2022 권한·확장 체크리스트(메인넷 Paxos PYUSD `HOLD` vs Devnet 위장 포기 민트 `8V5X…NuiJ` `DO_NOT_LIST`) + 9규칙 Anchor IDL 감사.
 
-## 6. 영상 촬영 가이드
-- **3분 이내 데모 영상 / 피칭 영상 대본:** `/Users/qts/solana-busna/docs/DEMO_VIDEO_SCRIPT.md`
-- YouTube에 `'일부 공개(Unlisted)'`로 업로드 후 두 링크를 구글 폼에 붙여넣으면 제출 완료!
+### 실증 및 재현 검증 기록
+- **라이브 프로덕션 풀스택 E2E (`https://proofgate-busan.vercel.app`):** **35 / 35 PASSED (100%)** (`docs/JUDGE_E2E_VERIFICATION_LOG.md`)
+- **실제 Chrome 158 MV3 확장 + Hard-Deny E2E:** **65 / 65 PASSED**
+- **LiteSVM v1.6.3 + Velocity + Circuit Breaker + Policy-as-Code E2E:** **53 / 53 PASSED**
+- **Core 단위·암호학 테스트 (RFC 9162 136쌍 · Split-View · C2SP · Bundle · 가격 오라클 `$0` 주입 회귀 포함):** **20 / 20 PASSED**
+- **저자 자체 제작 적대적 홀드아웃(데모 9개 프리셋과 비중복):** **53 / 53 (100% TPR · 0% FPR · 0 LLM)**
+
+### 명시적 범위 및 정직한 한계 공개
+- 비수탁 실행 전 방화벽이므로 악성 공동서명자 공모, 서명 PC 장악·개인키 탈취(HSM/MPC 영역)는 대체하지 못합니다.
+- Token-2022 `PermanentDelegate`는 민트 레벨 권한이라 보유자 회수(`opcode 5`)가 불가능해 경고·회피를 안내합니다(계정 레벨 `Delegate`만 원클릭 회수).
+- 퍼블릭 솔라나는 2027년 2월 시행 개정 전자증권법상 법정 등록 원장이 아니며, ProofGate의 Token-2022 기능은 **권한·확장 보안 체크리스트 및 오프체인 감사 참조 도구**입니다.
+- 호스팅 Vercel 크론은 일 1회 스냅샷 + 수동 웹훅 테스트 용도이며, 1초 단위 실시간 Squads 감시는 오픈소스 CLI WebSocket 데몬을 사용합니다.
+- 공개 웹 콘솔의 `/api/rpc-guard`는 동시 심사 시 서로 잠금 간섭이 생기지 않도록 `X-ProofGate-Session` 단위 샌드박스로 격리되며, 실제 프로덕션 AI 에이전트는 단일 로컬 프로세스(`npx proofgate rpc-guard --state-file`)로 운영합니다. Chrome 확장은 기본 `retail-strict`(토글형 Hard-Deny)이며 기관·AI 프로필은 `CRITICAL REJECT` 시 강제 잠금을 상시 적용합니다.
+
+## 5. 제출 링크 (제출 준비 완료 — 수동 제출 전 최종 확인용)
+- **Public GitHub Repo (`eclipse1228/pgate-solana`):** https://github.com/eclipse1228/pgate-solana
+- **라이브 데모 URL (KO/EN · UI v6):** https://proofgate-busan.vercel.app
+- **Chrome 확장 피싱 차단 인터랙티브 샌드박스:** https://proofgate-busan.vercel.app/phishing-demo
+- **실제 메인넷 `$285M` Drift Squads v4 PDA (Solscan):** https://solscan.io/account/2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc
+- **실제 Devnet 위장 포기 Token-2022 민트 (Solscan):** https://solscan.io/token/8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ?cluster=devnet
+- **실제 Devnet RFC 6962 SPL Memo 앵커 (Slot `530,472,976`, 고정키 핀 일치):** https://solscan.io/tx/61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU?cluster=devnet
+- **발표 자료 PDF (한글 Style B 스위스, 11페이지):** `docs/ProofGate_Busan_2026_Pitch_Deck.pdf`
+- **3분 실동작 데모 영상 (한국어 뉴럴 TTS):** `docs/videos/ProofGate_Busan_2026_Demo_3min.mp4` *(YouTube Unlisted 업로드 후 URL 기입)*
+- **3분 11장 피칭 영상 (한국어 뉴럴 TTS):** `docs/videos/ProofGate_Busan_2026_Pitch_3min.mp4` *(YouTube Unlisted 업로드 후 URL 기입)*
+- **오프라인 데모데이 (2026.12.15 화 14:00 부산 BIFC II 22층):** 참석 확정

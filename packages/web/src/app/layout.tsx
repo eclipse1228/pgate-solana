@@ -1,10 +1,23 @@
 import type { Metadata } from 'next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'ProofGate — Multi-Chain Pre-Sign Control & Zero-Trust Evidence Gate',
+  title: 'ProofGate v2 — Solana Pre-Execution Firewall & Zero-Trust SOC',
   description:
-    'Deterministic, non-custodial pre-sign security gate and cryptographic Evidence Pack verifier for Solana, Token-2022, EVM, Sui/Move, and AI Agents.',
+    'Non-custodial, offline-deterministic Solana pre-sign security operations center with RFC 6962 Merkle transparency proofs, Squads v4 decoding, Busan STO Token-2022 audit, and AI Agent RPC Firewall.',
 };
 
 export default function RootLayout({
@@ -13,8 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen grid-bg text-slate-100 selection:bg-cyan-500/30">
+    <html lang="ko" className={`dark ${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-[#09090b] font-sans text-zinc-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-100">
         {children}
       </body>
     </html>

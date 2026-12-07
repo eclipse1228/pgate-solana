@@ -8,6 +8,7 @@ import {
   FileCheck2,
   Fingerprint,
   RotateCcw,
+  ShieldCheck,
   Skull,
 } from 'lucide-react';
 import {
@@ -16,26 +17,36 @@ import {
   type EvidencePack,
   type TamperAttackType,
 } from '@proofgate/core';
+import { useLang } from './i18n';
+import { SpotlightCard } from './ObsidianPrimitives';
 
 interface EvidenceVerifierPanelProps {
   cleanPack: EvidencePack;
   pinnedSignerPubKeyHex: string;
 }
 
-const TAMPER_BUTTONS: Array<{ id: TamperAttackType; label: string; desc: string }> = [
-  { id: 'delete-rejection', label: 'Delete 1 REJECT', desc: 'Silent omission in operator DB' },
-  { id: 'flip-verdict', label: 'Flip REJECT → ALLOW', desc: 'Mutate verdict without key' },
-  { id: 'modify-reason', label: 'Alter Audit Reason', desc: 'Hide policy violation text' },
-  { id: 'rogue-key-rewrite', label: 'Rogue-Key Rewrite', desc: 'Re-sign full chain w/ rogue Ed25519' },
-  { id: 'spoof-counts', label: 'Spoof Header Counts', desc: 'Set rejectedCount=0 in metadata' },
-  { id: 'rollback-timestamp', label: 'Rollback Timestamp', desc: 'Backdate receipt to 2020' },
-  { id: 'truncate-tail', label: 'Truncate Tail', desc: 'Drop latest receipt after anchor' },
+const TAMPER_BUTTONS: Array<{
+  id: TamperAttackType;
+  code: string;
+  labelKo: string;
+  labelEn: string;
+  descKo: string;
+  descEn: string;
+}> = [
+  { id: 'delete-rejection', code: 'ATK-01', labelKo: '거절 1건 삭제', labelEn: 'Delete 1 Rejection', descKo: '운영자 DB에서 REJECT 몰래 삭제', descEn: 'Operator deletes a REJECT from DB' },
+  { id: 'flip-verdict', code: 'ATK-02', labelKo: 'REJECT → ALLOW 조작', labelEn: 'Flip REJECT → ALLOW', descKo: '서명 키 없이 판정 결과 변조', descEn: 'Tamper verdict without signing key' },
+  { id: 'modify-reason', code: 'ATK-03', labelKo: '감사 사유 변조', labelEn: 'Modify Audit Reason', descKo: '정책 위반 사유 텍스트 은폐', descEn: 'Alter policy violation reason text' },
+  { id: 'rogue-key-rewrite', code: 'ATK-04', labelKo: '위조 키 체인 재작성', labelEn: 'Rogue Key Rewrite', descKo: '공격자 Ed25519 키로 전체 재서명', descEn: 'Re-sign whole chain with rogue key' },
+  { id: 'spoof-counts', code: 'ATK-05', labelKo: '요약 카운터 위조', labelEn: 'Spoof Summary Counts', descKo: '헤더 rejectedCount=0 조작', descEn: 'Forge header rejectedCount=0' },
+  { id: 'rollback-timestamp', code: 'ATK-06', labelKo: '타임스탬프 롤백', labelEn: 'Rollback Timestamp', descKo: '영수증 시각을 2020년으로 위조', descEn: 'Forge receipt timestamp to 2020' },
+  { id: 'truncate-tail', code: 'ATK-07', labelKo: '말단 영수증 절삭', labelEn: 'Truncate Tail Receipt', descKo: '앵커 이후 최신 거절 기록 절삭', descEn: 'Drop latest rejection after anchor' },
 ];
 
 export function EvidenceVerifierPanel({
   cleanPack,
   pinnedSignerPubKeyHex,
 }: EvidenceVerifierPanelProps) {
+  const { t } = useLang();
   const [activeAttack, setActiveAttack] = useState<TamperAttackType | null>(null);
   const [customJson, setCustomJson] = useState('');
   const [customAnchor, setCustomAnchor] = useState('');
@@ -46,15 +57,20 @@ export function EvidenceVerifierPanel({
         const parsed = JSON.parse(customJson) as EvidencePack;
         return {
           activePack: parsed,
-          attackNote:
-            'Verifying externally pasted EvidencePack JSON against pinned gate public key (zero server trust).',
+          attackNote: t(
+            '외부에서 붙여넣은 EvidencePack JSON을 고정 게이트 공개키로 브라우저에서 직접 검증 중입니다 (서버 신뢰 0).',
+            'Independently verifying pasted external EvidencePack JSON in-browser against the pinned public key (zero server trust).'
+          ),
           customParseErr: null as string | null,
           isExternalMode: true,
         };
       } catch (e) {
         return {
           activePack: cleanPack,
-          attackNote: 'External JSON parse error — showing live session EvidencePack.',
+          attackNote: t(
+            '외부 JSON 파싱 오류 — 현재 세션의 라이브 EvidencePack을 표시합니다.',
+            'External JSON parse error — showing live session EvidencePack.'
+          ),
           customParseErr: e instanceof Error ? e.message : 'Invalid JSON',
           isExternalMode: false,
         };
@@ -63,8 +79,10 @@ export function EvidenceVerifierPanel({
     if (!activeAttack) {
       return {
         activePack: cleanPack,
-        attackNote:
-          'Untampered live EvidencePack verified directly in your browser (zero server trust).',
+        attackNote: t(
+          '변조되지 않은 라이브 EvidencePack을 운영자 서버 없이 브라우저에서 독립 검증했습니다 (Zero Server Trust).',
+          'Verified live untampered EvidencePack independently in-browser with zero operator server trust.'
+        ),
         customParseErr: null as string | null,
         isExternalMode: false,
       };
@@ -76,11 +94,9 @@ export function EvidenceVerifierPanel({
       customParseErr: null as string | null,
       isExternalMode: false,
     };
-  }, [activeAttack, cleanPack, customJson]);
+  }, [activeAttack, cleanPack, customJson, t]);
 
-  // 100% Independent Client-Side Verification:
-  // - Session mode pins current session's external anchor head & count + pinned gate pubkey.
-  // - External JSON paste mode pins gate pubkey + optional user-supplied external anchor hash.
+  // 100% Independent Client-Side Verification
   const verification = useMemo(
     () =>
       verifyEvidencePack(activePack, {
@@ -116,77 +132,93 @@ export function EvidenceVerifierPanel({
   }
 
   return (
-    <div className="space-y-5">
-      {/* Header & Verification Verdict */}
-      <div
-        className={`rounded-xl border p-5 ${
-          verification.valid
-            ? 'border-emerald-500/40 bg-emerald-950/20'
-            : 'border-red-500/50 bg-red-950/30'
-        }`}
+    <div className="space-y-6">
+      {/* 1. Zero-Trust Verification Verdict Banner */}
+      <SpotlightCard
+        accent={verification.valid ? 'emerald' : 'crimson'}
+        className="p-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              {verification.valid ? (
-                <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-              ) : (
-                <AlertOctagon className="h-5 w-5 text-red-400" />
-              )}
-              <h2 className="text-base font-bold text-white">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono-tight text-[11px] font-semibold ${
+                  verification.valid
+                    ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                    : 'border-red-500/40 bg-red-500/15 text-red-300'
+                }`}
+              >
+                {verification.valid ? (
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                ) : (
+                  <AlertOctagon className="h-3.5 w-3.5" />
+                )}
                 {verification.valid
-                  ? `ZERO-TRUST VERIFICATION PASSED (${verification.verifiedCount}/${safeReceipts.length} Receipts Valid)`
-                  : `TAMPER / OMISSION DETECTED (${verification.failures.length} Cryptographic Violation${verification.failures.length > 1 ? 's' : ''})`}
+                  ? t('무결성 검증 통과', 'INTEGRITY VERIFIED')
+                  : t('변조 / 누락 적발', 'TAMPERING DETECTED')}
+              </span>
+              <h2 className="text-base font-semibold tracking-tight text-white">
+                {verification.valid
+                  ? t(
+                      `무신뢰 검증 통과 (${verification.verifiedCount}/${safeReceipts.length}건 영수증 유효)`,
+                      `Zero-Trust Verification PASSED (${verification.verifiedCount}/${safeReceipts.length} receipts valid)`
+                    )
+                  : t(
+                      `DB 변조 / 삭제 적발 (암호학 위반 ${verification.failures.length}건)`,
+                      `DB Tampering / Deletion DETECTED (${verification.failures.length} cryptographic violation(s))`
+                    )}
               </h2>
             </div>
-            <p className="mt-1.5 text-xs text-slate-300">{attackNote}</p>
-            <div className="mt-3 grid grid-cols-1 gap-1.5 font-mono-tight text-[11px] text-slate-400 sm:grid-cols-2">
-              <div className="truncate">
-                <span className="text-slate-500">Pinned Gate PubKey: </span>
-                <span className="text-cyan-300">{pinnedSignerPubKeyHex}</span>
+
+            <p className="mt-2 text-xs leading-relaxed text-zinc-400">{attackNote}</p>
+
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="obsidian-inset truncate rounded-xl px-3.5 py-2.5 font-mono-tight text-[11px]">
+                <span className="text-zinc-500">{t('고정 공개키 (Pinned PubKey) · ', 'Pinned Signer PubKey · ')}</span>
+                <span className="text-zinc-200">{pinnedSignerPubKeyHex}</span>
               </div>
-              <div className="truncate">
-                <span className="text-slate-500">External Anchor Head: </span>
+              <div className="obsidian-inset truncate rounded-xl px-3.5 py-2.5 font-mono-tight text-[11px]">
+                <span className="text-zinc-500">{t('외부 앵커 헤드 (Anchor Head) · ', 'External Anchor Head · ')}</span>
                 <span className="text-emerald-300">
                   {isExternalMode
-                    ? customAnchor.trim() || 'Optional (enter below)'
+                    ? customAnchor.trim() || t('선택 입력 (하단)', 'Optional (below)')
                     : cleanPack.chainHeadHash}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               onClick={() => {
                 setActiveAttack(null);
                 setCustomJson('');
                 setCustomAnchor('');
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-emerald-400"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.08]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Restore Clean Chain
+              {t('원본 체인 복원', 'Restore Clean Chain')}
             </button>
             <button
               onClick={downloadEvidenceJson}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
             >
               <Download className="h-3.5 w-3.5" />
-              Export Pack JSON
+              {t('증거팩 JSON 내보내기', 'Export Evidence JSON')}
             </button>
           </div>
         </div>
 
-        {/* Failure Diagnostics */}
+        {/* Cryptographic Failure Diagnostics */}
         {!verification.valid && (
-          <div className="mt-4 space-y-2 border-t border-red-500/30 pt-3">
+          <div className="mt-4 space-y-2 border-t border-white/[0.08] pt-4">
             {verification.failures.map((f, idx) => (
               <div
                 key={idx}
-                className="flex flex-wrap items-start gap-2 rounded-lg border border-red-500/40 bg-black/50 p-2.5 font-mono-tight text-xs"
+                className="flex flex-wrap items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-950/30 px-3.5 py-2.5 font-mono-tight text-xs"
               >
-                <span className="rounded bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                <span className="rounded-md bg-red-500 px-2 py-0.5 text-[10px] font-semibold text-white">
                   {f.code}
                 </span>
                 <span className="text-red-200">{f.detail}</span>
@@ -194,15 +226,24 @@ export function EvidenceVerifierPanel({
             ))}
           </div>
         )}
-      </div>
+      </SpotlightCard>
 
-      {/* 7-Attack Tamper Simulator */}
-      <div className="rounded-xl border border-slate-800 bg-[#0d121b] p-5">
-        <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-300">
-          <Skull className="h-4 w-4" />
-          Interactive Operator-DB Tamper Simulator (Click Any Attack → Independent Browser Verifier Catches It)
-        </h3>
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 2. 7-Attack Tamper Simulator Grid */}
+      <SpotlightCard className="p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
+            <Skull className="h-4 w-4 text-red-400" />
+            {t(
+              '운영자 DB 변조 시뮬레이터 (7종 공격 클릭 → 브라우저 독립 검증기가 100% 적발)',
+              'Operator DB Tamper Simulator (Click any of 7 attacks → In-Browser Verifier catches 100%)'
+            )}
+          </h3>
+          <span className="font-mono-tight text-[10px] text-zinc-500">
+            Noble Ed25519 + SHA-256 · Client-Side Only
+          </span>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {TAMPER_BUTTONS.map((btn) => {
             const selected = !isExternalMode && activeAttack === btn.id;
             return (
@@ -212,102 +253,175 @@ export function EvidenceVerifierPanel({
                   setCustomJson('');
                   setActiveAttack(btn.id);
                 }}
-                className={`rounded-lg border p-3 text-left transition ${
+                className={`group rounded-xl border p-3.5 text-left transition-all ${
                   selected
-                    ? 'border-red-400 bg-red-950/50 text-white'
-                    : 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-red-500/50 hover:bg-red-950/20'
+                    ? 'border-red-500/50 bg-red-500/15 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]'
+                    : 'border-white/[0.07] bg-[#0c0c0f] text-zinc-300 hover:border-red-500/35 hover:bg-red-950/20'
                 }`}
               >
-                <div className="text-xs font-bold">{btn.label}</div>
-                <div className="mt-0.5 text-[11px] text-slate-400">{btn.desc}</div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-tight text-[10px] text-zinc-500 group-hover:text-red-300">
+                    {btn.code}
+                  </span>
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      selected ? 'bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.9)]' : 'bg-zinc-700 group-hover:bg-red-400/70'
+                    }`}
+                  />
+                </div>
+                <div className="mt-1.5 text-xs font-semibold text-zinc-100">{t(btn.labelKo, btn.labelEn)}</div>
+                <div className="mt-0.5 text-[11px] text-zinc-500">{t(btn.descKo, btn.descEn)}</div>
               </button>
             );
           })}
-        </div>
-      </div>
 
-      {/* Hash-Chain Ledger Table */}
-      <div className="rounded-xl border border-slate-800 bg-[#0d121b] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-            <Fingerprint className="h-4 w-4 text-cyan-400" />
-            Append-Only Signed Hash Chain ({safeReceipts.length} Receipts)
+          <button
+            onClick={() => {
+              setActiveAttack(null);
+              setCustomJson('');
+              setCustomAnchor('');
+            }}
+            className={`group rounded-xl border p-3.5 text-left transition-all ${
+              !isExternalMode && activeAttack === null
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-white'
+                : 'border-white/[0.07] bg-[#0c0c0f] text-zinc-300 hover:border-emerald-500/35 hover:bg-emerald-950/15'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tight text-[10px] text-emerald-400">CLEAN</span>
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            </div>
+            <div className="mt-1.5 text-xs font-semibold text-zinc-100">{t('원본 무결성 체인', 'Clean Verified Chain')}</div>
+            <div className="mt-0.5 text-[11px] text-zinc-500">{t('검증된 라이브 원장으로 복원', 'Restore clean live ledger')}</div>
+          </button>
+        </div>
+      </SpotlightCard>
+
+      {/* 3. Append-Only Signed Hash Chain */}
+      <SpotlightCard className="p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-white/[0.06]">
+          <h3 className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
+            <Fingerprint className="h-4 w-4 text-zinc-400" />
+            {t(
+              `추가 전용 서명 해시체인 원장 (${safeReceipts.length}건 영수증)`,
+              `Append-Only Signed Hash Chain (${safeReceipts.length} receipts)`
+            )}
           </h3>
-          <div className="flex gap-2 font-mono-tight text-[11px]">
-            <span className="text-red-300">REJECT: {activePack?.rejectedCount ?? 0}</span>
-            <span className="text-amber-300">HOLD: {activePack?.heldCount ?? 0}</span>
-            <span className="text-emerald-300">ALLOW: {activePack?.allowedCount ?? 0}</span>
+          <div className="flex items-center gap-3 font-mono-tight text-[11px]">
+            <span className="text-red-300">REJECT {activePack?.rejectedCount ?? 0}</span>
+            <span className="text-zinc-600">·</span>
+            <span className="text-amber-300">HOLD {activePack?.heldCount ?? 0}</span>
+            <span className="text-zinc-600">·</span>
+            <span className="text-emerald-300">ALLOW {activePack?.allowedCount ?? 0}</span>
           </div>
         </div>
 
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-left font-mono-tight text-xs">
-            <thead>
-              <tr className="border-b border-slate-800 text-[11px] text-slate-500">
-                <th className="py-2 pr-3">SEQ</th>
-                <th className="py-2 pr-3">CHAIN</th>
-                <th className="py-2 pr-3">VERDICT</th>
-                <th className="py-2 pr-3">PREV HASH → RECEIPT HASH</th>
-                <th className="py-2 pr-3">HEADLINE</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/70">
-              {safeReceipts.map((r, idx) => {
-                const hasFail = verification.failures.some((f) => f.seq === r.seq);
-                return (
-                  <tr
-                    key={`${r.seq}-${idx}`}
-                    className={hasFail ? 'bg-red-950/35 text-red-100' : 'text-slate-300'}
-                  >
-                    <td className="py-2 pr-3 font-bold">#{r.seq}</td>
-                    <td className="py-2 pr-3 uppercase text-cyan-300">{r.chain}</td>
-                    <td className="py-2 pr-3">
+        <div className="mt-2 divide-y divide-white/[0.05]">
+          {safeReceipts.map((r, idx) => {
+            const hasFail = verification.failures.some((f) => f.seq === r.seq);
+            return (
+              <div
+                key={`${r.seq}-${idx}`}
+                className={`flex flex-col gap-2 py-3.5 px-3 transition rounded-lg sm:flex-row sm:items-center sm:justify-between ${
+                  hasFail
+                    ? 'bg-red-500/15 border border-red-500/30 my-1'
+                    : 'hover:bg-white/[0.025]'
+                }`}
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  <span
+                    className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                      hasFail
+                        ? 'bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.9)]'
+                        : r.verdict === 'REJECT'
+                          ? 'bg-red-400/80'
+                          : r.verdict === 'HOLD'
+                            ? 'bg-amber-400/80'
+                            : 'bg-emerald-400/80'
+                    }`}
+                  />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono-tight text-xs font-semibold text-white">
+                        #{r.seq}
+                      </span>
+                      <span className="rounded border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 font-mono-tight text-[10px] uppercase text-zinc-400">
+                        {r.chain}
+                      </span>
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-full px-2 py-0.5 font-mono-tight text-[10px] font-semibold ${
                           r.verdict === 'REJECT'
-                            ? 'bg-red-500/25 text-red-200'
+                            ? 'bg-red-500/15 text-red-300'
                             : r.verdict === 'HOLD'
-                              ? 'bg-amber-500/25 text-amber-200'
-                              : 'bg-emerald-500/25 text-emerald-200'
+                              ? 'bg-amber-500/15 text-amber-300'
+                              : 'bg-emerald-500/15 text-emerald-300'
                         }`}
                       >
                         {r.verdict}
                       </span>
-                    </td>
-                    <td className="py-2 pr-3 text-[11px] text-slate-400">
-                      {(r.prevHash ?? '').slice(0, 8)}… →{' '}
-                      <span className="text-slate-200">{(r.receiptHash ?? '').slice(0, 12)}…</span>
-                    </td>
-                    <td className="py-2 pr-3 font-sans text-xs">{r.headline}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                      <span className="truncate text-xs font-medium text-zinc-200">
+                        {r.headline}
+                      </span>
+                    </div>
+                    <div className="mt-1 font-mono-tight text-[11px] text-zinc-500">
+                      prev {(r.prevHash ?? '').slice(0, 10)}… → hash{' '}
+                      <span className="text-zinc-300">{(r.receiptHash ?? '').slice(0, 14)}…</span>
+                    </div>
+                  </div>
+                </div>
 
-      {/* Independent Paste-JSON Verifier */}
-      <div className="rounded-xl border border-slate-800 bg-[#0d121b] p-5 space-y-2">
-        <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-          <FileCheck2 className="h-4 w-4 text-emerald-400" />
-          Verify External EvidencePack JSON (Offline in Browser)
-        </h3>
+                <div className="shrink-0 pl-5 sm:pl-0 font-mono-tight text-[10px] text-zinc-500">
+                  {hasFail ? (
+                    <span className="rounded-md bg-red-500/20 px-2 py-0.5 font-semibold text-red-200">
+                      {t('무결성 깨짐', 'INTEGRITY BROKEN')}
+                    </span>
+                  ) : (
+                    <span className="text-zinc-500">{t('Ed25519 서명 유효 ✓', 'Ed25519 Valid ✓')}</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </SpotlightCard>
+
+      {/* 4. Independent Paste-JSON Verifier */}
+      <SpotlightCard className="p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
+            <FileCheck2 className="h-4 w-4 text-emerald-400" />
+            {t(
+              '외부 EvidencePack JSON 독립 검증 (100% 브라우저 오프라인)',
+              'Independent External EvidencePack JSON Verifier (100% In-Browser)'
+            )}
+          </h3>
+          <span className="font-mono-tight text-[10px] text-zinc-500">
+            Zero Server Trust
+          </span>
+        </div>
         <input
           value={customAnchor}
           onChange={(e) => setCustomAnchor(e.target.value)}
-          placeholder="Optional: External / On-Chain Anchor Head Hash (64 hex chars)..."
-          className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono-tight text-xs text-slate-200"
+          placeholder={t(
+            '선택: 외부 / 온체인 앵커 헤드 해시 (64 hex chars)...',
+            'Optional: external / on-chain anchor head hash (64 hex chars)...'
+          )}
+          className="obsidian-inset w-full rounded-xl px-3.5 py-2.5 font-mono-tight text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-white/25 focus:outline-none"
         />
         <textarea
           rows={3}
           value={customJson}
           onChange={(e) => setCustomJson(e.target.value)}
-          placeholder="Paste an exported ProofGate EvidencePack JSON here to verify independently without any server call..."
-          className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono-tight text-xs text-slate-200"
+          placeholder={t(
+            '내보낸 ProofGate EvidencePack JSON을 붙여넣으면 서버 호출 없이 브라우저에서 즉시 검증합니다...',
+            'Paste any exported ProofGate EvidencePack JSON to verify offline in your browser...'
+          )}
+          className="obsidian-inset w-full rounded-xl p-3.5 font-mono-tight text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-white/25 focus:outline-none"
         />
-        {customParseErr && <p className="text-xs text-red-400">{customParseErr}</p>}
-      </div>
+        {customParseErr && (
+          <p className="font-mono-tight text-xs text-red-400">{customParseErr}</p>
+        )}
+      </SpotlightCard>
     </div>
   );
 }

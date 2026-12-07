@@ -1,0 +1,28 @@
+name: ProofGate Squads Watchdog On-Demand Trigger
+
+on:
+  workflow_dispatch:
+
+jobs:
+  trigger-watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Authenticated ProofGate Watchdog Snapshot
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          WATCHDOG_URL: ${{ vars.PROOFGATE_CRON_URL || 'https://proofgate-busan.vercel.app/api/cron/watchdog' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "CRON_SECRET repository secret is not configured; skipping snapshot trigger."
+            exit 0
+          fi
+          HTTP_CODE=$(curl -sS -o /tmp/cron-response.json -w "%{http_code}" \
+            -X POST "$WATCHDOG_URL" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json")
+          echo "HTTP $HTTP_CODE"
+          cat /tmp/cron-response.json
+          echo ""
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            exit 1
+          fi

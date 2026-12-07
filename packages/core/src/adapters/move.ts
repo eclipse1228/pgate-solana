@@ -282,6 +282,7 @@ export function inspectMoveRequest(
     offlineDeterministic: true,
     llmUsedInVerdict: false,
     failClosed: true,
+    engineClassification: 'experimental-heuristic',
     latencyMs: Number((performance.now() - started).toFixed(3)),
     intentDiff: {
       displayedUiIntent: req.displayedIntent ?? 'Sui Move Transaction / Module Check',

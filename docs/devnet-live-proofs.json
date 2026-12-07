@@ -1,0 +1,271 @@
+{
+  "generatedAtIso": "2026-12-07T06:11:17.912Z",
+  "network": "solana-devnet",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "fundedPayerPubkey": "39q7k6uS2hz5rzvkPdqxAyW7CNBYsJkVr58dEJz4ERhG",
+  "devnetRenouncementTheatreMint": {
+    "mintAddress": "8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ",
+    "permanentDelegate": "3NGFCJx2UykPjeLahfepCFb5aqsFJLN9mAbHfMLcCZ2v",
+    "deployTxSignature": "4Bu4TRPNoBcfeWa6TNSPefdkYwjsvYhV8jGv2e9VcgCTn8zHLzEvqQbzs6FTqPNfqUxn6NDqWsH44oftaQfVX6XS",
+    "tokenExplorerUrl": "https://solscan.io/token/8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ?cluster=devnet",
+    "txExplorerUrl": "https://solscan.io/tx/4Bu4TRPNoBcfeWa6TNSPefdkYwjsvYhV8jGv2e9VcgCTn8zHLzEvqQbzs6FTqPNfqUxn6NDqWsH44oftaQfVX6XS?cluster=devnet",
+    "liveVerdict": "REJECT",
+    "renouncementTheatreDetected": true
+  },
+  "devnetMerkleMemoAnchor": {
+    "signature": "2rKGVAx2bg1w5LkvY3grg3sdFKB9ozJXm3rmUVwDf1PddBUNdkQ7dKw8WQjtKxTVUxQ1N36Nv1adukxF2oXintxJ",
+    "slot": 530368078,
+    "memoText": "proofgate-v2|6ef155618763e6df|6|6|5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8",
+    "explorerUrl": "https://solscan.io/tx/2rKGVAx2bg1w5LkvY3grg3sdFKB9ozJXm3rmUVwDf1PddBUNdkQ7dKw8WQjtKxTVUxQ1N36Nv1adukxF2oXintxJ?cluster=devnet",
+    "gateSignerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+    "policyAdminPubKeyHex": "7d95c7f376f65afc39bd2bdff02379bf6e12ca6df955f98116f3cf5cd02cb6b7",
+    "merkleRootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8",
+    "chainHeadHash": "c4dbf16f7232c5dfcc4ad977d426ba1e4947006b796663a73ba9b91754276458",
+    "totalReceipts": 6,
+    "rejectedCount": 6
+  },
+  "sampleFundedAssignTxBase64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAECH/ps8SwL+8G9YjmPODch7MVhm0udGq+cT+91bq8XNRcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH7scLhgOVtYFgQJ1SutjRGPMKuribb0eW7G31wKRobZAQEBACQBAAAAky5ZaU258aN7gbtIdQQN3ow+K00tJh39dUnUJZGKEX0=",
+  "anchoredEvidencePack": {
+    "version": "proofgate-evidence-v1",
+    "issuer": "ProofGate Pre-Sign Control Gate",
+    "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+    "chainHeadHash": "c4dbf16f7232c5dfcc4ad977d426ba1e4947006b796663a73ba9b91754276458",
+    "merkleRootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8",
+    "checkpoint": {
+      "version": "proofgate-checkpoint-v2",
+      "origin": "proofgate.busan/devnet-v2",
+      "treeSize": 6,
+      "rootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8",
+      "chainHeadHash": "c4dbf16f7232c5dfcc4ad977d426ba1e4947006b796663a73ba9b91754276458",
+      "rejectedCount": 6,
+      "timestampIso": "2026-12-07T06:11:17.812Z",
+      "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+      "signatureHex": "9cd429874ed436cce6879a91bbb73f415c13c3689c95a329997511f73f715b0ed97c45b955af849f99dbe20cfd1e8f02fa178b55261fd29de6892d95efddbc06"
+    },
+    "onChainAnchor": {
+      "network": "solana-devnet",
+      "signature": "2rKGVAx2bg1w5LkvY3grg3sdFKB9ozJXm3rmUVwDf1PddBUNdkQ7dKw8WQjtKxTVUxQ1N36Nv1adukxF2oXintxJ",
+      "slot": 530368078,
+      "memoText": "proofgate-v2|6ef155618763e6df|6|6|5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8",
+      "explorerUrl": "https://solscan.io/tx/2rKGVAx2bg1w5LkvY3grg3sdFKB9ozJXm3rmUVwDf1PddBUNdkQ7dKw8WQjtKxTVUxQ1N36Nv1adukxF2oXintxJ?cluster=devnet",
+      "anchoredAtIso": "2026-12-07T06:11:17.812Z"
+    },
+    "signedPolicy": {
+      "profile": {
+        "id": "busan-sto-custody",
+        "name": "Busan STO & Institutional Custody",
+        "description": "Strict fail-closed policy for RWA/STO issuance, marine/carbon registries, and institutional vaults. Blocks PermanentDelegate, upgradeable hooks, durable-nonce authority changes, and blind delegatecall.",
+        "maxSolOutflow": 100,
+        "allowDurableNonce": false,
+        "allowPermanentDelegate": false,
+        "allowUpgradeableTransferHook": false,
+        "allowCloseAuthority": false,
+        "allowDelegatecall": false,
+        "allowEip7702": false,
+        "allowUnknownPrograms": false,
+        "highSeverityAction": "REJECT",
+        "requireLighthouseGuard": true
+      },
+      "policyHash": "88be2bd5569a39a3ca427ceee3f5c28a6329754af4cab37aec79c11b07bbb02b",
+      "adminPubKeyHex": "7d95c7f376f65afc39bd2bdff02379bf6e12ca6df955f98116f3cf5cd02cb6b7",
+      "signatureHex": "a913a3a78b9023b9b43d70dab2cdf7c98f4b43f6dd8040ddbaea12357deb9139626cb63350bd6cc06dba0d5a48e250f8ccc8d65d45412abe4731d84e5527bd0a",
+      "issuedAtIso": "2026-12-07T06:11:16.769Z"
+    },
+    "totalCount": 6,
+    "rejectedCount": 6,
+    "heldCount": 0,
+    "allowedCount": 0,
+    "receipts": [
+      {
+        "version": "proofgate-evidence-v1",
+        "seq": 0,
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "timestampIso": "2026-12-07T06:11:16.772Z",
+        "chain": "solana",
+        "policyProfileId": "busan-sto-custody",
+        "policyHash": "88be2bd5569a39a3ca427ceee3f5c28a6329754af4cab37aec79c11b07bbb02b",
+        "payloadHash": "9bc8238fa3807d1c1d26a82c11729c968159086e597d1f1d58b647a569a0d21e",
+        "verdictDigest": "abd250fafd0109bfc86ff5d30afdd2d61504b239e0448b555e64dafbc401a7eb",
+        "verdict": "REJECT",
+        "ruleCodes": [
+          "SOL_TOKEN2022_PERMANENT_DELEGATE"
+        ],
+        "headline": "REJECTED: Token-2022 \"Renouncement Theatre\" Detected (Mint/Freeze Revoked, Hidden Drain Extension Active)",
+        "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+        "receiptHash": "b5cff84194e7df3274327490d42be8ad38eb3beebc57e452d47af327a7e7261d",
+        "signatureHex": "cfdbbcbdfa4477aba1e33c44d65327c6d788622334250ccd7eb28e27a2a816002e59a2faf5dad7397694bcbe015ef773186979b70f076c737a0031822fe8c30b",
+        "merkleProof": {
+          "leafIndex": 0,
+          "treeSize": 6,
+          "leafHash": "4cc00ab9d4ff24d323b1cc4615b07f1bc83bb2fda7f9a196ab1bc2f82acc3964",
+          "auditPath": [
+            "f7e8799dfe4cac923751829d0ece588a6bc9c533b5828a0bda1f7e67c23bb94f",
+            "04275d6fd6b650d2f01eb0f25680b2d5549b16d3db7431fb85f00c99637c275b",
+            "d3419a9140949588bb42cf9ff11193c9a577154917d9f3efc160ae92931c575e"
+          ],
+          "rootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8"
+        }
+      },
+      {
+        "version": "proofgate-evidence-v1",
+        "seq": 1,
+        "prevHash": "b5cff84194e7df3274327490d42be8ad38eb3beebc57e452d47af327a7e7261d",
+        "timestampIso": "2026-12-07T06:11:16.787Z",
+        "chain": "solana",
+        "policyProfileId": "busan-sto-custody",
+        "policyHash": "88be2bd5569a39a3ca427ceee3f5c28a6329754af4cab37aec79c11b07bbb02b",
+        "payloadHash": "6b0a4a575b7a5ecb07b0da41b57c5bd454a2b76194b0925b3dc86822e540704a",
+        "verdictDigest": "cab49f3b80c52a4436b2b48ae3449c9218fb3f5f6f6d0b051cbb8d1242cbfd5c",
+        "verdict": "REJECT",
+        "ruleCodes": [
+          "SOL_TOKEN2022_MINT_CLOSE_AUTHORITY",
+          "SOL_TOKEN2022_MUTABLE_TRANSFER_FEE",
+          "SOL_TOKEN2022_PERMANENT_DELEGATE",
+          "SOL_TOKEN2022_UPGRADEABLE_TRANSFER_HOOK"
+        ],
+        "headline": "REJECTED: Token-2022 \"Renouncement Theatre\" Detected (Mint/Freeze Revoked, Hidden Drain Extension Active)",
+        "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+        "receiptHash": "976ef43b5e974be614f57c5c737dae95e59b90ab917105e5fda12502fadbdb32",
+        "signatureHex": "62ece0972932c8d388002df8d71814c83e5fc56a02d5084639229beb2cd03b0763243b961de5f8fde6ccd2557f8b80e35453cf930f57de1e9ad858e5c7f1d008",
+        "merkleProof": {
+          "leafIndex": 1,
+          "treeSize": 6,
+          "leafHash": "f7e8799dfe4cac923751829d0ece588a6bc9c533b5828a0bda1f7e67c23bb94f",
+          "auditPath": [
+            "4cc00ab9d4ff24d323b1cc4615b07f1bc83bb2fda7f9a196ab1bc2f82acc3964",
+            "04275d6fd6b650d2f01eb0f25680b2d5549b16d3db7431fb85f00c99637c275b",
+            "d3419a9140949588bb42cf9ff11193c9a577154917d9f3efc160ae92931c575e"
+          ],
+          "rootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8"
+        }
+      },
+      {
+        "version": "proofgate-evidence-v1",
+        "seq": 2,
+        "prevHash": "976ef43b5e974be614f57c5c737dae95e59b90ab917105e5fda12502fadbdb32",
+        "timestampIso": "2026-12-07T06:11:16.792Z",
+        "chain": "solana",
+        "policyProfileId": "institutional-multisig",
+        "policyHash": "41d26dd6987f130dc2ff29a1de5221552513d7d9fdc52c8a45d39ed597e99c76",
+        "payloadHash": "e082cf2caccfec88a117a2cc53c89df7c2b51106579ccde1f88247c1d0d304cf",
+        "verdictDigest": "868d1b0deda631fbde03777e080995db12bf261691facbe6893321de39dc08b4",
+        "verdict": "REJECT",
+        "ruleCodes": [
+          "INTENT_PAYLOAD_MISMATCH",
+          "SOL_BPF_SETAUTHORITY",
+          "SOL_DURABLE_NONCE_AUTHORITY_COMBO"
+        ],
+        "headline": "REJECTED: Program Binary / Upgrade Authority Mutation (SetAuthority)",
+        "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+        "receiptHash": "504d213e1c24f0b089352303a9d89defb7a18245a60bc8a0e793394fc5cac13f",
+        "signatureHex": "3a8764658c566acd1d03a8890e0522254252c0e3cfc3d0ada467a02aa0363e3d7b3f5cec7ae8b656b3de48c11beb598e629add6e79595dbfb7f8076f9f6fd00c",
+        "merkleProof": {
+          "leafIndex": 2,
+          "treeSize": 6,
+          "leafHash": "66d3b5ccd68fc07f036e4f3fdf6ac8752ff9e1a0ae1b84915873afd3f6756902",
+          "auditPath": [
+            "0190fb9f5b481bc1bce79e3e5909e1a598a23a44948305c6bac82e63d6e8567a",
+            "c16af62bb5673559646975d67e4bd88dd94aca77c466b6cfdf4675357a8b56d3",
+            "d3419a9140949588bb42cf9ff11193c9a577154917d9f3efc160ae92931c575e"
+          ],
+          "rootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8"
+        }
+      },
+      {
+        "version": "proofgate-evidence-v1",
+        "seq": 3,
+        "prevHash": "504d213e1c24f0b089352303a9d89defb7a18245a60bc8a0e793394fc5cac13f",
+        "timestampIso": "2026-12-07T06:11:16.794Z",
+        "chain": "solana",
+        "policyProfileId": "institutional-multisig",
+        "policyHash": "41d26dd6987f130dc2ff29a1de5221552513d7d9fdc52c8a45d39ed597e99c76",
+        "payloadHash": "bfa749767d5f0a182866a871063226c487c7112d28659ed3754caa99441f2505",
+        "verdictDigest": "535d38e5b58631850bb2a9ebb679db97825588f66091f42a7699565afd6b28cd",
+        "verdict": "REJECT",
+        "ruleCodes": [
+          "INTENT_PAYLOAD_MISMATCH",
+          "SOL_STAKE_AUTHORIZE_CHANGE"
+        ],
+        "headline": "REJECTED: Hidden Stake Authority Hijack: Stake::Authorize(Withdrawer) [disc=1]",
+        "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+        "receiptHash": "eb960a35236bef297d26fec4bf6bb1d21d17316f297797a0ef63cd0ed76321f5",
+        "signatureHex": "c28a4e151ab341df5bb9980fc6e6a59b08186f528ac586af49147d0f089f262eda78e63bbdd18f8ec941773b28dbf6517b8595e84e3f6dce62b518fee68ecc02",
+        "merkleProof": {
+          "leafIndex": 3,
+          "treeSize": 6,
+          "leafHash": "0190fb9f5b481bc1bce79e3e5909e1a598a23a44948305c6bac82e63d6e8567a",
+          "auditPath": [
+            "66d3b5ccd68fc07f036e4f3fdf6ac8752ff9e1a0ae1b84915873afd3f6756902",
+            "c16af62bb5673559646975d67e4bd88dd94aca77c466b6cfdf4675357a8b56d3",
+            "d3419a9140949588bb42cf9ff11193c9a577154917d9f3efc160ae92931c575e"
+          ],
+          "rootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8"
+        }
+      },
+      {
+        "version": "proofgate-evidence-v1",
+        "seq": 4,
+        "prevHash": "eb960a35236bef297d26fec4bf6bb1d21d17316f297797a0ef63cd0ed76321f5",
+        "timestampIso": "2026-12-07T06:11:16.795Z",
+        "chain": "solana",
+        "policyProfileId": "retail-strict",
+        "policyHash": "c832a81155cbb279094edf9cfef760ed0fbd712c5c0a131ce6f8fc1e99c629ad",
+        "payloadHash": "1280b49830d360c59607b0929319e5ec9d72676998d3c7bf4aefc0361b0e9a1b",
+        "verdictDigest": "c7fa67b3d22fc5f650de95724465d942871244685fe98766fa2caab85cc3112b",
+        "verdict": "REJECT",
+        "ruleCodes": [
+          "INTENT_PAYLOAD_MISMATCH",
+          "SOL_PHISHING_ORIGIN_DOMAIN",
+          "SOL_SPL_SET_AUTHORITY",
+          "SOL_SYSTEM_ASSIGN"
+        ],
+        "headline": "REJECTED: Phishing Origin Blocked: solanabusan-claim.xyz",
+        "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+        "receiptHash": "67f0fafbd0fbb95eef2cb938ffcc5714ad64af9840b529bd24100e04f35d2aca",
+        "signatureHex": "6598f358f46ad2288f995dc01118c08919ef5bb5f9015e6dd1c04e645db6554759fe1d80a81f2e1da2e5e39365ec366bdcc2679fc82fc7d3cb46a3ae67574705",
+        "merkleProof": {
+          "leafIndex": 4,
+          "treeSize": 6,
+          "leafHash": "098863b157f322a923a5a62e1cec4658454ba0ed0cdd03efba56e34452992011",
+          "auditPath": [
+            "06160817e5b9204e020d6f66063bf5dbdd6ad7379cac5eba60d07973307da165",
+            "aef37b6f5d1a2cce84152cf207acca8cda019703c17ad220dcd7776cdd4c2f7c"
+          ],
+          "rootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8"
+        }
+      },
+      {
+        "version": "proofgate-evidence-v1",
+        "seq": 5,
+        "prevHash": "67f0fafbd0fbb95eef2cb938ffcc5714ad64af9840b529bd24100e04f35d2aca",
+        "timestampIso": "2026-12-07T06:11:16.799Z",
+        "chain": "evm",
+        "policyProfileId": "institutional-multisig",
+        "policyHash": "41d26dd6987f130dc2ff29a1de5221552513d7d9fdc52c8a45d39ed597e99c76",
+        "payloadHash": "2f794237aca81ec7b96fc44b5cd6bcaff01de8e4754a57040a0c72a8600e802c",
+        "verdictDigest": "cdd88f2c4e421450149f77c6ab32669472e6ba6a3bee113151f2b106d907c045",
+        "verdict": "REJECT",
+        "ruleCodes": [
+          "EVM_PHISHING_ORIGIN_DOMAIN",
+          "EVM_SAFE_DELEGATECALL",
+          "EVM_UPGRADETO",
+          "INTENT_PAYLOAD_MISMATCH"
+        ],
+        "headline": "REJECTED: Phishing Origin Blocked: app-safe.global",
+        "signerPubKeyHex": "6ef155618763e6dfe3955515bdba727683596179284745df55b4df4c8f9805cb",
+        "receiptHash": "c4dbf16f7232c5dfcc4ad977d426ba1e4947006b796663a73ba9b91754276458",
+        "signatureHex": "b64ebb28a8ed6042b85c981b078806716f483bbee1b0b6d90edc4890aa6000f9d8cc13e2280e62399c40f2c49cbddbd99f620fa060f9c58a54d0f206e45eb30f",
+        "merkleProof": {
+          "leafIndex": 5,
+          "treeSize": 6,
+          "leafHash": "06160817e5b9204e020d6f66063bf5dbdd6ad7379cac5eba60d07973307da165",
+          "auditPath": [
+            "098863b157f322a923a5a62e1cec4658454ba0ed0cdd03efba56e34452992011",
+            "aef37b6f5d1a2cce84152cf207acca8cda019703c17ad220dcd7776cdd4c2f7c"
+          ],
+          "rootHash": "5f9f1f15fa092a1e3068bd326b4b207b5a5bc25458429e49a1066e035695a0e8"
+        }
+      }
+    ]
+  }
+}
