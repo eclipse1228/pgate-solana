@@ -13,6 +13,8 @@
 - **Live Devnet RFC 6962 SPL Memo Anchor (Slot `530,472,976`, Compile-Time Pinned Key `7f69799a3486efa2`):** [`61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU`](https://solscan.io/tx/61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU?cluster=devnet)
 - **Judge-Simulation Full-Stack E2E Log (`35 / 35 PASSED`):** [`docs/JUDGE_E2E_VERIFICATION_LOG.md`](./docs/JUDGE_E2E_VERIFICATION_LOG.md)
 - **Korean Pitch Deck PDF & Interactive Swiss Deck (IKB, 12 Slides · Presenter Mode):** [`docs/ProofGate_Busan_2026_Pitch_Deck.pdf`](./docs/ProofGate_Busan_2026_Pitch_Deck.pdf) · [`docs/pitch-deck.html`](./docs/pitch-deck.html)
+- **3-Min Live Demo Video (YouTube):** https://youtu.be/hdlWqPD2Mr8
+- **3-Min Pitch Deck Video (YouTube):** https://youtu.be/A4E8G2cjn7I
 
 ---
 
