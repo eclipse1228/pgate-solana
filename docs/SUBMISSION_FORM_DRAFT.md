@@ -58,6 +58,6 @@
 - **실제 Devnet 위장 포기 Token-2022 민트 (Solscan):** https://solscan.io/token/8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ?cluster=devnet
 - **실제 Devnet RFC 6962 SPL Memo 앵커 (Slot `530,472,976`, 고정키 핀 일치):** https://solscan.io/tx/61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU?cluster=devnet
 - **발표 자료 PDF & 인터랙티브 HTML (한글 스위스 IKB · 12페이지 · CleanShot X 21:9 프레임 · Presenter Mode):** `docs/ProofGate_Busan_2026_Pitch_Deck.pdf` (`docs/pitch-deck.html`)
-- **3분 실동작 데모 영상 (`2분 57초`, `1280×720` H.264 + 한국어 뉴럴 TTS, `일부 공개`):** https://youtu.be/hdlWqPD2Mr8 *(로컬 원본: `docs/videos/ProofGate_Busan_2026_Demo_3min.mp4`)*
-- **3분 12장 피칭 영상 (`2분 57초`, `1280×720` H.264 + 한국어 뉴럴 TTS, `일부 공개`):** https://youtu.be/A4E8G2cjn7I *(로컬 원본: `docs/videos/ProofGate_Busan_2026_Pitch_3min.mp4`)*
+- **3분 실동작 데모 영상 (`2분 57초`, `1280×720` H.264 + 한국어 뉴럴 TTS, `전체 공개`):** https://youtu.be/hdlWqPD2Mr8 *(로컬 원본: `docs/videos/ProofGate_Busan_2026_Demo_3min.mp4`)*
+- **3분 12장 피칭 영상 (`2분 57초`, `1280×720` H.264 + 한국어 뉴럴 TTS, `전체 공개`):** https://youtu.be/A4E8G2cjn7I *(로컬 원본: `docs/videos/ProofGate_Busan_2026_Pitch_3min.mp4`)*
 - **오프라인 데모데이 (2026.12.15 화 14:00 부산 BIFC II 22층):** 참석 확정
