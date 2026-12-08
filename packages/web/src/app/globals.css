@@ -1,104 +1,102 @@
 @import "@xyflow/react/dist/style.css";
 @import "tailwindcss";
+@import "../styles/design-tokens.css";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: var(--font-display), var(--font-kr), var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter), var(--font-kr), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-:root {
-  color-scheme: dark;
-  --pg-canvas: #07090E;
-  --pg-surface: #0E121A;
-  --pg-elevated: #151B26;
-  --pg-border: rgba(255, 255, 255, 0.08);
-  --pg-border-strong: rgba(255, 255, 255, 0.14);
 }
 
 html,
 body {
-  background-color: var(--pg-canvas);
-  color: #f1f5f9;
+  background-color: var(--ark-bg-0);
+  color: var(--ark-text-primary);
   overflow-x: hidden;
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
+/* Arkham Intelligence monospace telemetry helper */
 .font-mono-tight {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "ss01" 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
 }
 
 .pg-tabular {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1;
 }
 
-/* 3-Tier Dark Surface System (Linear x Blowfish x RugCheck) */
+/* 4-Tier Arkham Carbon-Obsidian Surface System */
 .pg-canvas {
-  background-color: var(--pg-canvas);
+  background-color: var(--ark-bg-0);
 }
 
 .pg-surface,
 .soc-panel {
-  background-color: var(--pg-surface);
-  border: 1px solid var(--pg-border);
+  background-color: var(--ark-bg-1);
+  border: 1px solid var(--ark-border);
+  border-radius: var(--ark-radius-md);
 }
 
 .pg-elevated {
-  background-color: var(--pg-elevated);
-  border: 1px solid var(--pg-border-strong);
+  background-color: var(--ark-bg-2);
+  border: 1px solid var(--ark-border-strong);
+  border-radius: var(--ark-radius-md);
 }
 
 .pg-inset,
 .soc-inset,
 .obsidian-inset {
-  background-color: var(--pg-canvas);
-  border: 1px solid var(--pg-border);
+  background-color: var(--ark-bg-0);
+  border: 1px solid var(--ark-border-subtle);
+  border-radius: var(--ark-radius-sm);
 }
 
-/* React Flow dark matte overrides (attribution badge preserved) */
+/* React Flow Arkham dark matte overrides */
 .react-flow__background {
-  background-color: #07090E !important;
+  background-color: #06070A !important;
 }
 
 .react-flow__attribution {
-  background: rgba(7, 9, 14, 0.85) !important;
+  background: rgba(6, 7, 10, 0.9) !important;
   color: rgba(148, 163, 184, 0.65) !important;
   font-size: 9px !important;
   padding: 2px 6px !important;
-  border-top-left-radius: 6px;
+  border-top-left-radius: 2px;
 }
 
 .react-flow__attribution a {
-  color: rgba(148, 163, 184, 0.8) !important;
+  color: rgba(148, 163, 184, 0.85) !important;
 }
 
 /* Resizable panel handle styling */
 [data-separator] {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: #1A202C;
   transition: background-color 120ms ease;
 }
 [data-separator]:hover,
 [data-separator][data-resize-handle-state="drag"] {
-  background-color: rgba(34, 211, 238, 0.45);
+  background-color: rgba(0, 209, 255, 0.55);
 }
 
-/* Hairline dark scrollbars */
+/* Razor-thin Arkham terminal scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #06070A;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+  background: #232B3A;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: #334155;
 }

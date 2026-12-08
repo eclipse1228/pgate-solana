@@ -378,9 +378,9 @@ export function CryptographicRail({
   const isValid = Boolean(verification?.valid);
 
   return (
-    <aside className="flex h-full min-h-0 flex-col bg-[#0E121A] text-slate-200">
+    <aside className="flex h-full min-h-0 flex-col bg-[#0D1017] text-slate-200">
       {/* Top Rail Status Header */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#07090E] px-4 py-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#232B3A] bg-[#06070A] px-4 py-3">
         <div className="flex items-center gap-2">
           <Fingerprint className="h-4 w-4 text-cyan-400" />
           <span className="text-xs font-bold tracking-tight text-white">
@@ -432,17 +432,17 @@ export function CryptographicRail({
         {/* LEFT COLUMN: Pinned Ed25519 Receipt + Merkle Inclusion Proof Tree */}
         <div className="space-y-4">
           {/* 1. Pinned-Key Ed25519 Receipt */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4 space-y-3">
+          <section className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-cyan-300">
                 {t('Ed25519 고정키 서명 영수증', 'Pinned-Key Ed25519 Receipt')}
               </span>
-              <span className="rounded-md border border-white/[0.08] bg-[#0E121A] px-2 py-0.5 font-mono-tight text-[10px] text-slate-300">
+              <span className="rounded-md border border-[#232B3A] bg-[#0D1017] px-2 py-0.5 font-mono-tight text-[10px] text-slate-300">
                 SEQ #{activeReceipt?.seq ?? 0} · N={activePack?.totalCount ?? 0}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-1.5 rounded-lg border border-white/[0.06] bg-[#0E121A] p-3 font-mono-tight text-[11px]">
+            <div className="grid grid-cols-1 gap-1.5 rounded-lg border border-[#1A202C] bg-[#0D1017] p-3 font-mono-tight text-[11px]">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-slate-500">GATE PUBKEY</span>
                 <span className="text-cyan-300 truncate">
@@ -481,7 +481,7 @@ export function CryptographicRail({
             </div>
 
             {activePack?.checkpoint?.c2spCheckpointNote && (
-              <div className="border-t border-white/[0.06] pt-2.5">
+              <div className="border-t border-[#1A202C] pt-2.5">
                 <button
                   type="button"
                   onClick={() => setShowC2spNote((v) => !v)}
@@ -495,13 +495,13 @@ export function CryptographicRail({
                     {c2spVkeyDisplay && (
                       <div
                         onClick={() => copyText(c2spVkeyDisplay, t('C2SP vkey 복사됨', 'Copied C2SP vkey'))}
-                        className="cursor-pointer rounded border border-white/[0.07] bg-[#0E121A] px-2.5 py-1.5 font-mono-tight text-[10px] text-emerald-300 break-all"
+                        className="cursor-pointer rounded border border-[#1E2635] bg-[#0D1017] px-2.5 py-1.5 font-mono-tight text-[10px] text-emerald-300 break-all"
                       >
                         <div className="text-[9px] text-slate-500">C2SP VERIFIER KEY (vkey)</div>
                         {c2spVkeyDisplay}
                       </div>
                     )}
-                    <pre className="overflow-x-auto rounded border border-cyan-500/20 bg-[#0E121A] p-2.5 font-mono-tight text-[10px] leading-relaxed text-cyan-200 whitespace-pre-wrap break-all">
+                    <pre className="overflow-x-auto rounded border border-cyan-500/20 bg-[#0D1017] p-2.5 font-mono-tight text-[10px] leading-relaxed text-cyan-200 whitespace-pre-wrap break-all">
                       {activePack.checkpoint.c2spCheckpointNote}
                     </pre>
                   </div>
@@ -511,7 +511,7 @@ export function CryptographicRail({
           </section>
 
           {/* 2. RFC 6962 Binary Merkle Inclusion Proof Tree */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4 space-y-2.5">
+          <section className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white">
                 {t('RFC 6962 바이너리 머클 포함 증명 트리', 'RFC 6962 Merkle Inclusion Tree')}
@@ -536,10 +536,10 @@ export function CryptographicRail({
           {/* 3. All 7 Operator DB Tamper Simulations (1-Click) */}
           <section
             className={cn(
-              'rounded-xl border p-4 space-y-3',
+              'rounded-[6px] border p-4 space-y-3',
               tamperMode
                 ? 'border-red-500/45 bg-red-500/[0.06]'
-                : 'border-white/[0.08] bg-[#07090E]'
+                : 'border-[#232B3A] bg-[#06070A]'
             )}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -578,7 +578,7 @@ export function CryptographicRail({
                       'inline-flex items-center justify-start gap-1.5 rounded-lg border px-2.5 py-2 text-[11px] font-medium transition',
                       active
                         ? 'border-red-500 bg-red-500/20 text-red-100'
-                        : 'border-white/[0.08] bg-[#0E121A] text-slate-300 hover:border-red-500/40 hover:bg-[#151B26] hover:text-white'
+                        : 'border-[#232B3A] bg-[#0D1017] text-slate-300 hover:border-red-500/40 hover:bg-[#141923] hover:text-white'
                     )}
                   >
                     <Icon className={cn('h-3.5 w-3.5 shrink-0', active ? 'text-red-300' : 'text-slate-400')} />
@@ -599,7 +599,7 @@ export function CryptographicRail({
             </div>
 
             {tamperMode && verification && !verification.valid && (
-              <div className="space-y-2 rounded-lg border border-red-500/35 bg-[#07090E] p-3">
+              <div className="space-y-2 rounded-lg border border-red-500/35 bg-[#06070A] p-3">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-red-300">
                   <ShieldAlert className="h-3.5 w-3.5" />
                   {tamperMode === 'split-view-equivocation'
@@ -627,7 +627,7 @@ export function CryptographicRail({
           </section>
 
           {/* 4. Solana Devnet SPL Memo On-Chain Anchor & Verifier */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4 space-y-3">
+          <section className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300">
                 <Anchor className="h-3.5 w-3.5" />
@@ -649,7 +649,7 @@ export function CryptographicRail({
             <div
               onClick={() => copyText(memoPayloadText, t('SPL Memo 페이로드 복사됨', 'Copied SPL Memo payload'))}
               title="Click to copy SPL Memo"
-              className="cursor-pointer rounded-lg border border-cyan-500/20 bg-[#0E121A] px-3 py-2 font-mono-tight text-[10px] text-cyan-200 break-all transition hover:border-cyan-400/45"
+              className="cursor-pointer rounded-lg border border-cyan-500/20 bg-[#0D1017] px-3 py-2 font-mono-tight text-[10px] text-cyan-200 break-all transition hover:border-cyan-400/45"
             >
               {memoPayloadText}
             </div>
@@ -669,7 +669,7 @@ export function CryptographicRail({
             </div>
 
             {anchorRes && (
-              <div className="rounded-lg border border-white/[0.07] bg-[#0E121A] p-2.5 font-mono-tight text-[10px]">
+              <div className="rounded-lg border border-[#1E2635] bg-[#0D1017] p-2.5 font-mono-tight text-[10px]">
                 {anchorRes.broadcasted && anchorRes.explorerUrl ? (
                   <div className="flex items-center justify-between gap-2 text-cyan-300">
                     <span>ON-CHAIN SLOT {anchorRes.slot?.toLocaleString()}</span>
@@ -715,12 +715,12 @@ export function CryptographicRail({
                 value={verifyTxInput}
                 onChange={(e) => setVerifyTxInput(e.target.value)}
                 placeholder={t('Devnet Memo Tx 서명 온체인 조회…', 'Paste Devnet Memo Tx sig to verify…')}
-                className="min-w-0 flex-1 rounded-lg border border-white/[0.09] bg-[#0E121A] px-3 py-1.5 font-mono-tight text-[11px] text-slate-200 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-white/[0.09] bg-[#0D1017] px-3 py-1.5 font-mono-tight text-[11px] text-slate-200 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={verifyingTx || !verifyTxInput.trim()}
-                className="shrink-0 rounded-lg border border-white/[0.12] bg-[#151B26] px-3 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-cyan-400/45 hover:text-white disabled:opacity-40"
+                className="shrink-0 rounded-lg border border-[#334155] bg-[#141923] px-3 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-cyan-400/45 hover:text-white disabled:opacity-40"
               >
                 {verifyingTx ? '…' : t('온체인 검증', 'Verify')}
               </button>
@@ -775,11 +775,11 @@ export function CryptographicRail({
       </div>
 
       {/* Bottom Export & Verification Bar */}
-      <div className="shrink-0 border-t border-white/[0.08] bg-[#07090E] p-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="shrink-0 border-t border-[#232B3A] bg-[#06070A] p-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <button
           type="button"
           onClick={() => copyText(refusalSentence, t('거부 문구가 복사되었습니다.', 'Copied refusal sentence'))}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#0E121A] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:bg-[#151B26]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#0D1017] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:bg-[#141923]"
         >
           <Copy className="h-3.5 w-3.5 shrink-0" />
           <span>{t('판정 문구 복사', 'Copy Refusal Note')}</span>
@@ -805,7 +805,7 @@ export function CryptographicRail({
         <button
           type="button"
           onClick={() => copyText(cliCmd, t('CLI 오프라인 검증 명령이 복사되었습니다.', 'Copied CLI verify command'))}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#0E121A] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:bg-[#151B26]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#0D1017] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:bg-[#141923]"
         >
           <Terminal className="h-3.5 w-3.5 shrink-0" />
           <span>{t('CLI 오프라인 검증 복사', 'Copy CLI Verify')}</span>

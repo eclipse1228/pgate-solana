@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-07T17:16:21.756Z",
+  "generatedAtIso": "2026-12-08T01:30:34.739Z",
   "liveUrl": "https://proofgate-busan.vercel.app",
   "passedCount": 35,
   "totalCount": 35,
@@ -9,7 +9,7 @@
       "pillar": "Smart Contract Audit",
       "title": "Anchor IDL 9-Rule Audit blocks vulnerable Loopscale/Sealevel IDL fail-closed",
       "passed": true,
-      "latencyMs": 2.4,
+      "latencyMs": 2.2,
       "evidence": "Verdict=REJECT | Findings=5 (SOL_IDL_TOKEN_MINT_UNRELATED, SOL_IDL_OWNER_CHECK_UNDECLARED, SOL_IDL_UNPINNED_CPI_PROGRAM, SOL_IDL_TOKEN_INTERFACE_UNPINNED, SOL_IDL_UNCONSTRAINED_WRITABLE)"
     },
     {
@@ -17,7 +17,7 @@
       "pillar": "Smart Contract Audit",
       "title": "Anchor IDL 9-Rule Audit passes hardened STO escrow IDL with 0 false positives",
       "passed": true,
-      "latencyMs": 0.8,
+      "latencyMs": 0.7,
       "evidence": "Verdict=ALLOW | Findings=0 | Spec=0.30"
     },
     {
@@ -25,7 +25,7 @@
       "pillar": "Smart Contract Audit",
       "title": "Live Mainnet BPF Upgrade Authority Watchdog via Vercel /api/omni (Drift Program)",
       "passed": true,
-      "latencyMs": 934.7,
+      "latencyMs": 871,
       "evidence": "Detected=anchor-program | UpgradeAuthority=8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai | Verdict=REJECT"
     },
     {
@@ -33,7 +33,7 @@
       "pillar": "Wallet & Platform Security",
       "title": "Live Mainnet $285M Drift Squads v4 VaultTransaction PDA Borsh Decode via Vercel /api/omni",
       "passed": true,
-      "latencyMs": 447.5,
+      "latencyMs": 291.8,
       "evidence": "Detected=squads-v4-pda | Proposal=#7 | Decoded=Drift::update_admin -> H7PiGqqUaanBovwKgEtreJbKmQe6dbq6VTrw6guy7ZgL"
     },
     {
@@ -41,7 +41,7 @@
       "pillar": "Wallet & Platform Security",
       "title": "Live Devnet Token-2022 Renouncement-Theatre STO Mint (8V5X…NuiJ) via Vercel /api/omni",
       "passed": true,
-      "latencyMs": 294.6,
+      "latencyMs": 288.5,
       "evidence": "Solscan=https://solscan.io/token/8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ?cluster=devnet | Verdict=REJECT | Decision=DO_NOT_LIST | RenouncementTheatre=true"
     },
     {
@@ -49,7 +49,7 @@
       "pillar": "Wallet & Platform Security",
       "title": "Live Mainnet Paxos PYUSD (Regulated HOLD) vs Circle USDC (Clean LIST) — Zero False Positives",
       "passed": true,
-      "latencyMs": 505.6,
+      "latencyMs": 878.8,
       "evidence": "PYUSD=HOLD (Paxos compliance key verified, RenouncementTheatre=false) | USDC=ALLOW (LIST)"
     },
     {
@@ -57,15 +57,15 @@
       "pillar": "Wallet & Platform Security",
       "title": "Counterparty-History Address Poisoning / Vanity Dusting Spoof Detection",
       "passed": true,
-      "latencyMs": 1.5,
-      "evidence": "Verdict=REJECT | Rule=SOL_ADDRESS_POISONING_DUST_SPOOF | Latency=0.932ms"
+      "latencyMs": 2.5,
+      "evidence": "Verdict=REJECT | Rule=SOL_ADDRESS_POISONING_DUST_SPOOF | Latency=1.122ms"
     },
     {
       "id": "P2-E",
       "pillar": "AI Agent RPC Firewall",
       "title": "Vercel /api/rpc-guard blocks $0 Assign hijack with JSON-RPC -32002 and permits safe 0.01 SOL transfer",
       "passed": true,
-      "latencyMs": 1154,
+      "latencyMs": 1142.8,
       "evidence": "Benign 0.01 SOL -> ALLOWED | $0 Assign Hijack -> BLOCKED (JSON-RPC -32002)"
     },
     {
@@ -73,7 +73,7 @@
       "pillar": "Wallet & Platform Security",
       "title": "Real Binary Lighthouse Guard TX Generation via Vercel /api/lighthouse",
       "passed": true,
-      "latencyMs": 212.5,
+      "latencyMs": 225.5,
       "evidence": "OwnerGuardHex=050002000000000000000000… | GuardedTxLen=404 chars"
     },
     {
@@ -81,15 +81,15 @@
       "pillar": "Wallet & Platform Security",
       "title": "Connected-Wallet Live Posture Scan (Owner + Held Token-2022) via Vercel /api/wallet-scan",
       "passed": true,
-      "latencyMs": 714.8,
-      "evidence": "Wallet=39q7…ERhG (Devnet) | SOL=2.4991 | Owner=SystemProgram | RecentTX=4 | Receipt=9adabcac384e…"
+      "latencyMs": 684.6,
+      "evidence": "Wallet=39q7…ERhG (Devnet) | SOL=2.4991 | Owner=SystemProgram | RecentTX=4 | Receipt=4ee518f6b8bd…"
     },
     {
       "id": "P3-A",
       "pillar": "Whitehat Exploit Proof",
       "title": "Zero-Fixture In-Process LiteSVM v1.6.3 Exploit Replay (Assign Lockout + T22 PermanentDelegate Burn)",
       "passed": true,
-      "latencyMs": 1428.1,
+      "latencyMs": 1296.7,
       "evidence": "SlowMist Assign Lockout=true + T22 Raw-Bytes Burn 1,000,000->0 STO + RFC 6962 CheckpointValid=true"
     },
     {
@@ -97,15 +97,15 @@
       "pillar": "Whitehat Exploit Proof",
       "title": "53-Vector Zero-Overlap Author Holdout Benchmark (0 LLM Calls)",
       "passed": true,
-      "latencyMs": 737,
-      "evidence": "IncidentReplay=9/9 | Holdout=53/53 (TPR 100%, FPR 0%, p50 0.172ms) | Tamper=7/7"
+      "latencyMs": 1173.6,
+      "evidence": "IncidentReplay=9/9 | Holdout=53/53 (TPR 100%, FPR 0%, p50 0.17ms) | Tamper=8/8"
     },
     {
       "id": "P4-A",
       "pillar": "Zero-Trust Evidence",
       "title": "Live Solana Devnet On-Chain SPL Memo Verification via Vercel GET /api/anchor?tx=…",
       "passed": true,
-      "latencyMs": 239.4,
+      "latencyMs": 235.4,
       "evidence": "Solscan=https://solscan.io/tx/61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU?cluster=devnet | Slot=530472976 | TreeSize=9 | Root=4a3d8fd4d1b50b055a5a…"
     },
     {
@@ -113,7 +113,7 @@
       "pillar": "Zero-Trust Evidence",
       "title": "7/7 Operator DB Tamper Attacks Detected Offline (RFC 6962 Merkle + Separate Admin Policy Key)",
       "passed": true,
-      "latencyMs": 193.2,
+      "latencyMs": 152.2,
       "evidence": "7/7 Tamper Attacks Caught (100%) | Separate Gate & Admin Ed25519 Keys Verified"
     },
     {
@@ -121,7 +121,7 @@
       "pillar": "Security Hygiene",
       "title": "Zero Hardcoded Private Keys / Signing Seeds in Production Browser JS Chunks",
       "passed": true,
-      "latencyMs": 19.7,
+      "latencyMs": 9.2,
       "evidence": "Scanned 11 production client JS chunks — 0 secret/seed matches"
     },
     {
@@ -137,7 +137,7 @@
       "pillar": "Red-Team Hardening",
       "title": "Vercel /api/omni blocks SSRF private/metadata URLs in Solana Actions (Blinks) fail-closed",
       "passed": true,
-      "latencyMs": 240,
+      "latencyMs": 217.9,
       "evidence": "HTTP 400 Blocked | Error=SSRF Guard: Only https:// Blink URLs are permitted."
     },
     {
@@ -145,7 +145,7 @@
       "pillar": "Red-Team Hardening",
       "title": "Vercel /api/rpc-guard rejects JSON-RPC 2.0 batch arrays fail-closed (-32600)",
       "passed": true,
-      "latencyMs": 273.9,
+      "latencyMs": 249.9,
       "evidence": "HTTP 400 Blocked | JSON-RPC -32600 (Batch bypass prevented fail-closed)"
     },
     {
@@ -153,7 +153,7 @@
       "pillar": "Anti-TOFU Pinned Key",
       "title": "Vercel /api/anchor serves persistent compile-time pinned Ed25519 key & Devnet Memo signerPinMatched=true",
       "passed": true,
-      "latencyMs": 651.5,
+      "latencyMs": 640.9,
       "evidence": "PinnedKey=7f69799a3486efa2… | DevnetSlot=530472976 | signerPinMatched=true"
     },
     {
@@ -161,7 +161,7 @@
       "pillar": "Squads 24/7 Watchdog",
       "title": "Vercel /api/watchdog live-scans Mainnet Drift Multisig (timelock=0s, threshold=2/5, proposals #9/#8/#7) + blocks SSRF",
       "passed": true,
-      "latencyMs": 651.3,
+      "latencyMs": 689.7,
       "evidence": "Multisig=2LW6PSEjp8… | time_lock=0s | threshold=2 | SSRF=400"
     },
     {
@@ -169,7 +169,7 @@
       "pillar": "Chrome Extension Sandbox",
       "title": "Vercel /phishing-demo live interactive sandbox serves HTTP 200",
       "passed": true,
-      "latencyMs": 20.3,
+      "latencyMs": 24.9,
       "evidence": "HTTP 200 | Live interactive window.solana.signTransaction phishing sandbox active"
     },
     {
@@ -177,7 +177,7 @@
       "pillar": "LiteSVM Fork Firewall",
       "title": "In-process LiteSVM v1.6.3 Mainnet-Fork rpc-guard passes 41/41 E2E checks (incl. Opus Attacks A & B)",
       "passed": true,
-      "latencyMs": 1948.4,
+      "latencyMs": 1877.5,
       "evidence": "53/53 PASSED | LiteSVM v1.6.3 fork + Velocity Salami (-32002) + 3-Strike Circuit Breaker (-32003) + SIEM NDJSON + Bundle v1 + Policy-as-Code"
     },
     {
@@ -185,7 +185,7 @@
       "pillar": "Chrome Extension MV3",
       "title": "Real Google Chrome MV3 Extension Pro passes 65/65 E2E checks (incl. local Hard-Deny lock & zero remote fallback)",
       "passed": true,
-      "latencyMs": 11290.1,
+      "latencyMs": 11017.5,
       "evidence": "65/65 PASSED | Real Chrome MV3 blocked $0 Assign, 6-token sweep, SIWS spoofing, 32 SOL split batch, 4,999 wBTC & enforced Hard-Deny lock (0 remote fallback)"
     },
     {
@@ -193,7 +193,7 @@
       "pillar": "Adversarial Regression",
       "title": "Core unit suite passes 20/20 (all 11 KB P0s + Opus A-G + Grok P0 + 136 RFC 9162 consistency pairs + Split-View + C2SP + Bundle + Velocity/CB + VisualSign)",
       "passed": true,
-      "latencyMs": 4260.2,
+      "latencyMs": 3900.8,
       "evidence": "20/20 PASSED | Grok P0 usdPrice>0 + 136 RFC 9162 consistency pairs + Split-View + C2SP + Bundle v1 + Velocity/CB + VisualSign WYSIWYS + Policy-as-Code"
     },
     {
@@ -201,15 +201,15 @@
       "pillar": "Real-Time USD Firewall",
       "title": "Live Jupiter/Raydium USD oracle allows 6,000 BONK ($0.01) and blocks 4,999 wBTC ($200M+) with SOL_USD_OUTFLOW_LIMIT_EXCEEDED",
       "passed": true,
-      "latencyMs": 364.1,
-      "evidence": "Source=jupiter-v3 | 6,000 BONK ($0.0115) -> ALLOW | 4,999 wBTC -> REJECT | Live opcode3 -> HOLD"
+      "latencyMs": 562.5,
+      "evidence": "Source=jupiter-v3 | 6,000 BONK ($0.0116) -> ALLOW | 4,999 wBTC -> REJECT | Live opcode3 -> HOLD"
     },
     {
       "id": "P6-B",
       "pillar": "Hosted Snapshot Watchdog",
       "title": "Vercel Blob Private Store CRUD (POST auto-resolve -> GET masked -> wrong token 403 -> right token 200 + SSRF 400)",
       "passed": true,
-      "latencyMs": 1566.3,
+      "latencyMs": 1584.4,
       "evidence": "Backend=vercel-blob-private | AutoResolved=2LW6PSEjp8… | SSRF=400 | BadToken=403 | Cleanup=200"
     },
     {
@@ -217,23 +217,23 @@
       "pillar": "Hosted Snapshot Cron",
       "title": "Vercel /api/cron/watchdog enforces CRON_SECRET auth (401 unauth -> 200 authorized + ledger snapshot persisted)",
       "passed": true,
-      "latencyMs": 752.7,
-      "evidence": "Unauth=401 | Auth=200 (256ms) | Backend=vercel-blob-private | LedgerSnapshotPersisted=true"
+      "latencyMs": 636.9,
+      "evidence": "Unauth=401 | Auth=200 (103ms) | Backend=vercel-blob-private | LedgerSnapshotPersisted=true"
     },
     {
       "id": "P6-D",
       "pillar": "Wallet Delegate Revoke",
       "title": "Vercel /api/wallet-scan (SPL + Token-2022 + USD exposure) + /api/revoke-tx (opcode 5 self-verified ALLOW)",
       "passed": true,
-      "latencyMs": 1984.1,
-      "evidence": "LiveScan(anySimulated=false, delegates=0) | DemoSimulated(demoWithDelegates=true, AtRiskUSD=$14,898.29, 2×opcode5 SelfVerified=ALLOW) | InvalidProg=400"
+      "latencyMs": 1906.7,
+      "evidence": "LiveScan(anySimulated=false, delegates=0) | DemoSimulated(demoWithDelegates=true, AtRiskUSD=$14,896.37, 2×opcode5 SelfVerified=ALLOW) | InvalidProg=400"
     },
     {
       "id": "P6-E",
       "pillar": "Squads Noise Separation",
       "title": "Separated governancePostureRisk vs payloadRisk prevents alert fatigue on zero-timelock multisigs while blocking Drift #7",
       "passed": true,
-      "latencyMs": 320.3,
+      "latencyMs": 289.9,
       "evidence": "Drift #7 -> payloadRisk=CRITICAL (REJECT) | Benign 0.1 SOL on 0s-timelock -> postureRisk=CRITICAL, payloadRisk=SAFE (HOLD, zero alert fatigue)"
     },
     {
@@ -241,7 +241,7 @@
       "pillar": "Live UI Health Check",
       "title": "Real Chrome Playwright verifies 0 console errors & 0 overflow (1440px & 390px) across Home, Watchdog, Firewall & Phishing Demo",
       "passed": true,
-      "latencyMs": 10056.7,
+      "latencyMs": 9883.2,
       "evidence": "4 live routes (/, ?view=watchdog, ?view=firewall, /phishing-demo) × 2 viewports (1440px, 390px) -> 0 console errors, 0 overflow"
     },
     {
@@ -249,7 +249,7 @@
       "pillar": "Grok P0 Regression",
       "title": "Injected usdPrice === 0 never disables offline reference price floor (4,999 wBTC still REJECT)",
       "passed": true,
-      "latencyMs": 4.5,
+      "latencyMs": 1,
       "evidence": "4,999 wBTC + injected usdPrice=0 -> REJECT (offline floor preserved: $399,920,000)"
     },
     {
@@ -257,15 +257,15 @@
       "pillar": "Sigstore C2SP & Split-View",
       "title": "Live /api/anchor emits valid C2SP tlog-checkpoint + Single-Receipt Bundle v1 + RFC 9162 catches Split-View Equivocation",
       "passed": true,
-      "latencyMs": 1352.3,
-      "evidence": "C2SP tlog-checkpoint=VALID (N=28) | BundleV1(seq=27)=VALID | Split-View(standalone=PASS -> RFC9162=CONSISTENCY_BROKEN)"
+      "latencyMs": 1223.3,
+      "evidence": "C2SP tlog-checkpoint=VALID (N=31) | BundleV1(seq=30)=VALID | Split-View(standalone=PASS -> RFC9162=CONSISTENCY_BROKEN)"
     },
     {
       "id": "P7-C",
       "pillar": "Velocity & Circuit Breaker",
       "title": "Live /api/rpc-guard enforces session-scoped Circuit Breaker (-32003 on 3 consecutive REJECTs) + manual Reset",
       "passed": true,
-      "latencyMs": 1963,
+      "latencyMs": 1644.5,
       "evidence": "3× -32002 REJECT -> 4th call locked with -32003 (CIRCUIT_BREAKER_OPEN) -> Reset=CLOSED (session isolated)"
     },
     {
@@ -273,15 +273,15 @@
       "pillar": "VisualSign & Blockaid 3-Axis",
       "title": "Live /api/omni emits deterministic ClearSignManifest bound into Ed25519 receipt + Blockaid 3-axis ExposureSummary",
       "passed": true,
-      "latencyMs": 439.9,
-      "evidence": "ClearSignManifest(4 condensed/4 expanded, sha256=f1709277592a… bound in receipt) | zeroDeltaAuthorityTrap=true"
+      "latencyMs": 336.9,
+      "evidence": "ClearSignManifest(4 condensed/4 expanded, sha256=1bf023090ff5… bound in receipt) | zeroDeltaAuthorityTrap=true"
     },
     {
       "id": "P7-E",
       "pillar": "Honesty & Claim Hygiene",
       "title": "Automated grep confirms 0 forbidden legal/SLA overclaims (제17조의7, KSD B-4-1, 24/7) across all 4 packages/src trees",
       "passed": true,
-      "latencyMs": 174.4,
+      "latencyMs": 90.4,
       "evidence": "0 matches for forbidden claims across core/cli/web/extension src"
     }
   ]

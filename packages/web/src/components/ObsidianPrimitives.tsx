@@ -33,18 +33,18 @@ export function SpotlightCard({
 
   const borderTone =
     accent === 'crimson'
-      ? 'border-red-500/25'
+      ? 'border-[#FF3B4E]/35'
       : accent === 'emerald'
-        ? 'border-emerald-500/25'
+        ? 'border-[#00C896]/35'
         : accent === 'amber'
-          ? 'border-amber-500/25'
-          : 'border-white/[0.08]';
+          ? 'border-[#F5A623]/35'
+          : 'border-[#232B3A]';
 
   return (
     <div
       onMouseMove={handleMove}
       onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}
-      className={`relative overflow-hidden rounded-2xl bg-[#111114] border ${borderTone} shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_16px_40px_-18px_rgba(0,0,0,0.8)] transition-colors ${className}`}
+      className={`relative overflow-hidden rounded-[6px] bg-[#0D1017] border ${borderTone} transition-colors ${className}`}
     >
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
@@ -74,7 +74,7 @@ export function StatusBars({
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <div className="rounded-xl border border-white/[0.07] bg-[#0c0c0f] p-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]">
+    <div className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
@@ -168,7 +168,7 @@ export function CommandPaletteModal({ open, onClose, items }: CommandPaletteProp
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111114] shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-[6px] border border-[#334155] bg-[#0D1017] shadow-2xl"
           >
             <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-4 py-3">
               <Search className="h-4 w-4 text-zinc-500" />

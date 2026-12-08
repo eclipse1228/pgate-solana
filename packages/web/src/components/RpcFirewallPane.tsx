@@ -188,7 +188,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
       {/* LiteSVM v1.6.3 Default Fork Badge + 1-Line Drop-In CLI Command */}
-      <div className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4 space-y-3">
+      <div className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono-tight text-[11px] font-semibold text-emerald-300">
@@ -207,7 +207,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-[#0E121A] px-3 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E2635] bg-[#0D1017] px-3 py-2">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <Terminal className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
             <code className="font-mono-tight text-[11px] font-semibold text-emerald-300">
@@ -221,7 +221,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
           <button
             type="button"
             onClick={copyQuickstart}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/[0.1] bg-[#151B26] px-2.5 py-1 font-mono-tight text-[10px] font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#2D3748] bg-[#141923] px-2.5 py-1 font-mono-tight text-[10px] font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
           >
             {copiedCli ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
             {copiedCli ? t('복사됨', 'Copied') : t('CLI 복사', 'Copy CLI')}
@@ -230,7 +230,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
 
         {/* Live Fordefi/Fireblocks Velocity Budget + Hypernative Circuit Breaker Telemetry Bar */}
         <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
-          <div className="rounded-lg border border-white/[0.07] bg-[#0E121A] px-3 py-2.5">
+          <div className="rounded-lg border border-[#1E2635] bg-[#0D1017] px-3 py-2.5">
             <div className="flex items-center justify-between gap-2 text-[11px]">
               <span className="inline-flex items-center gap-1.5 font-semibold text-slate-200">
                 <Gauge className="h-3.5 w-3.5 text-cyan-400" />
@@ -277,7 +277,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
               'flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2.5',
               guardStatus?.circuitBreaker.state === 'OPEN'
                 ? 'border-red-500/45 bg-red-500/[0.08]'
-                : 'border-white/[0.07] bg-[#0E121A]'
+                : 'border-[#1E2635] bg-[#0D1017]'
             )}
           >
             <div>
@@ -316,7 +316,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
               <button
                 type="button"
                 onClick={() => void controlCircuitBreaker('reset')}
-                className="inline-flex items-center gap-1 rounded-md border border-white/[0.12] bg-[#151B26] px-2 py-1 font-mono-tight text-[10px] font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-md border border-[#334155] bg-[#141923] px-2 py-1 font-mono-tight text-[10px] font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
               >
                 <RotateCcw className="h-2.5 w-2.5" />
                 {t('해제/초기화', 'Reset')}
@@ -337,10 +337,10 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
               disabled={busyId !== null}
               onClick={() => fireRpcTest(tc)}
               className={cn(
-                'group flex flex-col justify-between rounded-xl border bg-[#07090E] p-3.5 text-left transition disabled:opacity-50',
+                'group flex flex-col justify-between rounded-[6px] border bg-[#06070A] p-3.5 text-left transition disabled:opacity-50',
                 tc.expectedBlocked
-                  ? 'border-white/[0.08] hover:border-red-500/45 hover:bg-[#151B26]'
-                  : 'border-white/[0.08] hover:border-emerald-500/45 hover:bg-[#151B26]'
+                  ? 'border-[#232B3A] hover:border-red-500/45 hover:bg-[#141923]'
+                  : 'border-[#232B3A] hover:border-emerald-500/45 hover:bg-[#141923]'
               )}
             >
               <div>
@@ -374,7 +374,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
 
       {/* Live VM Pre/Post State Diff Panel (when a test entry is selected) */}
       {selectedEntry && (
-        <div className="rounded-xl border border-white/[0.08] bg-[#07090E] p-3.5">
+        <div className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-bold text-white">
               <Cpu className="h-3.5 w-3.5 text-cyan-400" />
@@ -386,7 +386,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
           </div>
 
           {activeStateDiffs.length > 0 ? (
-            <div className="mt-2.5 divide-y divide-white/[0.06] overflow-hidden rounded-lg border border-white/[0.07] bg-[#0E121A]">
+            <div className="mt-2.5 divide-y divide-white/[0.06] overflow-hidden rounded-lg border border-[#1E2635] bg-[#0D1017]">
               {activeStateDiffs.map((d, i) => (
                 <div
                   key={`${d.account}-${i}`}
@@ -401,7 +401,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
                         'rounded px-1.5 py-0.5 text-[10px] font-bold',
                         d.suspicious
                           ? 'bg-red-500/20 text-red-300'
-                          : 'bg-[#151B26] text-slate-300'
+                          : 'bg-[#141923] text-slate-300'
                       )}
                     >
                       {d.kind}
@@ -431,7 +431,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
               ))}
             </div>
           ) : (
-            <div className="mt-2 rounded-lg border border-white/[0.06] bg-[#0E121A] px-3 py-2 text-[11px] text-slate-400">
+            <div className="mt-2 rounded-lg border border-[#1A202C] bg-[#0D1017] px-3 py-2 text-[11px] text-slate-400">
               {selectedEntry.verdict.authorityChanges.length > 0
                 ? t(
                     `정적 권한 변경 탐지: ${selectedEntry.verdict.authorityChanges[0].authorityType} → ${truncateMiddle(selectedEntry.verdict.authorityChanges[0].newAuthority, 6, 5)} (실제 LiteSVM 로컬 데몬에서는 포크 계정의 Owner/Lamports Pre/Post Diff가 추가 기록됩니다)`,
@@ -449,8 +449,8 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
       {/* Live JSON-RPC Firewall Stream Split View */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         {/* Left: Intercepted Call Log */}
-        <div className="lg:col-span-5 flex flex-col rounded-xl border border-white/[0.08] bg-[#07090E] overflow-hidden min-h-[260px]">
-          <div className="flex shrink-0 items-center justify-between border-b border-white/[0.07] bg-[#0E121A] px-3.5 py-2">
+        <div className="lg:col-span-5 flex flex-col rounded-[6px] border border-[#232B3A] bg-[#06070A] overflow-hidden min-h-[260px]">
+          <div className="flex shrink-0 items-center justify-between border-b border-[#1E2635] bg-[#0D1017] px-3.5 py-2">
             <span className="inline-flex items-center gap-1.5 font-mono-tight text-[10px] font-semibold uppercase tracking-wider text-slate-300">
               <Radio className="h-3 w-3 text-emerald-400" />
               {t('JSON-RPC 인터셉트 로그', 'LIVE JSON-RPC STREAM')}
@@ -475,7 +475,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
                     onClick={() => setSelectedId(entry.id)}
                     className={cn(
                       'w-full px-3.5 py-2.5 text-left transition',
-                      active ? 'bg-[#151B26]' : 'hover:bg-white/[0.025]'
+                      active ? 'bg-[#141923]' : 'hover:bg-white/[0.025]'
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -513,8 +513,8 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
         </div>
 
         {/* Right: JSON-RPC Request & -32002 Response Wire Inspector */}
-        <div className="lg:col-span-7 flex flex-col rounded-xl border border-white/[0.08] bg-[#07090E] overflow-hidden min-h-[260px]">
-          <div className="flex shrink-0 items-center justify-between border-b border-white/[0.07] bg-[#0E121A] px-3.5 py-2">
+        <div className="lg:col-span-7 flex flex-col rounded-[6px] border border-[#232B3A] bg-[#06070A] overflow-hidden min-h-[260px]">
+          <div className="flex shrink-0 items-center justify-between border-b border-[#1E2635] bg-[#0D1017] px-3.5 py-2">
             <span className="font-mono-tight text-[10px] font-semibold uppercase tracking-wider text-slate-300">
               {t('JSON-RPC 요청 ⇄ 방화벽 응답 페이로드', 'JSON-RPC REQUEST ⇄ FIREWALL RESPONSE')}
             </span>
@@ -536,7 +536,7 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
               <div className="font-mono-tight text-[10px] font-medium uppercase text-slate-500 mb-1.5">
                 AGENT → PROOFGATE RPC-GUARD
               </div>
-              <pre className="flex-1 max-h-[270px] overflow-auto rounded-lg border border-white/[0.07] bg-[#0E121A] p-2.5 font-mono-tight text-[10px] text-slate-300 leading-relaxed">
+              <pre className="flex-1 max-h-[270px] overflow-auto rounded-lg border border-[#1E2635] bg-[#0D1017] p-2.5 font-mono-tight text-[10px] text-slate-300 leading-relaxed">
                 {selectedEntry
                   ? JSON.stringify(selectedEntry.requestPayload, null, 2)
                   : '// Click a test payload above to send JSON-RPC sendTransaction'}
@@ -548,12 +548,12 @@ export function RpcFirewallPane({ onFirewallResult }: RpcFirewallPaneProps) {
               </div>
               <pre
                 className={cn(
-                  'flex-1 max-h-[270px] overflow-auto rounded-lg border bg-[#0E121A] p-2.5 font-mono-tight text-[10px] leading-relaxed',
+                  'flex-1 max-h-[270px] overflow-auto rounded-lg border bg-[#0D1017] p-2.5 font-mono-tight text-[10px] leading-relaxed',
                   selectedEntry?.blocked
                     ? 'border-red-500/35 text-red-200'
                     : selectedEntry
                       ? 'border-emerald-500/35 text-emerald-200'
-                      : 'border-white/[0.07] text-slate-500'
+                      : 'border-[#1E2635] text-slate-500'
                 )}
               >
                 {selectedEntry

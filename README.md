@@ -6,13 +6,13 @@
 > **Core Thesis:** Existing 2026 Solana security tools (`Blowfish/Phantom`, `SignLens`, `Squads multisig-verifier`, `Sudont`, `x402-spendguard`) warn, decode, or block — then vanish into an unverifiable local process or vendor database. **ProofGate (`pgate-solana`)** combines a **non-custodial `Fordefi / Fireblocks`-style pre-execution policy firewall** (rolling-window velocity budgets, automatic circuit breakers, `LiteSVM v1.6.3` fork diffs, declarative Policy-as-Code) with a **Linux Foundation `Sigstore / C2SP`-grade tamper-evident Flight Recorder** (dual-key `Policy Admin` + `Gate Signer`, RFC 9162 $O(\log N)$ Merkle Consistency Proofs, C2SP `tlog-checkpoint` Signed Notes, VisualSign-style verifiable WYSIWYS hashes, and Solana Devnet SPL Memo anchoring) — so any third party can prove offline *which signed policy blocked what and why* without trusting the operator's server.
 
 - **Public Repository:** https://github.com/eclipse1228/pgate-solana
-- **Live Web Portal (KO / EN · UI v6):** https://proofgate-busan.vercel.app
+- **Live Web Portal (KO / EN · Arkham Intel Design System):** https://proofgate-busan.vercel.app (Design Master: [`DESIGN.md`](./DESIGN.md))
 - **Interactive Chrome Extension Phishing Sandbox:** https://proofgate-busan.vercel.app/phishing-demo
 - **Live Mainnet `$285M` Drift Squads v4 PDA (MIT Pure Borsh):** [`2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc`](https://solscan.io/account/2QmMUBZYv2Ssm6ED73Gapt8cgn9u1HQbPaJtfYdDDAwc)
 - **Live Devnet Token-2022 Renouncement-Theatre Mint:** [`8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ`](https://solscan.io/token/8V5XsgrAJQpQbeMc36DPtEYwvXZVWZYrYRNkcMVjNuiJ?cluster=devnet) (`MintAuth=null ✓`, `FreezeAuth=null ✓`, `PermanentDelegate=ACTIVE → DO_NOT_LIST`)
 - **Live Devnet RFC 6962 SPL Memo Anchor (Slot `530,472,976`, Compile-Time Pinned Key `7f69799a3486efa2`):** [`61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU`](https://solscan.io/tx/61LEbQMEAdw4RaoJdvsLUchQtt6kkgzAf7DZ5KTHV346yWUViUs7P43J8VnCqpDKAsEfQyHdk4FgLEmweo467LdU?cluster=devnet)
 - **Judge-Simulation Full-Stack E2E Log (`35 / 35 PASSED`):** [`docs/JUDGE_E2E_VERIFICATION_LOG.md`](./docs/JUDGE_E2E_VERIFICATION_LOG.md)
-- **Korean Pitch Deck PDF (Style B Swiss IKB, 11 Slides):** [`docs/ProofGate_Busan_2026_Pitch_Deck.pdf`](./docs/ProofGate_Busan_2026_Pitch_Deck.pdf)
+- **Korean Pitch Deck PDF & Interactive Swiss Deck (IKB, 12 Slides · Presenter Mode):** [`docs/ProofGate_Busan_2026_Pitch_Deck.pdf`](./docs/ProofGate_Busan_2026_Pitch_Deck.pdf) · [`docs/pitch-deck.html`](./docs/pitch-deck.html)
 
 ---
 

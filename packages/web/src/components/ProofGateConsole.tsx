@@ -714,7 +714,7 @@ function RiskScoreGauge({
           : 'SAFE';
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-white/[0.08] bg-[#07090E] px-4 py-3.5 shrink-0 min-w-[120px]">
+    <div className="flex flex-col items-center justify-center rounded-[6px] border border-[#232B3A] bg-[#06070A] px-4 py-3.5 shrink-0 min-w-[120px]">
       <div className="text-[10px] font-medium tracking-wide text-slate-500 uppercase">
         {lang === 'ko' ? '위험도 지수' : 'Risk Score'}
       </div>
@@ -1058,7 +1058,7 @@ function SimulationStateDiffCard({
   }
 
   return (
-    <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#07090E] p-4">
+    <div className="mt-4 rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Cpu className="h-4 w-4 text-cyan-400" />
@@ -1073,7 +1073,7 @@ function SimulationStateDiffCard({
             {engineLabel}
           </span>
           {typeof sim.unitsConsumed === 'number' && (
-            <span className="rounded-md border border-white/[0.08] bg-[#0E121A] px-2 py-0.5 text-slate-400">
+            <span className="rounded-md border border-[#232B3A] bg-[#0D1017] px-2 py-0.5 text-slate-400">
               {sim.unitsConsumed.toLocaleString()} CU
             </span>
           )}
@@ -1081,7 +1081,7 @@ function SimulationStateDiffCard({
       </div>
 
       {diffs.length > 0 ? (
-        <div className="mt-3 divide-y divide-white/[0.06] overflow-hidden rounded-lg border border-white/[0.07] bg-[#0E121A]">
+        <div className="mt-3 divide-y divide-white/[0.06] overflow-hidden rounded-lg border border-[#1E2635] bg-[#0D1017]">
           {diffs.map((d, idx) => {
             const kb = kindBadge(d.kind);
             const isDebit = d.suspicious || d.delta.trim().startsWith('-');
@@ -1133,7 +1133,7 @@ function SimulationStateDiffCard({
           })}
         </div>
       ) : (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#0E121A] px-3 py-2 text-xs text-slate-400">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1A202C] bg-[#0D1017] px-3 py-2 text-xs text-slate-400">
           <span>
             {sim.err
               ? lang === 'ko'
@@ -1163,7 +1163,7 @@ export function ProofGateConsole() {
         toastOptions={{
           classNames: {
             toast:
-              '!bg-[#0E121A] !border !border-white/[0.12] !text-slate-100 !text-xs !rounded-xl',
+              '!bg-[#0D1017] !border !border-[#334155] !text-slate-100 !text-xs !rounded-[6px]',
           },
         }}
       />
@@ -1566,23 +1566,23 @@ function ProofGateConsoleInner() {
     if (verdict.verdict === 'REJECT') {
       return {
         label: t('서명 금지 · 즉시 차단됨', 'DO NOT SIGN · BLOCKED'),
-        cardCls: 'border-red-500/30 bg-[#0E121A] shadow-[inset_0_2px_0_0_rgba(240,82,82,0.75)]',
-        badgeCls: 'bg-[#F05252] text-white',
+        cardCls: 'border-[#FF3B4E]/35 bg-[#0D1017] shadow-[inset_0_2px_0_0_#FF3B4E]',
+        badgeCls: 'bg-[#FF3B4E] text-white',
         Icon: ShieldAlert,
       };
     }
     if (verdict.verdict === 'HOLD') {
       return {
         label: t('조건부 보류 · 검토 필요', 'HOLD · COMPLIANCE REVIEW'),
-        cardCls: 'border-amber-500/30 bg-[#0E121A] shadow-[inset_0_2px_0_0_rgba(245,166,35,0.75)]',
-        badgeCls: 'bg-[#F5A623] text-slate-950',
+        cardCls: 'border-[#F5A623]/35 bg-[#0D1017] shadow-[inset_0_2px_0_0_#F5A623]',
+        badgeCls: 'bg-[#F5A623] text-[#06070A]',
         Icon: AlertTriangle,
       };
     }
     return {
       label: t('안전 · 통과 가능', 'SAFE · ALLOWED'),
-      cardCls: 'border-emerald-500/30 bg-[#0E121A] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.75)]',
-      badgeCls: 'bg-emerald-500 text-slate-950',
+      cardCls: 'border-[#00C896]/35 bg-[#0D1017] shadow-[inset_0_2px_0_0_#00C896]',
+      badgeCls: 'bg-[#00C896] text-[#06070A]',
       Icon: ShieldCheck,
     };
   }, [verdict, t]);
@@ -1610,7 +1610,7 @@ function ProofGateConsoleInner() {
   }
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#06070A] text-[#EDF2F7] flex flex-col">
       <WalletConnectModal
         open={walletModalOpen}
         onOpenChange={setWalletModalOpen}
@@ -1627,23 +1627,40 @@ function ProofGateConsoleInner() {
       />
 
       {/* ===================================================================== */}
-      {/* REFINED HEADER (BRAND + 4 PRODUCT SURFACES + WALLET / NET / KO-EN)    */}
+      {/* ARKHAM-GRADE TOP TELEMETRY RIBBON + STICKY COMMAND HEADER             */}
       {/* ===================================================================== */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#07090E]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="hidden md:block border-b border-[#1A202C] bg-[#06070A]">
+        <div className="mx-auto flex h-7 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 font-mono-tight text-[10px] tracking-[0.08em] text-[#64748B]">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 text-[#00D1FF] font-semibold">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00C896]" />
+              PROOFGATE INTEL TERMINAL
+            </span>
+            <span>ENGINE: 0 LLM · DETERMINISTIC</span>
+            <span>C2SP PIN: <span className="text-[#94A3B8]">7f69799a…9033a</span></span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span>DEVNET ANCHOR: <span className="text-[#94A3B8]">SLOT 530,472,976</span></span>
+            <span className="text-[#00C896]">NON-CUSTODIAL · MIT</span>
+          </div>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-30 border-b border-[#232B3A] bg-[#06070A]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[52px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* Brand */}
           <button
             type="button"
             onClick={() => navigateTo('home')}
             className="flex items-center gap-2.5 text-left group shrink-0"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-[#07090E] transition group-hover:bg-white">
-              <Shield className="h-4 w-4 stroke-[2.5]" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#2563EB] text-white transition group-hover:bg-[#3B82F6]">
+              <Shield className="h-4 w-4 stroke-[2.3]" />
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-sm font-bold tracking-tight text-white">ProofGate</span>
-              <span className="rounded border border-white/[0.12] bg-[#151B26] px-1.5 py-0.5 font-mono-tight text-[10px] font-semibold text-cyan-300">
-                v2
+            <div className="flex items-center gap-2">
+              <span className="ark-display text-[15px] font-bold tracking-[0.02em] text-white">PROOFGATE</span>
+              <span className="rounded-[2px] border border-[#232B3A] bg-[#141923] px-1.5 py-0.5 font-mono-tight text-[10px] font-semibold text-[#00D1FF]">
+                V2
               </span>
             </div>
           </button>
@@ -1651,52 +1668,52 @@ function ProofGateConsoleInner() {
           {/* Desktop 4-Surface Navigation */}
           <nav
             aria-label="Primary surfaces"
-            className="hidden lg:flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#0E121A] p-1"
+            className="hidden lg:flex items-center gap-0.5 rounded-[4px] border border-[#232B3A] bg-[#0D1017] p-0.5"
           >
             <button
               type="button"
               onClick={() => navigateTo('home')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition',
+                'inline-flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 text-xs font-medium transition',
                 view === 'home' || view === 'result'
-                  ? 'bg-[#151B26] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-100'
+                  ? 'bg-[#1C2331] text-white border border-[#3B82F6]/40'
+                  : 'text-[#94A3B8] border border-transparent hover:text-white'
               )}
             >
-              <Search className="h-3.5 w-3.5 text-cyan-400" />
+              <Search className="h-3.5 w-3.5 text-[#00D1FF]" />
               <span>{t('스캐너', 'Scanner')}</span>
             </button>
             <button
               type="button"
               onClick={() => navigateTo('watchdog')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition',
+                'inline-flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 text-xs font-medium transition',
                 view === 'watchdog'
-                  ? 'bg-[#151B26] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-100'
+                  ? 'bg-[#1C2331] text-white border border-[#F5A623]/40'
+                  : 'text-[#94A3B8] border border-transparent hover:text-white'
               )}
             >
-              <Radar className="h-3.5 w-3.5 text-amber-400" />
+              <Radar className="h-3.5 w-3.5 text-[#F5A623]" />
               <span>{t('Squads 워치독', 'Squads Watchdog')}</span>
             </button>
             <button
               type="button"
               onClick={() => navigateTo('firewall')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition',
+                'inline-flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 text-xs font-medium transition',
                 view === 'firewall'
-                  ? 'bg-[#151B26] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-100'
+                  ? 'bg-[#1C2331] text-white border border-[#00C896]/40'
+                  : 'text-[#94A3B8] border border-transparent hover:text-white'
               )}
             >
-              <Cpu className="h-3.5 w-3.5 text-emerald-400" />
+              <Cpu className="h-3.5 w-3.5 text-[#00C896]" />
               <span>{t('LiteSVM 방화벽', 'LiteSVM Firewall')}</span>
             </button>
             <a
               href="/phishing-demo"
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-[#151B26]/70 hover:text-slate-100"
+              className="inline-flex items-center gap-1.5 rounded-[3px] border border-transparent px-3 py-1.5 text-xs font-medium text-[#94A3B8] transition hover:bg-[#141923] hover:text-white"
             >
-              <Chrome className="h-3.5 w-3.5 text-rose-400" />
+              <Chrome className="h-3.5 w-3.5 text-[#FF3B4E]" />
               <span>{t('확장 피싱 체험', 'Phishing Demo')}</span>
             </a>
           </nav>
@@ -1707,10 +1724,10 @@ function ProofGateConsoleInner() {
               type="button"
               onClick={() => setWalletModalOpen(true)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition',
+                'inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-semibold transition',
                 walletSession
-                  ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-200 hover:bg-emerald-500/20'
-                  : 'border-white/15 bg-white text-[#07090E] hover:bg-slate-200'
+                  ? 'border-[#00C896]/45 bg-[#00C896]/12 text-[#00C896] hover:bg-[#00C896]/20'
+                  : 'border-[#3B82F6]/60 bg-[#2563EB] text-white hover:bg-[#3B82F6]'
               )}
             >
               <Wallet className="h-3.5 w-3.5" />
@@ -1723,34 +1740,34 @@ function ProofGateConsoleInner() {
               )}
             </button>
 
-            <div className="hidden sm:flex items-center rounded-lg border border-white/[0.08] bg-[#0E121A] p-0.5 text-[11px]">
+            <div className="hidden sm:flex items-center rounded-[4px] border border-[#232B3A] bg-[#0D1017] p-0.5 font-mono-tight text-[10.5px]">
               {(['mainnet-beta', 'devnet'] as const).map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setCluster(c)}
                   className={cn(
-                    'rounded-md px-2 py-1 transition',
+                    'rounded-[3px] px-2 py-1 transition',
                     cluster === c
-                      ? 'bg-[#151B26] font-semibold text-white'
-                      : 'text-slate-500 hover:text-slate-300'
+                      ? 'bg-[#1C2331] font-semibold text-white'
+                      : 'text-[#64748B] hover:text-[#94A3B8]'
                   )}
                 >
-                  {c === 'mainnet-beta' ? t('메인넷', 'Mainnet') : t('데브넷', 'Devnet')}
+                  {c === 'mainnet-beta' ? t('메인넷', 'MAINNET') : t('데브넷', 'DEVNET')}
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center rounded-lg border border-white/[0.08] bg-[#0E121A] p-0.5 text-[11px]">
-              <Globe className="mx-1.5 h-3 w-3 text-slate-500 hidden sm:block" />
+            <div className="flex items-center rounded-[4px] border border-[#232B3A] bg-[#0D1017] p-0.5 font-mono-tight text-[10.5px]">
+              <Globe className="mx-1.5 h-3 w-3 text-[#64748B] hidden sm:block" />
               <button
                 type="button"
                 onClick={() => setLang('ko')}
                 className={cn(
-                  'rounded-md px-2 py-1 transition',
+                  'rounded-[3px] px-2 py-1 transition',
                   lang === 'ko'
-                    ? 'bg-slate-100 font-bold text-[#07090E]'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#EDF2F7] font-bold text-[#06070A]'
+                    : 'text-[#94A3B8] hover:text-white'
                 )}
               >
                 KO
@@ -1759,10 +1776,10 @@ function ProofGateConsoleInner() {
                 type="button"
                 onClick={() => setLang('en')}
                 className={cn(
-                  'rounded-md px-2 py-1 transition',
+                  'rounded-[3px] px-2 py-1 transition',
                   lang === 'en'
-                    ? 'bg-slate-100 font-bold text-[#07090E]'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#EDF2F7] font-bold text-[#06070A]'
+                    : 'text-[#94A3B8] hover:text-white'
                 )}
               >
                 EN
@@ -1772,52 +1789,52 @@ function ProofGateConsoleInner() {
         </div>
 
         {/* Mobile & Tablet Compact 4-Surface Nav Bar (4-col equal grid — zero edge clipping on 390px) */}
-        <div className="lg:hidden border-t border-white/[0.06] bg-[#07090E]/95">
+        <div className="lg:hidden border-t border-[#1A202C] bg-[#06070A]/95">
           <div className="mx-auto grid max-w-6xl grid-cols-4 gap-1.5 px-3 py-2">
             <button
               type="button"
               onClick={() => navigateTo('home')}
               className={cn(
-                'inline-flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1.5 text-[11px] font-medium transition',
+                'inline-flex items-center justify-center gap-1 rounded-[4px] border px-1.5 py-1.5 text-[11px] font-medium transition',
                 view === 'home' || view === 'result'
-                  ? 'border-white/[0.16] bg-[#151B26] text-white'
-                  : 'border-white/[0.06] bg-[#0E121A] text-slate-400'
+                  ? 'border-[#3B82F6]/50 bg-[#141923] text-white'
+                  : 'border-[#1A202C] bg-[#0D1017] text-[#94A3B8]'
               )}
             >
-              <Search className="h-3 w-3 shrink-0 text-cyan-400" />
+              <Search className="h-3 w-3 shrink-0 text-[#00D1FF]" />
               <span className="truncate">{t('스캐너', 'Scan')}</span>
             </button>
             <button
               type="button"
               onClick={() => navigateTo('watchdog')}
               className={cn(
-                'inline-flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1.5 text-[11px] font-medium transition',
+                'inline-flex items-center justify-center gap-1 rounded-[4px] border px-1.5 py-1.5 text-[11px] font-medium transition',
                 view === 'watchdog'
-                  ? 'border-amber-500/40 bg-[#151B26] text-white'
-                  : 'border-white/[0.06] bg-[#0E121A] text-slate-400'
+                  ? 'border-[#F5A623]/50 bg-[#141923] text-white'
+                  : 'border-[#1A202C] bg-[#0D1017] text-[#94A3B8]'
               )}
             >
-              <Radar className="h-3 w-3 shrink-0 text-amber-400" />
+              <Radar className="h-3 w-3 shrink-0 text-[#F5A623]" />
               <span className="truncate">{t('워치독', 'Watch')}</span>
             </button>
             <button
               type="button"
               onClick={() => navigateTo('firewall')}
               className={cn(
-                'inline-flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1.5 text-[11px] font-medium transition',
+                'inline-flex items-center justify-center gap-1 rounded-[4px] border px-1.5 py-1.5 text-[11px] font-medium transition',
                 view === 'firewall'
-                  ? 'border-emerald-500/40 bg-[#151B26] text-white'
-                  : 'border-white/[0.06] bg-[#0E121A] text-slate-400'
+                  ? 'border-[#00C896]/50 bg-[#141923] text-white'
+                  : 'border-[#1A202C] bg-[#0D1017] text-[#94A3B8]'
               )}
             >
-              <Cpu className="h-3 w-3 shrink-0 text-emerald-400" />
+              <Cpu className="h-3 w-3 shrink-0 text-[#00C896]" />
               <span className="truncate">{t('방화벽', 'Firewall')}</span>
             </button>
             <a
               href="/phishing-demo"
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/[0.06] bg-[#0E121A] px-1.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-white"
+              className="inline-flex items-center justify-center gap-1 rounded-[4px] border border-[#1A202C] bg-[#0D1017] px-1.5 py-1.5 text-[11px] font-medium text-[#94A3B8] hover:text-white"
             >
-              <Chrome className="h-3 w-3 shrink-0 text-rose-400" />
+              <Chrome className="h-3 w-3 shrink-0 text-[#FF3B4E]" />
               <span className="truncate">{t('피싱 체험', 'Phish')}</span>
             </a>
           </div>
@@ -1826,41 +1843,42 @@ function ProofGateConsoleInner() {
 
       {/* Loading Progress Strip */}
       {loading && (
-        <div className="border-b border-cyan-500/25 bg-[#0E121A] px-4 py-2 text-center text-xs text-cyan-200">
+        <div className="border-b border-[#00D1FF]/30 bg-[#0D1017] px-4 py-2 text-center font-mono-tight text-xs text-[#00D1FF]">
           <span className="inline-flex items-center gap-2">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-400" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#00D1FF]" />
             {loadingLabel || t('검증 중…', 'Inspecting…')}
           </span>
         </div>
       )}
 
       {/* ===================================================================== */}
-      {/* STEP 1: O(1) CLARITY HOME VIEW + 4 PRODUCT SURFACES                   */}
+      {/* STEP 1: ARKHAM INTELLIGENCE SEARCH-FIRST HOME VIEW                    */}
       {/* ===================================================================== */}
       {view === 'home' && (
-        <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 sm:py-14">
+        <main className="ark-grid-bg flex w-full flex-1 flex-col justify-center px-4 py-10 sm:px-6 sm:py-12">
+          <div className="mx-auto w-full max-w-5xl">
           {/* Hero Heading */}
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-[#0E121A] px-3.5 py-1 text-xs text-slate-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#232B3A] bg-[#0D1017] px-3 py-1 font-mono-tight text-[11px] text-[#94A3B8]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00C896]" />
               {t(
                 '비수탁 솔라나 실행 전 정책 방화벽 × C2SP · RFC 9162 감사 블랙박스 (100% MIT · LLM 0회)',
-                'Non-Custodial Solana Pre-Execution Policy Firewall × C2SP / RFC 9162 Flight Recorder (100% MIT · 0 LLM)'
+                'NON-CUSTODIAL SOLANA PRE-EXECUTION FIREWALL × C2SP / RFC 9162 BLACK-BOX (MIT · 0 LLM)'
               )}
             </div>
 
-            <h1 className="mt-5 text-[25px] leading-[1.24] font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.16]">
+            <h1 className="ark-display mt-5 text-[26px] leading-[1.22] font-bold tracking-tight text-white sm:text-[46px] sm:leading-[1.14]">
               {t(
                 '실행 직전에 강제 차단하고,',
                 'Block Before Execution,'
               )}
               <br />
-              <span className="text-cyan-400">
+              <span className="text-[#00D1FF]">
                 {t('운영자도 못 고치는 증거로 봉인합니다', 'Seal Every Decision in a Tamper-Evident Black Box')}
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#94A3B8] sm:text-[15px]">
               {t(
                 'Squads 멀티시그·AI 결제 에이전트·Token-2022 거래를 로컬에서 사전 차단하고, 어떤 서명 정책으로 무엇을 왜 막았는지 이중 키 서명과 RFC 9162 머클 트리·Solana 온체인 앵커로 제3자가 서버 없이 검증합니다.',
                 'Enforces Admin-signed policies locally across Squads v4, AI agent RPCs, and Token-2022 mints — sealing every allow/block decision in a dual-key C2SP / RFC 9162 audit black box verifiable offline.'
@@ -1868,15 +1886,15 @@ function ProofGateConsoleInner() {
             </p>
           </div>
 
-          {/* Single Hero Search Bar (RugCheck x Linear ⌘K Pattern) */}
+          {/* Single Hero Search Bar (Arkham Intelligence Command Query Pattern) */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               void runOmni(searchInput);
             }}
-            className="mx-auto mt-8 flex w-full max-w-3xl items-center gap-2 rounded-xl border border-white/[0.12] bg-[#0E121A] p-2 transition focus-within:border-cyan-400/60 focus-within:bg-[#111621]"
+            className="mx-auto mt-8 flex w-full max-w-3xl items-center gap-2 rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-1.5 transition focus-within:border-[#3B82F6] focus-within:bg-[#141923]"
           >
-            <Search className="ml-2.5 h-4 w-4 shrink-0 text-slate-500" />
+            <Search className="ml-2.5 h-4 w-4 shrink-0 text-[#64748B]" />
             <input
               ref={homeInputRef}
               value={searchInput}
@@ -1885,39 +1903,39 @@ function ProofGateConsoleInner() {
                 'Squads PDA · Token-2022 민트 · Base64 TX · Anchor IDL · 솔스캔 URL 붙여넣기…',
                 'Paste Squads PDA · Token-2022 Mint · Base64 TX · Anchor IDL · Solscan URL…'
               )}
-              className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent py-2 font-mono-tight text-[13px] text-white placeholder:text-[#64748B] focus:outline-none"
             />
             {inputBadge ? (
-              <span className="hidden sm:inline-flex shrink-0 items-center rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-1 font-mono-tight text-[11px] font-semibold text-cyan-300">
+              <span className="hidden sm:inline-flex shrink-0 items-center rounded-[3px] border border-[#00D1FF]/35 bg-[#00D1FF]/10 px-2 py-1 font-mono-tight text-[10.5px] font-semibold text-[#00D1FF]">
                 {inputBadge}
               </span>
             ) : (
-              <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-md border border-white/[0.1] bg-[#151B26] px-2 py-1 font-mono-tight text-[11px] text-slate-400">
+              <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-[3px] border border-[#232B3A] bg-[#141923] px-2 py-1 font-mono-tight text-[10.5px] text-[#94A3B8]">
                 ⌘K
               </kbd>
             )}
             <button
               type="submit"
               disabled={loading || !searchInput.trim()}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-5 py-2 text-sm font-bold text-[#07090E] transition hover:bg-slate-200 disabled:opacity-35"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] bg-[#2563EB] px-5 py-2 font-mono-tight text-xs font-bold tracking-wider uppercase text-white transition hover:bg-[#3B82F6] disabled:opacity-35"
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              {t('검사하기', 'CHECK')}
+              {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              {t('검사하기', 'INSPECT')}
             </button>
           </form>
 
-          {/* 3 Crisp One-Click Live On-Chain Scenario Cards */}
+          {/* 3 Crisp One-Click Live On-Chain Scenario Cards (Arkham Modular Intelligence Tiles) */}
           <div className="mt-9">
-            <div className="mb-3 flex items-center justify-center gap-2 text-xs text-slate-500">
-              <span>
-                {t(
-                  '주소가 없으신가요? 실제 솔라나 온체인 데이터로 1초 만에 체험해 보세요',
-                  'No address handy? Test with live Solana on-chain cases in 1 click'
-                )}
+            <div className="mb-3 flex items-center justify-between border-b border-[#1A202C] pb-2">
+              <span className="ark-kicker">
+                {t('LIVE ON-CHAIN INTELLIGENCE CASES // 1-CLICK INSPECT', 'LIVE ON-CHAIN INTELLIGENCE CASES // 1-CLICK INSPECT')}
+              </span>
+              <span className="hidden sm:inline font-mono-tight text-[10px] text-[#64748B]">
+                {t('지갑 연결 없이 실제 솔라나 데이터로 즉시 체험', 'Zero wallet required · live Solana data')}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               {/* Card 1: Drift $285M Real Exploit Block */}
               <button
                 type="button"
@@ -1932,30 +1950,30 @@ function ProofGateConsoleInner() {
                     ),
                   })
                 }
-                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 text-left transition hover:border-red-500/45 hover:bg-[#151B26]"
+                className="group flex flex-col justify-between rounded-[6px] border border-[#232B3A] border-t-2 border-t-[#FF3B4E] bg-[#0D1017] p-5 text-left transition hover:border-[#FF3B4E]/60 hover:bg-[#141923]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[11px] font-semibold text-red-300">
-                      <ShieldAlert className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#FF3B4E]/35 bg-[#FF3B4E]/10 px-2 py-0.5 font-mono-tight text-[10px] font-semibold text-[#FF3B4E]">
+                      <ShieldAlert className="h-3 w-3" />
                       {t('실제 해킹 차단', 'REAL EXPLOIT')}
                     </span>
-                    <span className="font-mono-tight text-[10px] font-medium text-slate-500">
-                      MAINNET
+                    <span className="font-mono-tight text-[10px] font-medium text-[#64748B]">
+                      MAINNET // PDA
                     </span>
                   </div>
-                  <h2 className="mt-3.5 text-[15px] font-bold tracking-tight text-white">
+                  <h2 className="ark-display mt-3.5 text-[15px] font-bold tracking-tight text-white">
                     {t('Drift $285M 해킹 차단', 'Drift $285M Takeover Block')}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                     {t(
                       '지갑 화면엔 $0 변화로 보이지만, 실제 메인넷 멀티시그 제안 내부에 숨겨진 관리자 탈취 명령을 1ms 만에 적발합니다.',
                       'Wallet shows $0 delta, yet live Mainnet Borsh decoding catches the hidden admin takeover in 1ms.'
                     )}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs font-semibold text-red-300">
-                  <span>{t('실제 메인넷 PDA 검사', 'Inspect Live Mainnet PDA')}</span>
+                <div className="mt-4 flex items-center justify-between border-t border-[#1A202C] pt-3 font-mono-tight text-[11px] font-semibold text-[#FF3B4E]">
+                  <span>{t('실제 메인넷 PDA 검사', 'INSPECT MAINNET PDA')}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
                 </div>
               </button>
@@ -1974,30 +1992,30 @@ function ProofGateConsoleInner() {
                     ),
                   })
                 }
-                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 text-left transition hover:border-amber-500/45 hover:bg-[#151B26]"
+                className="group flex flex-col justify-between rounded-[6px] border border-[#232B3A] border-t-2 border-t-[#F5A623] bg-[#0D1017] p-5 text-left transition hover:border-[#F5A623]/60 hover:bg-[#141923]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
-                      <Scale className="h-3.5 w-3.5" />
-                      {t('부산 STO 상장 심사', 'BUSAN STO AUDIT')}
+                    <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#F5A623]/35 bg-[#F5A623]/10 px-2 py-0.5 font-mono-tight text-[10px] font-semibold text-[#F5A623]">
+                      <Scale className="h-3 w-3" />
+                      {t('부산 STO 상장 심사', 'TOKEN-2022 AUDIT')}
                     </span>
-                    <span className="font-mono-tight text-[10px] font-medium text-slate-500">
+                    <span className="font-mono-tight text-[10px] font-medium text-[#64748B]">
                       DEVNET · MAINNET
                     </span>
                   </div>
-                  <h2 className="mt-3.5 text-[15px] font-bold tracking-tight text-white">
-                    {t('부산 STO 위장 포기 vs PYUSD', 'Disguised STO vs PYUSD')}
+                  <h2 className="ark-display mt-3.5 text-[15px] font-bold tracking-tight text-white">
+                    {t('부산 STO 위장 포기 vs PYUSD', 'Disguised Mint vs PYUSD')}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                     {t(
                       '발행·동결권 포기 뒤에 숨은 영구 압류 권한을 잡아내고, 공식 규제 발행사(Paxos PYUSD)는 오탐 없이 구분합니다.',
                       'Catches hidden PermanentDelegate traps behind revoked Mint/Freeze while verifying Paxos PYUSD with 0% FPR.'
                     )}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs font-semibold text-amber-300">
-                  <span>{t('STO 체크리스트 감사', 'Run STO Compliance Audit')}</span>
+                <div className="mt-4 flex items-center justify-between border-t border-[#1A202C] pt-3 font-mono-tight text-[11px] font-semibold text-[#F5A623]">
+                  <span>{t('STO 체크리스트 감사', 'RUN T22 CHECKLIST')}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
                 </div>
               </button>
@@ -2007,30 +2025,30 @@ function ProofGateConsoleInner() {
                 type="button"
                 disabled={loading}
                 onClick={() => navigateTo('firewall')}
-                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 text-left transition hover:border-emerald-500/45 hover:bg-[#151B26]"
+                className="group flex flex-col justify-between rounded-[6px] border border-[#232B3A] border-t-2 border-t-[#00C896] bg-[#0D1017] p-5 text-left transition hover:border-[#00C896]/60 hover:bg-[#141923]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                      <Cpu className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#00C896]/35 bg-[#00C896]/10 px-2 py-0.5 font-mono-tight text-[10px] font-semibold text-[#00C896]">
+                      <Cpu className="h-3 w-3" />
                       {t('LiteSVM 방화벽', 'LITESVM FIREWALL')}
                     </span>
-                    <span className="font-mono-tight text-[10px] font-medium text-slate-500">
-                      RPC -32002
+                    <span className="font-mono-tight text-[10px] font-medium text-[#64748B]">
+                      RPC -32002 / -32003
                     </span>
                   </div>
-                  <h2 className="mt-3.5 text-[15px] font-bold tracking-tight text-white">
+                  <h2 className="ark-display mt-3.5 text-[15px] font-bold tracking-tight text-white">
                     {t('내 지갑 & LiteSVM 방화벽', 'Wallet Scan & LiteSVM Firewall')}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                     {t(
-                      'Phantom 지갑 권한 스캔과 AI 에이전트 무단 송금을 LiteSVM 포크 시뮬레이션 + JSON-RPC -32002로 실행 전 차단합니다.',
+                      'Phantom 지갑 권한 스캔과 AI 에이전트 무단 송금을 LiteSVM 포크 시뮬레이션 + JSON-RPC -32002/-32003으로 실행 전 차단합니다.',
                       'Read-only wallet posture scan + drop-in LiteSVM fork JSON-RPC firewall blocking agent drains.'
                     )}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs font-semibold text-emerald-300">
-                  <span>{t('방화벽 · 지갑 스캔 열기', 'Open Firewall & Wallet Scan')}</span>
+                <div className="mt-4 flex items-center justify-between border-t border-[#1A202C] pt-3 font-mono-tight text-[11px] font-semibold text-[#00C896]">
+                  <span>{t('방화벽 · 지갑 스캔 열기', 'OPEN FIREWALL & SCAN')}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
                 </div>
               </button>
@@ -2038,13 +2056,13 @@ function ProofGateConsoleInner() {
           </div>
 
           {/* 2-Column Compact Product Strip: Chrome Extension MV3 & Squads Watchdog */}
-          <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
             <a
               href="/phishing-demo"
-              className="group flex items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#0E121A] px-5 py-4 transition hover:border-rose-400/40 hover:bg-[#151B26]"
+              className="group flex items-center justify-between gap-4 rounded-[6px] border border-[#232B3A] bg-[#0D1017] px-5 py-4 transition hover:border-[#FF3B4E]/50 hover:bg-[#141923]"
             >
               <div className="flex items-start gap-3.5 min-w-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-300">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#FF3B4E]/30 bg-[#FF3B4E]/10 text-[#FF3B4E]">
                   <Chrome className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -2052,11 +2070,11 @@ function ProofGateConsoleInner() {
                     <span className="text-xs font-bold text-white">
                       {t('Chrome Extension MV3 서명 직전 차단', 'Chrome Extension MV3 Pre-Sign Blocker')}
                     </span>
-                    <span className="rounded bg-rose-500/15 px-1.5 py-0.5 font-mono-tight text-[10px] font-semibold text-rose-300">
+                    <span className="rounded-[2px] border border-[#FF3B4E]/30 bg-[#FF3B4E]/10 px-1.5 py-0.5 font-mono-tight text-[10px] font-semibold text-[#FF3B4E]">
                       LIVE SANDBOX
                     </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
                     {t(
                       '실제 에어드랍 피싱 사이트에서 지갑 팝업 직전에 $0 소유권 탈취와 6종 토큰 스윕을 차단하는 체험입니다.',
                       'Live phishing dApp sandbox testing window.solana.signTransaction interception before Phantom opens.'
@@ -2064,16 +2082,16 @@ function ProofGateConsoleInner() {
                   </p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-rose-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#64748B] transition group-hover:text-[#FF3B4E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <button
               type="button"
               onClick={() => navigateTo('watchdog')}
-              className="group flex items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#0E121A] px-5 py-4 text-left transition hover:border-amber-400/40 hover:bg-[#151B26]"
+              className="group flex items-center justify-between gap-4 rounded-[6px] border border-[#232B3A] bg-[#0D1017] px-5 py-4 text-left transition hover:border-[#F5A623]/50 hover:bg-[#141923]"
             >
               <div className="flex items-start gap-3.5 min-w-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-500/25 bg-amber-500/10 text-amber-300">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#F5A623]/30 bg-[#F5A623]/10 text-[#F5A623]">
                   <Radar className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -2100,23 +2118,24 @@ function ProofGateConsoleInner() {
             </button>
           </div>
 
-          {/* Calm 3-Item Trust Footer */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/[0.07] pt-5 text-xs text-slate-500">
+          {/* Calm 3-Item Arkham Trust Footer */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#1A202C] pt-5 font-mono-tight text-[11px] text-[#64748B]">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-              {t('100% 비수탁 (개인키·서명 요구 없음)', '100% Non-Custodial (Zero Keys / Signing)')}
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#00C896]" />
+              {t('100% 비수탁 (개인키·서명 요구 없음)', '100% NON-CUSTODIAL (ZERO KEYS)')}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#00C896]" />
               {t(
                 '결정론 규칙 + LiteSVM 포크 시뮬레이션 · AI 환각 0%',
-                'Deterministic Rules + LiteSVM Fork Sim · 0% LLM Hallucination'
+                'DETERMINISTIC + LITESVM FORK · 0 LLM'
               )}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400" />
-              {t('운영자도 속일 수 없는 RFC 6962 온체인 증명', 'Tamper-Evident RFC 6962 Proof')}
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#00D1FF]" />
+              {t('운영자도 속일 수 없는 C2SP · RFC 9162 온체인 증명', 'TAMPER-EVIDENT C2SP · RFC 9162 PROOF')}
             </span>
+          </div>
           </div>
         </main>
       )}
@@ -2132,7 +2151,7 @@ function ProofGateConsoleInner() {
               <button
                 type="button"
                 onClick={() => navigateTo('home')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0E121A] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-white/[0.18] hover:bg-[#151B26] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0D1017] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-white/[0.18] hover:bg-[#141923] hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 {t('처음으로', 'Home')}
@@ -2143,7 +2162,7 @@ function ProofGateConsoleInner() {
                   e.preventDefault();
                   void runOmni(searchInput);
                 }}
-                className="flex min-w-[240px] flex-1 items-center gap-2 rounded-lg border border-white/[0.1] bg-[#0E121A] px-3 py-1.5 transition focus-within:border-cyan-400/50"
+                className="flex min-w-[240px] flex-1 items-center gap-2 rounded-lg border border-[#2D3748] bg-[#0D1017] px-3 py-1.5 transition focus-within:border-cyan-400/50"
               >
                 <Search className="h-4 w-4 shrink-0 text-slate-500" />
                 <input
@@ -2161,7 +2180,7 @@ function ProofGateConsoleInner() {
                     {inputBadge}
                   </span>
                 )}
-                <kbd className="hidden sm:inline-flex rounded border border-white/[0.08] bg-[#151B26] px-1.5 py-0.5 font-mono-tight text-[10px] text-slate-500">
+                <kbd className="hidden sm:inline-flex rounded border border-[#232B3A] bg-[#141923] px-1.5 py-0.5 font-mono-tight text-[10px] text-slate-500">
                   ⌘K
                 </kbd>
                 <button
@@ -2187,7 +2206,7 @@ function ProofGateConsoleInner() {
                     profileOverride: 'institutional-multisig',
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E121A] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-red-500/40 hover:bg-[#151B26]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#232B3A] bg-[#0D1017] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-red-500/40 hover:bg-[#141923]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
                 {t('Drift $285M 해킹', 'Drift $285M Hack')}
@@ -2200,7 +2219,7 @@ function ProofGateConsoleInner() {
                     profileOverride: 'busan-sto-custody',
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E121A] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-red-500/40 hover:bg-[#151B26]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#232B3A] bg-[#0D1017] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-red-500/40 hover:bg-[#141923]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
                 {t('Devnet 위장 STO', 'Devnet Fake STO')}
@@ -2213,7 +2232,7 @@ function ProofGateConsoleInner() {
                     profileOverride: 'busan-sto-custody',
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E121A] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-amber-500/40 hover:bg-[#151B26]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#232B3A] bg-[#0D1017] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-amber-500/40 hover:bg-[#141923]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                 {t('공식 PYUSD (보류)', 'Regulated PYUSD')}
@@ -2226,7 +2245,7 @@ function ProofGateConsoleInner() {
                     profileOverride: 'busan-sto-custody',
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0E121A] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-emerald-500/40 hover:bg-[#151B26]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#232B3A] bg-[#0D1017] px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-emerald-500/40 hover:bg-[#141923]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 {t('안전 USDC (통과)', 'Clean USDC')}
@@ -2234,7 +2253,7 @@ function ProofGateConsoleInner() {
               <button
                 type="button"
                 onClick={runAddressPoisoning}
-                className="rounded-lg border border-white/[0.08] bg-[#0E121A] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/[0.18] hover:bg-[#151B26]"
+                className="rounded-lg border border-[#232B3A] bg-[#0D1017] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/[0.18] hover:bg-[#141923]"
               >
                 {t('주소 오염 피싱', 'Address Poisoning')}
               </button>
@@ -2246,7 +2265,7 @@ function ProofGateConsoleInner() {
                     t('취약한 Anchor 컨트랙트 감사', 'Vulnerable Anchor IDL Audit')
                   )
                 }
-                className="rounded-lg border border-white/[0.08] bg-[#0E121A] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/[0.18] hover:bg-[#151B26]"
+                className="rounded-lg border border-[#232B3A] bg-[#0D1017] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/[0.18] hover:bg-[#141923]"
               >
                 {t('취약 컨트랙트 감사', 'Anchor IDL Audit')}
               </button>
@@ -2256,7 +2275,7 @@ function ProofGateConsoleInner() {
           {/* ================================================================= */}
           {/* HERO VERDICT CARD (RUGCHECK GAUGE + POCKET UNIVERSE + VM DIFF)    */}
           {/* ================================================================= */}
-          <section className={cn('rounded-2xl border p-5 sm:p-6', verdictMeta.cardCls)}>
+          <section className={cn('rounded-[6px] border p-5 sm:p-6', verdictMeta.cardCls)}>
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
               <div className="space-y-3 min-w-0 flex-1">
                 {/* Severity & Verification Badges */}
@@ -2271,7 +2290,7 @@ function ProofGateConsoleInner() {
                     {verdictMeta.label}
                   </span>
 
-                  <span className="rounded-full border border-white/[0.09] bg-[#07090E] px-2.5 py-1 font-mono-tight text-[11px] text-slate-300">
+                  <span className="rounded-full border border-white/[0.09] bg-[#06070A] px-2.5 py-1 font-mono-tight text-[11px] text-slate-300">
                     {verdict.latencyMs.toFixed(2)}ms · {t('결정론 · AI 환각 0%', 'Deterministic · 0 LLM')}
                   </span>
 
@@ -2288,7 +2307,7 @@ function ProofGateConsoleInner() {
                       href={verdict.actionableSummary.explorerUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-white/[0.09] bg-[#07090E] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/25 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/[0.09] bg-[#06070A] px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/25 hover:text-white"
                     >
                       Solscan <ExternalLink className="h-3 w-3" />
                     </a>
@@ -2305,7 +2324,7 @@ function ProofGateConsoleInner() {
                   <div className="grid grid-cols-1 gap-2.5 pt-1 md:grid-cols-2">
                     <div
                       className={cn(
-                        'rounded-xl border px-4 py-3',
+                        'rounded-[6px] border px-4 py-3',
                         verdict.verdict === 'REJECT'
                           ? 'border-red-500/30 bg-red-500/[0.07]'
                           : verdict.verdict === 'HOLD'
@@ -2331,7 +2350,7 @@ function ProofGateConsoleInner() {
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-white/[0.08] bg-[#151B26] px-4 py-3">
+                    <div className="rounded-[6px] border border-[#232B3A] bg-[#141923] px-4 py-3">
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
                         <TrendingUp className="h-3.5 w-3.5 text-cyan-400" />
                         {t('얻는 것 · 보상', 'WHAT YOU RECEIVE')}
@@ -2352,7 +2371,7 @@ function ProofGateConsoleInner() {
             <SimulationStateDiffCard verdict={verdict} lang={lang} />
 
             {/* Clean Action Row */}
-            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/[0.07] pt-4">
+            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#1E2635] pt-4">
               {verdict.verdict === 'REJECT' && !verdict.token2022Report && !verdict.anchorIdlReport && (
                 <button
                   type="button"
@@ -2375,7 +2394,7 @@ function ProofGateConsoleInner() {
               <button
                 type="button"
                 onClick={handleCopyRefusal}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#151B26] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#141923] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
               >
                 <Copy className="h-3.5 w-3.5" />
                 {t('판정 요약 복사', 'Copy Summary')}
@@ -2384,7 +2403,7 @@ function ProofGateConsoleInner() {
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#151B26] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#141923] px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:text-white"
               >
                 <Link2 className="h-3.5 w-3.5" />
                 {t('결과 URL 복사', 'Copy Deep-Link')}
@@ -2405,7 +2424,7 @@ function ProofGateConsoleInner() {
 
             {/* Expandable Lighthouse Guard Binary Output */}
             {lighthouseResult && (
-              <div className="mt-4 rounded-xl border border-amber-500/30 bg-[#07090E] p-3.5 text-xs">
+              <div className="mt-4 rounded-[6px] border border-amber-500/30 bg-[#06070A] p-3.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-amber-300">
                     ✓{' '}
@@ -2420,7 +2439,7 @@ function ProofGateConsoleInner() {
                       void navigator.clipboard.writeText(lighthouseResult.guardedTxBase64);
                       toast.success(t('가드 트랜잭션 Base64를 복사했습니다.', 'Copied guarded TX Base64.'));
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-white/[0.12] bg-[#151B26] px-2.5 py-1 text-[11px] text-white hover:border-white/25"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#334155] bg-[#141923] px-2.5 py-1 text-[11px] text-white hover:border-white/25"
                   >
                     <Copy className="h-3 w-3" /> {t('Base64 복사', 'Copy TX')}
                   </button>
@@ -2445,7 +2464,7 @@ function ProofGateConsoleInner() {
             }}
             className="space-y-4"
           >
-            <Tabs.List className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/[0.08] bg-[#0E121A] p-1.5">
+            <Tabs.List className="grid grid-cols-3 gap-1.5 rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-1.5">
               <Tabs.Trigger
                 value="summary"
                 className="flex items-center justify-center gap-2 rounded-lg px-2.5 py-2.5 text-xs font-semibold text-slate-400 transition hover:text-slate-200 data-[state=active]:bg-white data-[state=active]:text-[#07090E]"
@@ -2474,7 +2493,7 @@ function ProofGateConsoleInner() {
             {/* ------------------------------------------------------------- */}
             <Tabs.Content value="summary" className="space-y-4">
               {/* 1. GoPlus-Style FAIL · WARN · PASS Checklist Summary Bar */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-4">
+              <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Activity className="h-4 w-4 text-cyan-400" />
@@ -2504,7 +2523,7 @@ function ProofGateConsoleInner() {
 
                 {/* Proportional Segmented Bar */}
                 {checklistCounts.total > 0 && (
-                  <div className="mt-3 flex h-1.5 w-full overflow-hidden rounded-full bg-[#151B26]">
+                  <div className="mt-3 flex h-1.5 w-full overflow-hidden rounded-full bg-[#141923]">
                     {checklistCounts.fail > 0 && (
                       <div
                         style={{ width: `${(checklistCounts.fail / checklistCounts.total) * 100}%` }}
@@ -2531,7 +2550,7 @@ function ProofGateConsoleInner() {
               {(verdict.exposure || verdict.clearSign) && (
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                   {verdict.exposure && (
-                    <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-4 space-y-3">
+                    <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-xs font-bold text-white">
                           <Layers className="h-3.5 w-3.5 text-cyan-400" />
@@ -2544,7 +2563,7 @@ function ProofGateConsoleInner() {
                         )}
                       </div>
                       <div className="grid grid-cols-3 gap-2 font-mono-tight">
-                        <div className="rounded-lg border border-white/[0.07] bg-[#07090E] p-2.5">
+                        <div className="rounded-lg border border-[#1E2635] bg-[#06070A] p-2.5">
                           <div className="text-[10px] text-slate-500">{t('잔액 변동', 'Balance Diffs')}</div>
                           <div className="mt-1 text-sm font-bold text-white">
                             {verdict.exposure.balanceChanges.length}
@@ -2560,7 +2579,7 @@ function ProofGateConsoleInner() {
                             'rounded-lg border p-2.5',
                             verdict.exposure.authorityMutations.length > 0
                               ? 'border-red-500/40 bg-red-500/[0.08]'
-                              : 'border-white/[0.07] bg-[#07090E]'
+                              : 'border-[#1E2635] bg-[#06070A]'
                           )}
                         >
                           <div className="text-[10px] text-slate-500">{t('권한 변경', 'Auth Mutations')}</div>
@@ -2581,7 +2600,7 @@ function ProofGateConsoleInner() {
                             'rounded-lg border p-2.5',
                             verdict.exposure.approvalExposures.length > 0
                               ? 'border-amber-500/40 bg-amber-500/[0.08]'
-                              : 'border-white/[0.07] bg-[#07090E]'
+                              : 'border-[#1E2635] bg-[#06070A]'
                           )}
                         >
                           <div className="text-[10px] text-slate-500">{t('위임 노출', 'Approvals')}</div>
@@ -2606,7 +2625,7 @@ function ProofGateConsoleInner() {
                   )}
 
                   {verdict.clearSign && (
-                    <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-4 space-y-2.5">
+                    <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-4 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-xs font-bold text-white">
                           <Eye className="h-3.5 w-3.5 text-emerald-400" />
@@ -2627,7 +2646,7 @@ function ProofGateConsoleInner() {
                           <button
                             type="button"
                             onClick={() => setClearSignExpanded((v) => !v)}
-                            className="rounded border border-white/[0.12] bg-[#151B26] px-2 py-0.5 font-mono-tight text-[10px] font-semibold text-slate-200 hover:text-white"
+                            className="rounded border border-[#334155] bg-[#141923] px-2 py-0.5 font-mono-tight text-[10px] font-semibold text-slate-200 hover:text-white"
                           >
                             {clearSignExpanded ? t('요약 (Condensed)', 'Condensed') : t('상세 (Expanded)', 'Expanded')}
                           </button>
@@ -2640,7 +2659,7 @@ function ProofGateConsoleInner() {
                         ).map((field, idx) => (
                           <div
                             key={`cs-${idx}`}
-                            className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#07090E] px-2.5 py-1.5 text-[11px]"
+                            className="flex items-center justify-between gap-2 rounded-lg border border-[#1A202C] bg-[#06070A] px-2.5 py-1.5 text-[11px]"
                           >
                             <span className="shrink-0 text-slate-400">{field.label}</span>
                             <span
@@ -2666,7 +2685,7 @@ function ProofGateConsoleInner() {
 
               {/* 2. Connected Wallet Scan Summary Box (Revoke.cash-inspired Exposure Header) */}
               {walletScanSummary && (
-                <div className="rounded-xl border border-cyan-500/25 bg-[#0E121A] p-5">
+                <div className="rounded-[6px] border border-cyan-500/25 bg-[#0D1017] p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -2688,7 +2707,7 @@ function ProofGateConsoleInner() {
                         type="button"
                         disabled={walletScanning}
                         onClick={() => void runWalletScan(walletSession)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#151B26] px-3 py-1.5 text-xs text-slate-200 transition hover:border-white/25 hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#141923] px-3 py-1.5 text-xs text-slate-200 transition hover:border-white/25 hover:text-white"
                       >
                         <RefreshCw className={cn('h-3.5 w-3.5', walletScanning && 'animate-spin')} />
                         {t('다시 스캔', 'Re-Scan')}
@@ -2696,13 +2715,13 @@ function ProofGateConsoleInner() {
                     )}
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    <div className="rounded-lg border border-white/[0.07] bg-[#07090E] p-3">
+                    <div className="rounded-lg border border-[#1E2635] bg-[#06070A] p-3">
                       <div className="text-[11px] text-slate-500">{t('SOL 잔액', 'SOL Balance')}</div>
                       <div className="mt-1 font-mono-tight text-base font-bold text-white">
                         {walletScanSummary.solBalance} SOL
                       </div>
                     </div>
-                    <div className="rounded-lg border border-white/[0.07] bg-[#07090E] p-3">
+                    <div className="rounded-lg border border-[#1E2635] bg-[#06070A] p-3">
                       <div className="text-[11px] text-slate-500">{t('지갑 소유권', 'Wallet Owner')}</div>
                       <div
                         className={cn(
@@ -2715,7 +2734,7 @@ function ProofGateConsoleInner() {
                           : t('정상 (본인 소유)', 'SystemProgram')}
                       </div>
                     </div>
-                    <div className="rounded-lg border border-white/[0.07] bg-[#07090E] p-3">
+                    <div className="rounded-lg border border-[#1E2635] bg-[#06070A] p-3">
                       <div className="text-[11px] text-slate-500">{t('보유 Token-2022', 'Held Token-2022')}</div>
                       <div className="mt-1 font-mono-tight text-base font-bold text-white">
                         {walletScanSummary.scannedToken2022Mints.length}
@@ -2726,7 +2745,7 @@ function ProofGateConsoleInner() {
                         )}
                       </div>
                     </div>
-                    <div className="rounded-lg border border-white/[0.07] bg-[#07090E] p-3">
+                    <div className="rounded-lg border border-[#1E2635] bg-[#06070A] p-3">
                       <div className="text-[11px] text-slate-500">{t('최근 거래 수', 'Recent TXs')}</div>
                       <div className="mt-1 font-mono-tight text-base font-bold text-white">
                         {walletScanSummary.recentSignatureCount}
@@ -2750,7 +2769,7 @@ function ProofGateConsoleInner() {
               )}
 
               {/* 3. Blowfish 2-Column Comparison: Displayed vs Actual Execution */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-5">
+              <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Layers className="h-4 w-4 text-slate-400" />
@@ -2767,7 +2786,7 @@ function ProofGateConsoleInner() {
 
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {/* Left: Displayed */}
-                  <div className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4">
+                  <div className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4">
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                       <Eye className="h-3.5 w-3.5 text-slate-500" />
                       {t('화면에 보인 내용 (지갑 · 스캐너 표시)', 'WHAT THE UI DISPLAYED')}
@@ -2776,7 +2795,7 @@ function ProofGateConsoleInner() {
                       {localizeDisplayedIntent(verdict.intentDiff.displayedUiIntent, lang)}
                     </div>
                     {verdict.findings.some((f) => f.zeroDeltaMasking) && (
-                      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#151B26] px-2.5 py-1 text-[11px] text-slate-300">
+                      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#232B3A] bg-[#141923] px-2.5 py-1 text-[11px] text-slate-300">
                         {t('표시되는 자산 변화: $0 (겉보기 정상)', 'Displayed balance delta: $0 (looks harmless)')}
                       </div>
                     )}
@@ -2785,7 +2804,7 @@ function ProofGateConsoleInner() {
                   {/* Right: Actual Execution */}
                   <div
                     className={cn(
-                      'rounded-xl border p-4',
+                      'rounded-[6px] border p-4',
                       verdict.verdict === 'REJECT'
                         ? 'border-red-500/35 bg-red-500/[0.06]'
                         : verdict.verdict === 'HOLD'
@@ -2816,7 +2835,7 @@ function ProofGateConsoleInner() {
                         {verdict.authorityChanges.slice(0, 3).map((ac, idx) => (
                           <div
                             key={idx}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-[#07090E]/90 px-2.5 py-1.5 font-mono-tight text-[11px]"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E2635] bg-[#06070A]/90 px-2.5 py-1.5 font-mono-tight text-[11px]"
                           >
                             <span className="text-red-300 font-semibold">{ac.authorityType}</span>
                             <span className="text-slate-300">→ {truncateMiddle(ac.newAuthority, 8, 6)}</span>
@@ -2830,7 +2849,7 @@ function ProofGateConsoleInner() {
 
               {/* 4. Busan STO O/X Listing Checklist */}
               {verdict.stoIssuanceChecklist && (
-                <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 space-y-4">
+                <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="text-xs font-semibold text-amber-300">
@@ -2861,7 +2880,7 @@ function ProofGateConsoleInner() {
                     </span>
                   </div>
 
-                  <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-[#07090E]">
+                  <div className="divide-y divide-white/[0.06] rounded-[6px] border border-[#1E2635] bg-[#06070A]">
                     {verdict.stoIssuanceChecklist.rows.map((row) => (
                       <div key={row.key} className="flex items-start justify-between gap-4 px-4 py-3 text-xs">
                         <div className="flex items-start gap-2.5 min-w-0">
@@ -2903,7 +2922,7 @@ function ProofGateConsoleInner() {
               )}
 
               {/* 5. RugCheck-Style 1-Line Expandable Findings Accordion (ZERO raw rule codes!) */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 space-y-3">
+              <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-bold text-white">
@@ -2938,7 +2957,7 @@ function ProofGateConsoleInner() {
                 </div>
 
                 {verdict.findings.length === 0 ? (
-                  <div className="flex items-center gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4 text-sm text-emerald-200">
+                  <div className="flex items-center gap-3 rounded-[6px] border border-emerald-500/25 bg-emerald-500/[0.06] p-4 text-sm text-emerald-200">
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
                     <span>
                       {t(
@@ -2965,12 +2984,12 @@ function ProofGateConsoleInner() {
                         <div
                           key={f.id}
                           className={cn(
-                            'rounded-xl border transition',
+                            'rounded-[6px] border transition',
                             f.severity === 'CRITICAL'
-                              ? 'border-red-500/25 bg-[#07090E]'
+                              ? 'border-red-500/25 bg-[#06070A]'
                               : f.severity === 'HIGH'
-                                ? 'border-amber-500/25 bg-[#07090E]'
-                                : 'border-white/[0.08] bg-[#07090E]'
+                                ? 'border-amber-500/25 bg-[#06070A]'
+                                : 'border-[#232B3A] bg-[#06070A]'
                           )}
                         >
                           <button
@@ -2986,7 +3005,7 @@ function ProofGateConsoleInner() {
                                     ? 'bg-[#F05252] text-white'
                                     : f.severity === 'HIGH'
                                       ? 'bg-[#F5A623] text-slate-950'
-                                      : 'bg-[#151B26] text-slate-300'
+                                      : 'bg-[#141923] text-slate-300'
                                 )}
                               >
                                 {sevLabel}
@@ -2997,7 +3016,7 @@ function ProofGateConsoleInner() {
                             </div>
                             <div className="flex shrink-0 items-center gap-2.5 text-slate-400">
                               {human.impactTag && (
-                                <span className="hidden md:inline rounded-md border border-white/[0.08] bg-[#151B26] px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                                <span className="hidden md:inline rounded-md border border-[#232B3A] bg-[#141923] px-2 py-0.5 text-[10px] font-medium text-slate-300">
                                   {human.impactTag}
                                 </span>
                               )}
@@ -3015,14 +3034,14 @@ function ProofGateConsoleInner() {
                           </button>
 
                           {isOpen && (
-                            <div className="border-t border-white/[0.06] bg-[#0E121A]/50 px-4 py-3 space-y-2">
+                            <div className="border-t border-[#1A202C] bg-[#0D1017]/50 px-4 py-3 space-y-2">
                               <p className="text-xs leading-relaxed text-slate-300">
                                 {human.summary}
                               </p>
                               {(f.affectedAddress || f.zeroDeltaMasking) && (
                                 <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
                                   {f.affectedAddress && (
-                                    <span className="inline-flex items-center gap-1 rounded-md border border-white/[0.07] bg-[#07090E] px-2 py-0.5 font-mono-tight text-[10px] text-slate-300">
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-[#1E2635] bg-[#06070A] px-2 py-0.5 font-mono-tight text-[10px] text-slate-300">
                                       {t('영향 주소:', 'Target:')}{' '}
                                       {truncateMiddle(f.affectedAddress, 8, 6)}
                                     </span>
@@ -3049,7 +3068,7 @@ function ProofGateConsoleInner() {
             {/* ------------------------------------------------------------- */}
             <Tabs.Content value="graph" className="space-y-4">
               {/* Full-Width Spacious Authority Flow Graph */}
-              <div className="h-[460px] rounded-xl border border-white/[0.08] bg-[#0E121A] overflow-hidden">
+              <div className="h-[460px] rounded-[6px] border border-[#232B3A] bg-[#0D1017] overflow-hidden">
                 <AuthorityFlowGraph
                   verdict={verdict}
                   activeNodeFilter={activeNodeFilter}
@@ -3058,7 +3077,7 @@ function ProofGateConsoleInner() {
               </div>
 
               {/* Execution Trace (Interactive Filter Linked to Graph) */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 space-y-3">
+              <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-sm font-bold text-white">
                     {t(
@@ -3077,7 +3096,7 @@ function ProofGateConsoleInner() {
                   )}
                 </div>
 
-                <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-[#07090E]">
+                <div className="divide-y divide-white/[0.06] rounded-[6px] border border-[#1E2635] bg-[#06070A]">
                   {filteredTrace.map((step, i) => (
                     <div
                       key={i}
@@ -3091,7 +3110,7 @@ function ProofGateConsoleInner() {
                               ? 'bg-red-500/15 text-red-300'
                               : step.risk === 'WARN'
                                 ? 'bg-amber-500/15 text-amber-300'
-                                : 'bg-[#151B26] text-slate-300'
+                                : 'bg-[#141923] text-slate-300'
                           )}
                         >
                           d{step.depth}
@@ -3111,7 +3130,7 @@ function ProofGateConsoleInner() {
               </div>
 
               {/* Anchor IDL 9-Rule Audit & Live BPF Watchdog */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 space-y-3.5">
+              <div className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="flex items-center gap-2 text-sm font-bold text-white">
@@ -3132,7 +3151,7 @@ function ProofGateConsoleInner() {
                     <button
                       type="button"
                       onClick={() => setShowCiYaml((p) => !p)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#151B26] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#141923] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
                     >
                       <GitBranch className="h-3.5 w-3.5 text-cyan-400" />
                       {showCiYaml ? t('CI YAML 숨기기', 'Hide CI YAML') : t('GitHub Actions CI 보기', 'View CI YAML')}
@@ -3188,11 +3207,11 @@ function ProofGateConsoleInner() {
                         void navigator.clipboard.writeText(GITHUB_ACTIONS_CI_YAML);
                         toast.success(t('CI YAML 복사 완료', 'Copied GitHub Actions CI YAML'));
                       }}
-                      className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#151B26] px-2 py-1 text-[10px] font-medium text-slate-200 hover:border-white/25"
+                      className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md border border-[#2D3748] bg-[#141923] px-2 py-1 text-[10px] font-medium text-slate-200 hover:border-white/25"
                     >
                       <Copy className="h-3 w-3" /> {t('복사', 'Copy')}
                     </button>
-                    <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#07090E] p-4 font-mono-tight text-[11px] leading-relaxed text-slate-300">
+                    <pre className="overflow-x-auto rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4 font-mono-tight text-[11px] leading-relaxed text-slate-300">
                       {GITHUB_ACTIONS_CI_YAML}
                     </pre>
                   </div>
@@ -3204,7 +3223,7 @@ function ProofGateConsoleInner() {
             {/* TAB 3: TAMPER-EVIDENT ZERO-TRUST PROOF (RFC 6962 + DEVNET)    */}
             {/* ------------------------------------------------------------- */}
             <Tabs.Content value="proof" className="space-y-4">
-              <div className="rounded-xl border border-cyan-500/25 bg-[#0E121A] p-4 text-xs leading-relaxed">
+              <div className="rounded-[6px] border border-cyan-500/25 bg-[#0D1017] p-4 text-xs leading-relaxed">
                 <div className="flex items-center gap-2 font-bold text-cyan-300">
                   <Fingerprint className="h-4 w-4" />
                   {t(
@@ -3220,7 +3239,7 @@ function ProofGateConsoleInner() {
                 </p>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0E121A]">
+              <div className="overflow-hidden rounded-[6px] border border-[#232B3A] bg-[#0D1017]">
                 <CryptographicRail
                   verdict={verdict}
                   evidencePack={evidencePack}
@@ -3243,7 +3262,7 @@ function ProofGateConsoleInner() {
             <button
               type="button"
               onClick={() => navigateTo('home')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0E121A] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-white/[0.18] hover:bg-[#151B26] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0D1017] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-white/[0.18] hover:bg-[#141923] hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t('스캐너로 돌아가기', 'Back to Scanner')}
@@ -3257,7 +3276,7 @@ function ProofGateConsoleInner() {
           </div>
 
           {/* 1. Non-Custodial Wallet Scan Card */}
-          <section className="rounded-2xl border border-white/[0.08] bg-[#0E121A] p-5 sm:p-6">
+          <section className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="max-w-xl">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
@@ -3314,7 +3333,7 @@ function ProofGateConsoleInner() {
           </section>
 
           {/* 2. Live Interactive AI Agent & LiteSVM RPC Firewall */}
-          <section className="rounded-2xl border border-white/[0.08] bg-[#0E121A] p-5">
+          <section className="rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5">
             <RpcFirewallPane
               onFirewallResult={(res) => {
                 setVerdict(res.verdict);
@@ -3355,7 +3374,7 @@ function ProofGateConsoleInner() {
             <button
               type="button"
               onClick={() => navigateTo('home')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0E121A] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-white/[0.18] hover:bg-[#151B26] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0D1017] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-white/[0.18] hover:bg-[#141923] hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {t('스캐너로 돌아가기', 'Back to Scanner')}

@@ -383,18 +383,18 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
   return (
     <section
-      className="break-keep rounded-xl border border-white/[0.08] bg-[#0E121A] p-5 text-slate-100"
+      className="break-keep rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5 text-slate-100"
       style={{ wordBreak: 'keep-all' }}
     >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#232B3A] pb-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-0.5 font-mono-tight text-[10px] font-bold uppercase tracking-wider text-cyan-300">
               <FileKey2 className="h-3 w-3" />
               Non-Custodial Revoke · Opcode 5
             </span>
-            <span className="rounded-full border border-white/[0.1] bg-[#151B26] px-2 py-0.5 font-mono-tight text-[10px] text-slate-300">
+            <span className="rounded-full border border-[#2D3748] bg-[#141923] px-2 py-0.5 font-mono-tight text-[10px] text-slate-300">
               {scan.cluster === 'devnet' ? 'DEVNET' : 'MAINNET-BETA'}
             </span>
             {activeDelegates.some((d) => d.isDemoSimulated) && (
@@ -421,7 +421,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
           href={`https://solscan.io/account/${scan.walletAddress}${explorerSuffix}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#151B26] px-3 py-1.5 font-mono-tight text-[11px] text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#141923] px-3 py-1.5 font-mono-tight text-[11px] text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
         >
           <span>{truncateMiddle(scan.walletAddress, 6, 4)}</span>
           <ExternalLink className="h-3 w-3 text-slate-400" />
@@ -430,7 +430,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
       {/* 5-Tile Top KPI Summary Bar */}
       {scan.rpcIncomplete && (
-        <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="mt-4 flex items-start gap-2.5 rounded-[6px] border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <div>
             <div className="font-bold text-amber-100">
@@ -449,7 +449,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
         </div>
       )}
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-        <div className="rounded-xl border border-white/[0.07] bg-[#07090E] p-3">
+        <div className="rounded-[6px] border border-[#1E2635] bg-[#06070A] p-3">
           <div className="text-[11px] font-medium text-slate-400">
             {tr('총 토큰 계정', 'Total Token Accounts')}
           </div>
@@ -463,7 +463,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
         <div
           className={cn(
-            'rounded-xl border p-3',
+            'rounded-[6px] border p-3',
             remainingDelegates.length > 0
               ? 'border-red-500/30 bg-red-500/[0.06]'
               : 'border-emerald-500/25 bg-emerald-500/[0.05]'
@@ -494,10 +494,10 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
         <div
           className={cn(
-            'rounded-xl border p-3',
+            'rounded-[6px] border p-3',
             remainingAtRiskUsd > 0
               ? 'border-red-500/30 bg-red-500/[0.06]'
-              : 'border-white/[0.07] bg-[#07090E]'
+              : 'border-[#1E2635] bg-[#06070A]'
           )}
         >
           <div className="text-[11px] font-medium text-slate-400">
@@ -518,10 +518,10 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
         <div
           className={cn(
-            'rounded-xl border p-3',
+            'rounded-[6px] border p-3',
             foreignCloseAuthorities.length > 0
               ? 'border-amber-500/30 bg-amber-500/[0.06]'
-              : 'border-white/[0.07] bg-[#07090E]'
+              : 'border-[#1E2635] bg-[#06070A]'
           )}
         >
           <div className="text-[11px] font-medium text-slate-400">
@@ -544,10 +544,10 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
         <div
           className={cn(
-            'col-span-2 rounded-xl border p-3 sm:col-span-1',
+            'col-span-2 rounded-[6px] border p-3 sm:col-span-1',
             riskyToken2022Mints.length > 0
               ? 'border-amber-500/30 bg-amber-500/[0.06]'
-              : 'border-white/[0.07] bg-[#07090E]'
+              : 'border-[#1E2635] bg-[#06070A]'
           )}
         >
           <div className="text-[11px] font-medium text-slate-400">
@@ -576,7 +576,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
       {/* Active Delegates Section */}
       <div className="mt-5">
         {activeDelegates.length === 0 ? (
-          <div className="flex flex-col gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-[6px] border border-emerald-500/25 bg-emerald-500/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15">
                 <ShieldCheck className="h-5 w-5 text-emerald-400" />
@@ -602,9 +602,9 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
             </span>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090E]">
+          <div className="overflow-hidden rounded-[6px] border border-[#232B3A] bg-[#06070A]">
             {/* Bulk Action Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#151B26]/70 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#232B3A] bg-[#141923]/70 px-4 py-3">
               <div className="flex flex-wrap items-center gap-2.5">
                 <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-200">
                   <input
@@ -612,7 +612,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
                     checked={allRemainingSelected}
                     disabled={remainingDelegates.length === 0 || busyKey !== null}
                     onChange={toggleSelectAll}
-                    className="h-4 w-4 rounded border-white/25 bg-[#07090E] accent-cyan-400"
+                    className="h-4 w-4 rounded border-white/25 bg-[#06070A] accent-cyan-400"
                   />
                   <span>
                     {tr(
@@ -639,7 +639,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
                   'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition',
                   selectedDelegates.length > 0 && busyKey === null
                     ? 'bg-red-500 text-white shadow-[0_0_16px_rgba(239,68,68,0.28)] hover:bg-red-400'
-                    : 'cursor-not-allowed border border-white/[0.08] bg-[#151B26] text-slate-500'
+                    : 'cursor-not-allowed border border-[#232B3A] bg-[#141923] text-slate-500'
                 )}
               >
                 {busyKey === 'batch' ? (
@@ -658,7 +658,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/[0.07] bg-[#0E121A]/80 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <tr className="border-b border-[#1E2635] bg-[#0D1017]/80 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     <th className="w-10 px-4 py-2.5 text-center">#</th>
                     <th className="px-3 py-2.5">{tr('토큰 / 계정', 'Token / Account')}</th>
                     <th className="px-3 py-2.5">{tr('위임 대상 주소 & 사유', 'Delegate & Risk Reason')}</th>
@@ -693,7 +693,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
                             ? 'bg-emerald-500/[0.04] opacity-75'
                             : isSelected
                               ? 'bg-cyan-500/[0.06]'
-                              : 'hover:bg-[#151B26]/50'
+                              : 'hover:bg-[#141923]/50'
                         )}
                       >
                         <td className="px-4 py-3.5 text-center align-top">
@@ -703,7 +703,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
                             disabled={isRevoked || busyKey !== null}
                             onChange={() => toggleOne(item.tokenAccount)}
                             aria-label={`Select ${symLabel}`}
-                            className="mt-0.5 h-4 w-4 rounded border-white/25 bg-[#07090E] accent-cyan-400"
+                            className="mt-0.5 h-4 w-4 rounded border-white/25 bg-[#06070A] accent-cyan-400"
                           />
                         </td>
 
@@ -857,7 +857,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
                                 'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-bold transition',
                                 item.risk === 'CRITICAL'
                                   ? 'border-red-500/45 bg-red-500/15 text-red-200 hover:bg-red-500/25 hover:text-white'
-                                  : 'border-white/[0.14] bg-[#151B26] text-slate-100 hover:border-cyan-400/50 hover:text-white',
+                                  : 'border-white/[0.14] bg-[#141923] text-slate-100 hover:border-cyan-400/50 hover:text-white',
                                 busyKey !== null && 'cursor-not-allowed opacity-60'
                               )}
                             >
@@ -884,10 +884,10 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
       {result && (
         <div
           className={cn(
-            'mt-4 rounded-xl border p-4',
+            'mt-4 rounded-[6px] border p-4',
             result.mode === 'signed-broadcast'
               ? 'border-emerald-500/35 bg-emerald-500/[0.06]'
-              : 'border-cyan-500/35 bg-[#151B26]/85'
+              : 'border-cyan-500/35 bg-[#141923]/85'
           )}
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -900,10 +900,10 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
                     `ProofGate Self-Check: ${result.response.selfVerification.verdict} (Risk ${result.response.selfVerification.riskScore}/100)`
                   )}
                 </span>
-                <span className="rounded-full border border-white/[0.12] bg-[#07090E] px-2.5 py-0.5 font-mono-tight text-[10px] font-semibold text-cyan-300">
+                <span className="rounded-full border border-[#334155] bg-[#06070A] px-2.5 py-0.5 font-mono-tight text-[10px] font-semibold text-cyan-300">
                   SPL/T22 opcode={result.response.opcode} (Revoke) · {result.response.instructionCount} ix
                 </span>
-                <span className="rounded-full border border-white/[0.1] bg-[#07090E] px-2 py-0.5 font-mono-tight text-[10px] text-slate-400">
+                <span className="rounded-full border border-[#2D3748] bg-[#06070A] px-2 py-0.5 font-mono-tight text-[10px] text-slate-400">
                   {result.response.selfVerification.latencyMs}ms
                 </span>
               </div>
@@ -941,7 +941,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
             <button
               type="button"
               onClick={() => setResult(null)}
-              className="rounded-lg border border-white/[0.1] bg-[#07090E] p-1 text-slate-400 transition hover:border-white/25 hover:text-white"
+              className="rounded-lg border border-[#2D3748] bg-[#06070A] p-1 text-slate-400 transition hover:border-white/25 hover:text-white"
               aria-label="Close revoke result"
             >
               <X className="h-3.5 w-3.5" />
@@ -950,7 +950,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
           {/* Live TX Signature Link when signed */}
           {result.txSignature && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/30 bg-[#07090E] px-3 py-2">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-500/30 bg-[#06070A] px-3 py-2">
               <div className="min-w-0">
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
                   {tr('온체인 트랜잭션 서명 (Signature)', 'On-Chain TX Signature')}
@@ -972,7 +972,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
           )}
 
           {/* Unsigned Revoke TX Base64 Box + Copy + Optional Connect & Sign */}
-          <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#07090E] p-3">
+          <div className="mt-3 rounded-lg border border-[#232B3A] bg-[#06070A] p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono-tight text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 {tr(
@@ -1007,7 +1007,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
                       tr('미서명 Revoke TX Base64 복사됨', 'Copied unsigned Revoke TX Base64')
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.12] bg-[#151B26] px-2.5 py-1 font-mono-tight text-[11px] font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#334155] bg-[#141923] px-2.5 py-1 font-mono-tight text-[11px] font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
                 >
                   {copiedId === 'tx-base64' ? (
                     <Check className="h-3 w-3 text-emerald-400" />
@@ -1019,7 +1019,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
               </div>
             </div>
 
-            <div className="font-mono-tight mt-2 max-h-24 overflow-y-auto break-all rounded-md border border-white/[0.06] bg-[#0E121A] p-2.5 text-[11px] leading-relaxed text-emerald-200/90">
+            <div className="font-mono-tight mt-2 max-h-24 overflow-y-auto break-all rounded-md border border-[#1A202C] bg-[#0D1017] p-2.5 text-[11px] leading-relaxed text-emerald-200/90">
               {result.response.txBase64}
             </div>
 
@@ -1062,7 +1062,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
       {/* Foreign CloseAuthority Warning List (when present) */}
       {foreignCloseAuthorities.length > 0 && (
-        <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/[0.05] p-4">
+        <div className="mt-4 rounded-[6px] border border-amber-500/30 bg-amber-500/[0.05] p-4">
           <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
             <span>
@@ -1078,7 +1078,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
               return (
                 <div
                   key={`fc-${fc.tokenAccount}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-[#07090E] px-3 py-2 font-mono-tight text-[11px]"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E2635] bg-[#06070A] px-3 py-2 font-mono-tight text-[11px]"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
@@ -1109,7 +1109,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
 
       {/* Risky Token-2022 Mints Summary (when present) */}
       {riskyToken2022Mints.length > 0 && (
-        <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#07090E] p-4">
+        <div className="mt-4 rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
               <ShieldAlert className="h-4 w-4 shrink-0 text-amber-400" />
@@ -1128,7 +1128,7 @@ export function WalletRevokePanel({ scan, onRevoked, lang }: WalletRevokePanelPr
             {riskyToken2022Mints.map((m) => (
               <div
                 key={m.mint}
-                className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-[#0E121A] px-3 py-2 text-xs"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#1E2635] bg-[#0D1017] px-3 py-2 text-xs"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">

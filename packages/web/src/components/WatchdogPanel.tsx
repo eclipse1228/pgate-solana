@@ -266,7 +266,7 @@ function verdictBadge(v: Verdict | null, tr: (ko: string, en: string) => string)
     };
   return {
     text: tr('종료됨', 'CLOSED'),
-    cls: 'border-white/10 bg-[#151B26] text-slate-500',
+    cls: 'border-white/10 bg-[#141923] text-slate-500',
     Icon: Check,
   };
 }
@@ -375,7 +375,7 @@ function CopyButton({ text, label, copiedLabel }: { text: string; label: string;
           /* clipboard unavailable */
         }
       }}
-      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/[0.1] bg-[#151B26] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
+      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#2D3748] bg-[#141923] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
     >
       {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
       {copied ? copiedLabel : label}
@@ -580,7 +580,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
   const execNowDanger = Boolean(data && data.summary.executableNow > 0);
 
   return (
-    <section className={`rounded-2xl border border-white/[0.08] bg-[#0E121A] p-5 sm:p-6 ${className}`}>
+    <section className={`rounded-[6px] border border-[#232B3A] bg-[#0D1017] p-5 sm:p-6 ${className}`}>
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
@@ -635,29 +635,29 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
             'Squads Multisig PDA 또는 VaultTransaction PDA 입력…',
             'Paste Squads Multisig PDA or VaultTransaction PDA…'
           )}
-          className="flex-1 rounded-xl border border-white/[0.1] bg-[#07090E] px-3.5 py-2.5 font-mono-tight text-xs text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
+          className="flex-1 rounded-[6px] border border-[#2D3748] bg-[#06070A] px-3.5 py-2.5 font-mono-tight text-xs text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
         />
         <div className="flex gap-2">
           <select
             value={cluster}
             onChange={(e) => setCluster(e.target.value as Cluster)}
-            className="flex-1 sm:flex-none rounded-xl border border-white/[0.1] bg-[#07090E] px-3 py-2.5 text-xs text-slate-200 focus:border-cyan-400/50 focus:outline-none"
+            className="flex-1 sm:flex-none rounded-[6px] border border-[#2D3748] bg-[#06070A] px-3 py-2.5 text-xs text-slate-200 focus:border-cyan-400/50 focus:outline-none"
           >
-            <option value="mainnet-beta" className="bg-[#0E121A]">
+            <option value="mainnet-beta" className="bg-[#0D1017]">
               Mainnet-Beta
             </option>
-            <option value="devnet" className="bg-[#0E121A]">
+            <option value="devnet" className="bg-[#0D1017]">
               Devnet
             </option>
           </select>
           <select
             value={limit}
             onChange={(e) => setLimit(Number(e.target.value))}
-            className="rounded-xl border border-white/[0.1] bg-[#07090E] px-3 py-2.5 text-xs text-slate-200 focus:border-cyan-400/50 focus:outline-none"
+            className="rounded-[6px] border border-[#2D3748] bg-[#06070A] px-3 py-2.5 text-xs text-slate-200 focus:border-cyan-400/50 focus:outline-none"
             aria-label={tr('조회할 제안 수', 'Proposals to scan')}
           >
             {[5, 10, 20].map((n) => (
-              <option key={n} value={n} className="bg-[#0E121A]">
+              <option key={n} value={n} className="bg-[#0D1017]">
                 {tr(`최근 ${n}개`, `Last ${n}`)}
               </option>
             ))}
@@ -667,7 +667,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
           type="button"
           onClick={() => void run({ send: false })}
           disabled={loading !== null || !pda.trim()}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-[#07090E] transition hover:bg-slate-200 disabled:opacity-45"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[6px] bg-white px-5 py-2.5 text-xs font-bold text-[#07090E] transition hover:bg-slate-200 disabled:opacity-45"
         >
           {loading === 'scan' ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -679,23 +679,23 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
       </div>
 
       {error && (
-        <div className="mt-4 rounded-xl border border-red-500/35 bg-red-500/10 p-3.5 font-mono-tight text-xs text-red-200">
+        <div className="mt-4 rounded-[6px] border border-red-500/35 bg-red-500/10 p-3.5 font-mono-tight text-xs text-red-200">
           {error}
         </div>
       )}
 
       {data && p && (
-        <div className="mt-6 space-y-5 border-t border-white/[0.07] pt-6">
+        <div className="mt-6 space-y-5 border-t border-[#1E2635] pt-6">
           {/* =============================================================== */}
           {/* HIGH-IMPACT GOVERNANCE RISK DASHBOARD                           */}
           {/* =============================================================== */}
           <div
-            className={`rounded-2xl border p-5 ${
+            className={`rounded-[6px] border p-5 ${
               p.postureGrade === 'CRITICAL'
-                ? 'border-red-500/35 bg-[#07090E] shadow-[inset_0_2px_0_0_rgba(240,82,82,0.8)]'
+                ? 'border-red-500/35 bg-[#06070A] shadow-[inset_0_2px_0_0_rgba(240,82,82,0.8)]'
                 : p.postureGrade === 'WARN'
-                  ? 'border-amber-500/35 bg-[#07090E] shadow-[inset_0_2px_0_0_rgba(245,166,35,0.8)]'
-                  : 'border-emerald-500/30 bg-[#07090E] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.75)]'
+                  ? 'border-amber-500/35 bg-[#06070A] shadow-[inset_0_2px_0_0_rgba(245,166,35,0.8)]'
+                  : 'border-emerald-500/30 bg-[#06070A] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.75)]'
             }`}
           >
             {/* Top Posture Title + Multisig Link */}
@@ -732,7 +732,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                 }`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#0E121A] px-2.5 py-1 font-mono-tight text-[11px] text-slate-200 transition hover:border-white/25 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2D3748] bg-[#0D1017] px-2.5 py-1 font-mono-tight text-[11px] text-slate-200 transition hover:border-white/25 hover:text-white"
               >
                 Multisig {short(p.multisigPda, 6)} <ExternalLink className="h-3 w-3 text-slate-400" />
               </a>
@@ -751,10 +751,10 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {/* KPI 1: Timelock */}
               <div
-                className={`rounded-xl border p-3.5 ${
+                className={`rounded-[6px] border p-3.5 ${
                   timelockDanger
                     ? 'border-red-500/40 bg-red-500/[0.08]'
-                    : 'border-white/[0.08] bg-[#0E121A]'
+                    : 'border-[#232B3A] bg-[#0D1017]'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-medium text-slate-400">
@@ -787,10 +787,10 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
 
               {/* KPI 2: Threshold */}
               <div
-                className={`rounded-xl border p-3.5 ${
+                className={`rounded-[6px] border p-3.5 ${
                   thresholdDanger
                     ? 'border-amber-500/40 bg-amber-500/[0.08]'
-                    : 'border-white/[0.08] bg-[#0E121A]'
+                    : 'border-[#232B3A] bg-[#0D1017]'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-medium text-slate-400">
@@ -822,10 +822,10 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
 
               {/* KPI 3: Executable Now */}
               <div
-                className={`rounded-xl border p-3.5 ${
+                className={`rounded-[6px] border p-3.5 ${
                   execNowDanger
                     ? 'border-red-500/45 bg-red-500/[0.1]'
-                    : 'border-white/[0.08] bg-[#0E121A]'
+                    : 'border-[#232B3A] bg-[#0D1017]'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-medium text-slate-400">
@@ -860,10 +860,10 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
 
               {/* KPI 4: Config Authority & Latest Proposal */}
               <div
-                className={`rounded-xl border p-3.5 ${
+                className={`rounded-[6px] border p-3.5 ${
                   p.configAuthority
                     ? 'border-red-500/35 bg-red-500/[0.07]'
-                    : 'border-white/[0.08] bg-[#0E121A]'
+                    : 'border-[#232B3A] bg-[#0D1017]'
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-medium text-slate-400">
@@ -888,11 +888,11 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
 
             {/* Governance Risk Bullet Findings (Plain Korean/English) */}
             {p.postureFindings.length > 0 && (
-              <div className="mt-4 space-y-1.5 border-t border-white/[0.07] pt-3.5">
+              <div className="mt-4 space-y-1.5 border-t border-[#1E2635] pt-3.5">
                 {p.postureFindings.map((f) => (
                   <div
                     key={f.code}
-                    className="flex items-start gap-2 rounded-lg border border-white/[0.06] bg-[#0E121A] px-3 py-2 text-xs leading-relaxed text-slate-200"
+                    className="flex items-start gap-2 rounded-lg border border-[#1A202C] bg-[#0D1017] px-3 py-2 text-xs leading-relaxed text-slate-200"
                   >
                     <span
                       className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${
@@ -900,7 +900,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                           ? 'bg-[#F05252] text-white'
                           : f.severity === 'HIGH'
                             ? 'bg-[#F5A623] text-slate-950'
-                            : 'bg-[#151B26] text-slate-300'
+                            : 'bg-[#141923] text-slate-300'
                       }`}
                     >
                       {f.severity === 'CRITICAL'
@@ -936,9 +936,9 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
           {/* PROPOSALS: DESKTOP TABLE + MOBILE RESPONSIVE CARDS              */}
           {/* =============================================================== */}
           {/* Desktop Table */}
-          <div className="hidden md:block overflow-x-auto rounded-xl border border-white/[0.08] bg-[#07090E]">
+          <div className="hidden md:block overflow-x-auto rounded-[6px] border border-[#232B3A] bg-[#06070A]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-white/[0.08] bg-[#0E121A] text-[10px] uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-[#232B3A] bg-[#0D1017] text-[10px] uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="px-3.5 py-2.5 font-semibold">#</th>
                   <th className="px-3.5 py-2.5 font-semibold">PDA</th>
@@ -1044,7 +1044,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                             href={row.deepLink}
                             target="_blank"
                             rel="noreferrer noopener"
-                            className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#151B26] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#2D3748] bg-[#141923] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-white/25 hover:text-white"
                           >
                             {tr('독립 검증', 'Inspect')}
                             <ExternalLink className="h-3 w-3" />
@@ -1075,10 +1075,10 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
               return (
                 <div
                   key={row.transactionIndex}
-                  className={`rounded-xl border p-3.5 space-y-2 ${
+                  className={`rounded-[6px] border p-3.5 space-y-2 ${
                     row.executableNow
                       ? 'border-red-500/35 bg-red-500/[0.06]'
-                      : 'border-white/[0.08] bg-[#07090E]'
+                      : 'border-[#232B3A] bg-[#06070A]'
                   } ${row.accountKind === 'closed' ? 'opacity-55' : ''}`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -1137,7 +1137,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                         href={row.deepLink}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#151B26] px-2.5 py-1.5 text-[11px] font-medium text-slate-200"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#2D3748] bg-[#141923] px-2.5 py-1.5 text-[11px] font-medium text-slate-200"
                       >
                         {tr('독립 검증 열기', 'Inspect independently')}
                         <ExternalLink className="h-3 w-3" />
@@ -1151,7 +1151,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
 
           {/* Alerts Config + Payload Preview */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4">
+            <div className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4">
               <div className="flex items-center gap-2 text-xs font-bold text-white">
                 <BellRing className="h-4 w-4 text-amber-400" />
                 {tr('경보 웹훅 채널 설정', 'Alert Webhook Channel')}
@@ -1164,8 +1164,8 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                     onClick={() => setFormat(f)}
                     className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
                       format === f
-                        ? 'border-white/25 bg-[#151B26] text-white'
-                        : 'border-white/[0.07] bg-[#0E121A] text-slate-400 hover:text-white'
+                        ? 'border-white/25 bg-[#141923] text-white'
+                        : 'border-[#1E2635] bg-[#0D1017] text-slate-400 hover:text-white'
                     }`}
                   >
                     {FORMAT_META[f].label}
@@ -1177,14 +1177,14 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                 onChange={(e) => setWebhookUrl(e.target.value)}
                 spellCheck={false}
                 placeholder={FORMAT_META[format].placeholder}
-                className="mt-3 w-full rounded-xl border border-white/[0.1] bg-[#0E121A] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
+                className="mt-3 w-full rounded-[6px] border border-[#2D3748] bg-[#0D1017] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
               />
               {format === 'telegram' && (
                 <input
                   value={telegramChatId}
                   onChange={(e) => setTelegramChatId(e.target.value)}
                   placeholder="Telegram chat_id (-100123… / @channel)"
-                  className="mt-2 w-full rounded-xl border border-white/[0.1] bg-[#0E121A] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
+                  className="mt-2 w-full rounded-[6px] border border-[#2D3748] bg-[#0D1017] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
                 />
               )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -1215,7 +1215,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                       ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
                       : data.dispatch.attempted || data.dispatch.reason?.startsWith('SSRF')
                         ? 'border-red-500/30 bg-red-500/10 text-red-300'
-                        : 'border-white/[0.08] bg-[#0E121A] text-slate-400'
+                        : 'border-[#232B3A] bg-[#0D1017] text-slate-400'
                   }`}
                 >
                   {data.dispatch.attempted
@@ -1227,7 +1227,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
               )}
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4">
+            <div className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-bold text-white">
                   {tr(
@@ -1244,14 +1244,14 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                   <CopyButton text={preview} label={tr('복사', 'Copy')} copiedLabel={tr('복사됨', 'Copied')} />
                 )}
               </div>
-              <pre className="mt-3 max-h-60 overflow-auto rounded-lg border border-white/[0.06] bg-[#0E121A] p-3 font-mono-tight text-[10px] leading-relaxed text-slate-300">
+              <pre className="mt-3 max-h-60 overflow-auto rounded-lg border border-[#1A202C] bg-[#0D1017] p-3 font-mono-tight text-[10px] leading-relaxed text-slate-300">
                 {preview || tr('알림 대상 제안이 없습니다.', 'No proposal to alert on.')}
               </pre>
             </div>
           </div>
 
           {/* CLI Live WebSocket Daemon Command */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#07090E] p-4">
+          <div className="rounded-[6px] border border-[#232B3A] bg-[#06070A] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-white">
                 <Terminal className="h-4 w-4 text-emerald-400" />
@@ -1263,7 +1263,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                 copiedLabel={tr('복사됨', 'Copied')}
               />
             </div>
-            <code className="mt-3 block overflow-x-auto whitespace-pre rounded-lg border border-white/[0.07] bg-[#0E121A] px-3.5 py-2.5 font-mono-tight text-[11px] text-emerald-300">
+            <code className="mt-3 block overflow-x-auto whitespace-pre rounded-lg border border-[#1E2635] bg-[#0D1017] px-3.5 py-2.5 font-mono-tight text-[11px] text-emerald-300">
               $ {daemonCmd}
             </code>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
@@ -1279,7 +1279,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
       {/* ================================================================= */}
       {/* HOSTED SNAPSHOT WATCHDOG SUBSCRIPTIONS (VERCEL BLOB + CRON)       */}
       {/* ================================================================= */}
-      <div className="mt-6 rounded-2xl border border-cyan-500/25 bg-[#07090E] p-4 sm:p-5">
+      <div className="mt-6 rounded-[6px] border border-cyan-500/25 bg-[#06070A] p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-white">
@@ -1307,7 +1307,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
               onClick={() => void fetchSubscriptions()}
               disabled={subsLoading}
               aria-label={tr('구독 목록 새로고침', 'Refresh subscriptions')}
-              className="rounded-lg border border-white/[0.1] bg-[#0E121A] p-1.5 text-slate-400 transition hover:border-white/25 hover:text-white disabled:opacity-40"
+              className="rounded-lg border border-[#2D3748] bg-[#0D1017] p-1.5 text-slate-400 transition hover:border-white/25 hover:text-white disabled:opacity-40"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${subsLoading ? 'animate-spin' : ''}`} />
             </button>
@@ -1325,7 +1325,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
               onChange={(e) => setWebhookUrl(e.target.value)}
               spellCheck={false}
               placeholder={FORMAT_META[format].placeholder}
-              className="w-full rounded-xl border border-white/[0.1] bg-[#0E121A] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
+              className="w-full rounded-[6px] border border-[#2D3748] bg-[#0D1017] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
             />
           </div>
           <div>
@@ -1335,10 +1335,10 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
             <select
               value={format}
               onChange={(e) => setFormat(e.target.value as AlertFormat)}
-              className="w-full rounded-xl border border-white/[0.1] bg-[#0E121A] px-3 py-2 text-[11px] text-slate-100 focus:border-cyan-400/50 focus:outline-none"
+              className="w-full rounded-[6px] border border-[#2D3748] bg-[#0D1017] px-3 py-2 text-[11px] text-slate-100 focus:border-cyan-400/50 focus:outline-none"
             >
               {(Object.keys(FORMAT_META) as AlertFormat[]).map((f) => (
-                <option key={f} value={f} className="bg-[#0E121A]">
+                <option key={f} value={f} className="bg-[#0D1017]">
                   {FORMAT_META[f].label}
                 </option>
               ))}
@@ -1351,15 +1351,15 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
             <select
               value={alertPolicy}
               onChange={(e) => setAlertPolicy(e.target.value as AlertPolicy)}
-              className="w-full rounded-xl border border-white/[0.1] bg-[#0E121A] px-3 py-2 text-[11px] text-slate-100 focus:border-cyan-400/50 focus:outline-none"
+              className="w-full rounded-[6px] border border-[#2D3748] bg-[#0D1017] px-3 py-2 text-[11px] text-slate-100 focus:border-cyan-400/50 focus:outline-none"
             >
-              <option value="payload-critical-only" className="bg-[#0E121A]">
+              <option value="payload-critical-only" className="bg-[#0D1017]">
                 {tr('페이로드 치명 위협만 (권장)', 'Payload Critical Only (Rec)')}
               </option>
-              <option value="all-risky" className="bg-[#0E121A]">
+              <option value="all-risky" className="bg-[#0D1017]">
                 {tr('모든 위험·경고 제안', 'All Risky Proposals')}
               </option>
-              <option value="all-proposals" className="bg-[#0E121A]">
+              <option value="all-proposals" className="bg-[#0D1017]">
                 {tr('모든 신규 제안', 'All New Proposals')}
               </option>
             </select>
@@ -1371,21 +1371,21 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
             value={subLabel}
             onChange={(e) => setSubLabel(e.target.value)}
             placeholder={tr('메모 / 금고 별칭 (선택, 예: 재무 멀티시그)', 'Optional label (e.g. Treasury Vault)')}
-            className="min-w-[180px] flex-1 rounded-xl border border-white/[0.1] bg-[#0E121A] px-3 py-2 text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
+            className="min-w-[180px] flex-1 rounded-[6px] border border-[#2D3748] bg-[#0D1017] px-3 py-2 text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
           />
           {format === 'telegram' && (
             <input
               value={telegramChatId}
               onChange={(e) => setTelegramChatId(e.target.value)}
               placeholder="Telegram chat_id (-100… / @channel)"
-              className="min-w-[180px] flex-1 rounded-xl border border-white/[0.1] bg-[#0E121A] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
+              className="min-w-[180px] flex-1 rounded-[6px] border border-[#2D3748] bg-[#0D1017] px-3 py-2 font-mono-tight text-[11px] text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/50 focus:outline-none"
             />
           )}
           <button
             type="button"
             onClick={() => void handleSubscribe()}
             disabled={subSubmitting || !pda.trim() || !webhookUrl.trim()}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-[#07090E] transition hover:bg-cyan-300 disabled:opacity-40"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] bg-cyan-400 px-4 py-2 text-xs font-bold text-[#07090E] transition hover:bg-cyan-300 disabled:opacity-40"
           >
             {subSubmitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
             {tr('스냅샷 감시 구독 등록', 'Register Snapshot Watch')}
@@ -1399,7 +1399,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
         )}
 
         {createdToken && (
-          <div className="mt-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3 text-xs text-emerald-100">
+          <div className="mt-3 rounded-[6px] border border-emerald-500/35 bg-emerald-500/10 p-3 text-xs text-emerald-100">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold">
                 {tr(
@@ -1413,14 +1413,14 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                 copiedLabel={tr('복사됨', 'Copied')}
               />
             </div>
-            <div className="mt-1.5 break-all rounded bg-[#07090E] px-2.5 py-1.5 font-mono-tight text-[10px] text-emerald-300">
+            <div className="mt-1.5 break-all rounded bg-[#06070A] px-2.5 py-1.5 font-mono-tight text-[10px] text-emerald-300">
               {createdToken.token}
             </div>
           </div>
         )}
 
         {/* Active Subscriptions List */}
-        <div className="mt-4 border-t border-white/[0.07] pt-3.5">
+        <div className="mt-4 border-t border-[#1E2635] pt-3.5">
           <div className="flex items-center justify-between text-[11px] font-semibold text-slate-300">
             <span>
               {tr(`활성 호스팅 구독 (${subs.length}건)`, `Active Hosted Subscriptions (${subs.length})`)}
@@ -1442,7 +1442,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
               {subs.map((s) => (
                 <div
                   key={s.id}
-                  className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/[0.07] bg-[#0E121A] px-3 py-2.5 text-[11px]"
+                  className="flex flex-wrap items-center justify-between gap-2.5 rounded-[6px] border border-[#1E2635] bg-[#0D1017] px-3 py-2.5 text-[11px]"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1454,7 +1454,7 @@ export function WatchdogPanel({ lang: langProp, className = '' }: WatchdogPanelP
                           {s.label}
                         </span>
                       )}
-                      <span className="rounded border border-white/[0.08] bg-[#07090E] px-1.5 py-0.5 font-mono-tight text-[9px] uppercase text-slate-400">
+                      <span className="rounded border border-[#232B3A] bg-[#06070A] px-1.5 py-0.5 font-mono-tight text-[9px] uppercase text-slate-400">
                         {s.cluster} · {s.format}
                       </span>
                       <span className="rounded border border-cyan-500/25 bg-cyan-500/10 px-1.5 py-0.5 text-[9px] text-cyan-200">
@@ -1497,7 +1497,7 @@ function Chip({ children, tone }: { children: React.ReactNode; tone?: 'red' | 'a
         ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
         : tone === 'emerald'
           ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-          : 'border-white/[0.08] bg-[#07090E] text-slate-300';
+          : 'border-[#232B3A] bg-[#06070A] text-slate-300';
   return <span className={`rounded-full border px-2.5 py-1 ${cls}`}>{children}</span>;
 }
 

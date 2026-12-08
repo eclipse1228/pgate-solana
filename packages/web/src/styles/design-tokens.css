@@ -1,0 +1,107 @@
+/* ============================================================================
+ * ProofGate (pgate-solana) — Arkham Intelligence Master Design Tokens
+ * Single Source of Truth — see /DESIGN.md for full specification.
+ * ============================================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* --- 4-Tier Carbon-Obsidian Surfaces (arkm.com calibrated) --- */
+  --ark-bg-0: #06070A;
+  --ark-bg-1: #0D1017;
+  --ark-bg-2: #141923;
+  --ark-bg-3: #1C2331;
+
+  /* Backward-compatible ProofGate aliases */
+  --pg-canvas: var(--ark-bg-0);
+  --pg-surface: var(--ark-bg-1);
+  --pg-elevated: var(--ark-bg-2);
+
+  /* --- Crisp 1px Hairline Borders --- */
+  --ark-border-subtle: #1A202C;
+  --ark-border: #232B3A;
+  --ark-border-strong: #334155;
+  --pg-border: var(--ark-border);
+  --pg-border-strong: var(--ark-border-strong);
+
+  /* --- Calibrated Neutral Ink Scale --- */
+  --ark-text-primary: #EDF2F7;
+  --ark-text-secondary: #94A3B8;
+  --ark-text-muted: #64748B;
+
+  /* --- Arkham Intelligence Accent & Semantic Telemetry --- */
+  --ark-blue: #2563EB;
+  --ark-blue-bright: #3B82F6;
+  --ark-cyan: #00D1FF;
+  --ark-emerald: #00C896;
+  --ark-amber: #F5A623;
+  --ark-crimson: #FF3B4E;
+
+  /* --- Angular Terminal Radii --- */
+  --ark-radius-xs: 2px;
+  --ark-radius-sm: 4px;
+  --ark-radius-md: 6px;
+
+  /* --- Crisp Motion Timing --- */
+  --ark-ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ark-dur-fast: 120ms;
+}
+
+/* Tactical Arkham dot-matrix backdrop for intelligence landing hero */
+.ark-grid-bg {
+  background-color: var(--ark-bg-0);
+  background-image:
+    radial-gradient(rgba(59, 130, 246, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(37, 99, 235, 0.05) 0%, rgba(6, 7, 10, 0) 380px);
+  background-size: 24px 24px, 100% 100%;
+  background-position: 0 0, 0 0;
+}
+
+/* Arkham terminal surface primitives */
+.ark-panel {
+  background-color: var(--ark-bg-1);
+  border: 1px solid var(--ark-border);
+  border-radius: var(--ark-radius-md);
+}
+
+.ark-panel-elevated {
+  background-color: var(--ark-bg-2);
+  border: 1px solid var(--ark-border-strong);
+  border-radius: var(--ark-radius-md);
+}
+
+.ark-inset {
+  background-color: var(--ark-bg-0);
+  border: 1px solid var(--ark-border-subtle);
+  border-radius: var(--ark-radius-sm);
+}
+
+.ark-kicker {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ark-text-muted);
+}
+
+.ark-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--ark-radius-xs);
+  border: 1px solid var(--ark-border);
+  background-color: var(--ark-bg-2);
+  color: var(--ark-text-secondary);
+}
+
+.ark-display {
+  font-family: var(--font-display), var(--font-kr), var(--font-sans), sans-serif;
+  letter-spacing: -0.03em;
+}
